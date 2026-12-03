@@ -1467,6 +1467,73 @@ html.js .reveal,html.js .rv,html.js .reveal:not(.in),html.js .rv:not(.in){opacit
 #top .hero-layout,#top .hero-wrap{position:relative!important;z-index:2!important}
 @media(max-width:860px){html body a svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}}
 
+
+/* CUSTOMER-FACING REFINEMENT 2026-12 */
+#header .nav{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important}
+#header .header-call,#header .header-messengers{display:none!important}
+#header .burger{margin-left:auto!important}
+@media(min-width:861px){
+ #header .logo{flex:0 0 auto!important;max-width:390px!important}
+ #menu{gap:clamp(12px,1.45vw,22px)!important;right:max(18px,calc((100vw - 1220px)/2))!important}
+ #menu a{font-size:12px!important;white-space:nowrap!important}
+}
+#top .hero-layout{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr)!important;align-items:end!important;gap:clamp(24px,4vw,68px)!important;width:100%!important}
+#top .hero-main{min-width:0!important;max-width:850px!important}
+#top .hero-proof{display:block!important;align-self:end!important;min-width:0!important;margin:0 0 42px!important;padding:24px!important;border:1px solid rgba(247,245,240,.22)!important;border-radius:22px!important;background:linear-gradient(145deg,rgba(24,23,20,.78),rgba(24,23,20,.52))!important;box-shadow:0 24px 70px rgba(0,0,0,.24)!important;backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important;color:#F7F5F0!important}
+#top .hero-proof-label{margin:0 0 18px!important;color:#E8D8B8!important;font-size:11px!important;line-height:1.5!important;letter-spacing:.13em!important;text-transform:uppercase!important}
+#top .hero-proof-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 18px!important}
+#top .hero-proof-item{display:flex!important;flex-direction:column!important;gap:5px!important;min-width:0!important;padding:0!important;border:0!important;background:none!important}
+#top .hero-proof-item strong{display:block!important;color:#E8D8B8!important;font:600 clamp(22px,2.4vw,34px)/1.05 'Manrope',sans-serif!important;letter-spacing:-.04em!important;white-space:nowrap!important}
+#top .hero-proof-item span{display:block!important;color:#E2DED5!important;font-size:11px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+#top .hero-proof-link{display:inline-flex!important;align-items:center!important;gap:9px!important;margin-top:18px!important;padding-top:14px!important;border-top:1px solid rgba(255,255,255,.14)!important;color:#E8D8B8!important;font-size:11px!important;text-decoration:none!important}
+#top .hero-proof-link:hover{color:#fff!important}
+@media(max-width:900px){#top .hero-layout{grid-template-columns:1fr!important;gap:20px!important}#top .hero-proof{max-width:620px!important;margin:0 0 82px!important}#top .hero-proof-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+@media(max-width:600px){#top .hero-layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:18px!important}#top .hero-proof{margin:0 0 78px!important;padding:18px!important}#top .hero-proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}#top .hero-proof-item strong{font-size:25px!important}.panel--hero .content{padding-top:120px!important;padding-bottom:24px!important}}
+/* A coherent, custom-looking multi-step project form */
+#quiz .sec-head{max-width:760px!important;margin-inline:auto!important;text-align:center!important}
+#quiz .project-quiz{width:min(100%,850px)!important;margin:34px auto 0!important;padding:clamp(20px,3vw,34px)!important;border:1px solid rgba(247,245,240,.2)!important;border-radius:24px!important;background:linear-gradient(145deg,rgba(25,24,21,.84),rgba(25,24,21,.68))!important;box-shadow:0 28px 80px rgba(0,0,0,.26)!important;backdrop-filter:blur(18px)!important;-webkit-backdrop-filter:blur(18px)!important}
+#quiz .quiz-progress{height:4px!important;overflow:hidden!important;border-radius:99px!important;background:rgba(255,255,255,.14)!important;margin:0 0 26px!important}
+#quiz .quiz-progress span{display:block!important;height:100%!important;border-radius:inherit!important;background:linear-gradient(90deg,#BFA77C,#E8D8B8)!important;transition:width .3s ease!important}
+#quiz .quiz-step[hidden]{display:none!important}
+#quiz .quiz-step-label{display:flex!important;align-items:center!important;gap:12px!important;margin:0 0 24px!important;color:#F7F5F0!important;font-size:17px!important;font-weight:600!important}
+#quiz .quiz-step-label b{display:grid!important;place-items:center!important;width:38px!important;height:38px!important;border:1px solid rgba(232,216,184,.35)!important;border-radius:50%!important;background:rgba(232,216,184,.1)!important;color:#E8D8B8!important;font-size:11px!important;letter-spacing:.08em!important}
+#quiz .quiz-field{display:block!important;min-width:0!important;margin:0 0 22px!important;padding:0!important;border:0!important}
+#quiz .quiz-field>span,#quiz .quiz-field legend{display:block!important;margin:0 0 10px!important;padding:0!important;color:#E5DFD3!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important}
+#quiz .quiz-field input:not([type=radio]),#quiz .quiz-field textarea,#quiz .quiz-field select{display:block!important;width:100%!important;min-height:52px!important;padding:14px 16px!important;border:1px solid rgba(247,245,240,.2)!important;border-radius:13px!important;background:rgba(255,255,255,.07)!important;color:#F7F5F0!important;font:500 14px/1.45 'DM Sans',sans-serif!important;box-shadow:none!important;outline:none!important}
+#quiz .quiz-field textarea{min-height:112px!important;resize:vertical!important}
+#quiz .quiz-field input::placeholder,#quiz .quiz-field textarea::placeholder{color:rgba(247,245,240,.48)!important}
+#quiz .quiz-field input:focus,#quiz .quiz-field textarea:focus,#quiz .quiz-field select:focus{border-color:#D8C29B!important;box-shadow:0 0 0 3px rgba(216,194,155,.13)!important}
+#quiz .quiz-field select{appearance:none!important;-webkit-appearance:none!important;padding-right:48px!important}
+#quiz .quiz-select-wrap{position:relative!important}
+#quiz .quiz-select-native{position:absolute!important;width:1px!important;height:1px!important;min-height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+#quiz .quiz-select-trigger{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;width:100%!important;min-height:54px!important;padding:13px 16px!important;border:1px solid rgba(247,245,240,.2)!important;border-radius:13px!important;background:rgba(255,255,255,.07)!important;color:#F7F5F0!important;text-align:left!important;font:500 14px/1.4 'DM Sans',sans-serif!important;cursor:pointer!important}
+#quiz .quiz-select-trigger:focus-visible{outline:2px solid #D8C29B!important;outline-offset:3px!important}
+#quiz .quiz-select-trigger .select-arrow{width:9px!important;height:9px!important;flex:0 0 9px!important;border-right:1.5px solid #E8D8B8!important;border-bottom:1.5px solid #E8D8B8!important;transform:rotate(45deg) translateY(-2px)!important;transition:transform .2s ease!important}
+#quiz .quiz-select-wrap.is-open .quiz-select-trigger .select-arrow{transform:rotate(225deg) translate(-2px,-2px)!important}
+#quiz .quiz-select-options{position:absolute!important;z-index:30!important;top:calc(100% + 8px)!important;left:0!important;right:0!important;display:none!important;max-height:250px!important;overflow:auto!important;padding:7px!important;border:1px solid rgba(232,216,184,.26)!important;border-radius:15px!important;background:#24221D!important;box-shadow:0 20px 50px rgba(0,0,0,.4)!important}
+#quiz .quiz-select-wrap.is-open .quiz-select-options{display:grid!important;gap:3px!important}
+#quiz .quiz-select-option{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:44px!important;width:100%!important;padding:10px 12px!important;border:0!important;border-radius:9px!important;background:transparent!important;color:#F7F5F0!important;text-align:left!important;font:500 13px/1.4 'DM Sans',sans-serif!important;cursor:pointer!important}
+#quiz .quiz-select-option:hover,#quiz .quiz-select-option[aria-selected=true]{background:rgba(216,194,155,.14)!important;color:#E8D8B8!important}
+#quiz .quiz-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#quiz .quiz-options label{position:relative!important;display:block!important;margin:0!important;cursor:pointer!important}
+#quiz .quiz-options input{position:absolute!important;opacity:0!important;pointer-events:none!important}
+#quiz .quiz-options label span{display:flex!important;align-items:center!important;min-height:52px!important;padding:12px 15px!important;border:1px solid rgba(247,245,240,.18)!important;border-radius:13px!important;background:rgba(255,255,255,.045)!important;color:#F1EEE7!important;font-size:13px!important;line-height:1.4!important;transition:background .2s,border-color .2s,color .2s!important}
+#quiz .quiz-options input:checked+span{border-color:#D8C29B!important;background:rgba(216,194,155,.15)!important;color:#F7F5F0!important;box-shadow:inset 0 0 0 1px rgba(216,194,155,.12)!important}
+#quiz .quiz-options input:focus-visible+span{outline:2px solid #D8C29B!important;outline-offset:3px!important}
+#quiz .quiz-consent{display:grid!important;grid-template-columns:18px minmax(0,1fr)!important;gap:10px!important;align-items:start!important;margin:18px 0!important;color:#D1CCC2!important;font-size:11px!important;line-height:1.65!important}
+#quiz .quiz-consent input{width:17px!important;height:17px!important;margin:2px 0 0!important;accent-color:#D8C29B!important}
+#quiz .quiz-consent a{color:#E8D8B8!important;text-decoration:underline!important;text-underline-offset:3px!important}
+#quiz .quiz-controls{display:flex!important;justify-content:space-between!important;gap:12px!important;margin-top:24px!important}
+#quiz .quiz-controls button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:48px!important;padding:12px 22px!important;border:1px solid rgba(247,245,240,.22)!important;border-radius:999px!important;background:rgba(255,255,255,.07)!important;color:#F7F5F0!important;font:600 12px/1.2 'DM Sans',sans-serif!important;cursor:pointer!important}
+#quiz #quizNext,#quiz #quizSubmit{margin-left:auto!important;border-color:#D8C29B!important;background:linear-gradient(135deg,#E8D8B8,#CDB58A)!important;color:#211D16!important}
+#quiz .quiz-controls button:disabled{opacity:.42!important;cursor:not-allowed!important}
+#quiz .quiz-status{min-height:20px!important;margin:15px 0 0!important;color:#D8C29B!important;font-size:12px!important;text-align:right!important}
+#quiz .quiz-success{padding:24px 10px!important;text-align:center!important}
+#quiz .quiz-success>span{display:grid!important;place-items:center!important;width:54px!important;height:54px!important;margin:0 auto 15px!important;border-radius:50%!important;background:rgba(216,194,155,.16)!important;color:#E8D8B8!important;font-size:26px!important}
+#quiz .quiz-success h3{margin:0 0 8px!important;color:#F7F5F0!important;font-size:24px!important}
+#quiz .quiz-success p{color:#D1CCC2!important;line-height:1.7!important}
+@media(max-width:600px){#quiz .project-quiz{padding:18px!important;border-radius:18px!important}#quiz .quiz-options{grid-template-columns:1fr!important}#quiz .quiz-controls button{padding:11px 16px!important;min-height:46px!important}#quiz .quiz-step-label{font-size:15px!important}}
+
 </style>
 <link rel="stylesheet" href="/site-theme.css?v=20261117-r11">
 <link rel="stylesheet" href="/site-premium.css?v=20261117-r14"><link rel="stylesheet" href="/site-redesign.css?v=20261121-r2">
@@ -2265,6 +2332,40 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
  form.addEventListener('submit',function(e){e.preventDefault();if(!valid())return;var d=new FormData(form),message=['Расчёт проекта с сайта','Тип мебели: '+(d.get('furniture_type')||'не указан'),'Стиль: '+(d.get('style')||'не указан'),'Размеры: '+(d.get('dimensions')||'не указаны'),'Пожелания: '+(d.get('details')||'не указаны')].join('\n');var payload={name:d.get('name'),phone:d.get('phone'),message:message,city:d.get('city'),furniture_type:d.get('furniture_type'),style:d.get('style'),source:'quiz',page:location.pathname,personal_data_consent:d.get('personal_data_consent')==='on',website:d.get('website')||''};submit.disabled=true;submit.textContent='Отправляем…';status.textContent='Передаём параметры проекта в мастерскую…';fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Не удалось отправить данные проекта');return j})}).then(function(){form.innerHTML='<div class="quiz-success"><span>✓</span><h3>{{quiz.success_title}}</h3><p>{{quiz.success_text}}</p></div>'}).catch(function(err){status.textContent=err.message;submit.disabled=false;submit.innerHTML='Повторить отправку <span aria-hidden="true">↗</span>'});});
  show();
 })();
+
+<script>
+/* Accessible branded dropdowns for the project calculator; native select remains the data source. */
+(function(){
+  var form=document.getElementById('projectQuiz');if(!form)return;
+  var selects=form.querySelectorAll('select');
+  Array.prototype.forEach.call(selects,function(select){
+    if(select.dataset.customized==='1')return;
+    select.dataset.customized='1';
+    var wrap=document.createElement('div');wrap.className='quiz-select-wrap';
+    select.parentNode.insertBefore(wrap,select);wrap.appendChild(select);
+    select.classList.add('quiz-select-native');
+    var trigger=document.createElement('button');trigger.type='button';trigger.className='quiz-select-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+    var label=document.createElement('span');label.textContent=select.options[select.selectedIndex]?.text||'Выберите вариант';
+    var arrow=document.createElement('i');arrow.className='select-arrow';arrow.setAttribute('aria-hidden','true');trigger.append(label,arrow);
+    var list=document.createElement('div');list.className='quiz-select-options';list.setAttribute('role','listbox');list.tabIndex=-1;
+    var opts=[];
+    Array.prototype.forEach.call(select.options,function(opt,index){
+      var b=document.createElement('button');b.type='button';b.className='quiz-select-option';b.setAttribute('role','option');b.setAttribute('aria-selected',String(opt.value===select.value));b.textContent=opt.text;b.disabled=opt.disabled;
+      b.addEventListener('click',function(){select.value=opt.value;select.dispatchEvent(new Event('change',{bubbles:true}));label.textContent=opt.text;opts.forEach(function(x){x.setAttribute('aria-selected',String(x===b))});close();trigger.focus()});
+      list.appendChild(b);opts.push(b);
+    });
+    wrap.append(trigger,list);
+    function close(){wrap.classList.remove('is-open');trigger.setAttribute('aria-expanded','false')}
+    function open(){wrap.classList.add('is-open');trigger.setAttribute('aria-expanded','true')}
+    trigger.addEventListener('click',function(){wrap.classList.contains('is-open')?close():open()});
+    trigger.addEventListener('keydown',function(e){if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();open();var first=opts.find(function(x){return !x.disabled});if(first)first.focus()}});
+    list.addEventListener('keydown',function(e){var enabled=opts.filter(function(x){return !x.disabled}),i=enabled.indexOf(document.activeElement);if(e.key==='Escape'){e.preventDefault();close();trigger.focus()}else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();i=(i+(e.key==='ArrowDown'?1:-1)+enabled.length)%enabled.length;if(enabled[i])enabled[i].focus()}else if(e.key==='Tab'){close()}});
+    select.addEventListener('change',function(){var opt=select.options[select.selectedIndex];label.textContent=opt?opt.text:'Выберите вариант';opts.forEach(function(x,i){x.setAttribute('aria-selected',String(select.options[i]&&select.options[i].value===select.value))})});
+    document.addEventListener('click',function(e){if(!wrap.contains(e.target))close()});
+  });
+})();
+</script>
+
 </script>
 {{{code.body}}}
 </body>
