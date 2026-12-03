@@ -1451,6 +1451,22 @@ footer .footer-contact-icons .max-mark{display:block!important;width:18px!import
  .quiz-messengers>a{min-height:42px!important;padding:10px 12px!important}
 }
 
+
+/* VISITOR RENDER SAFETY: prevent broken/third-party SVGs and hidden sections */
+html body svg{max-width:34px!important;max-height:34px!important}
+html body a svg{flex:0 0 auto!important;width:20px!important;height:20px!important;max-width:20px!important;max-height:20px!important;overflow:visible!important}
+html body .svc svg{width:34px!important;height:34px!important;max-width:34px!important;max-height:34px!important}
+html body .guar .ico svg{width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important}
+html body .vb-play svg{width:22px!important;height:22px!important;max-width:22px!important;max-height:22px!important}
+html body .c-ico svg,html body #contacts .c-ico svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}
+html body .footer-contact-icons svg,html body .quiz-messengers svg,html body .header-messengers svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}
+html.js .reveal,html.js .rv,html.js .reveal:not(.in),html.js .rv:not(.in){opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important}
+.panel{content-visibility:visible!important;contain-intrinsic-size:none!important}
+#top .hero-photo{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important}
+#top .hero-photo img{display:block!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:cover!important;object-position:center!important}
+#top .hero-layout,#top .hero-wrap{position:relative!important;z-index:2!important}
+@media(max-width:860px){html body a svg{width:18px!important;height:18px!important;max-width:18px!important;max-height:18px!important}}
+
 </style>
 <link rel="stylesheet" href="/site-theme.css?v=20261117-r11">
 <link rel="stylesheet" href="/site-premium.css?v=20261117-r14"><link rel="stylesheet" href="/site-redesign.css?v=20261121-r2">
