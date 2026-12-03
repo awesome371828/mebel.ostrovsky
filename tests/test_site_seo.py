@@ -96,6 +96,25 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn('id="projectQuiz"', self.page)
         self.assertIn('id="contacts"', self.page)
 
+
+    def test_public_page_cannot_hide_sections_when_animation_js_fails(self):
+        self.assertIn("html.js .reveal,html.js .rv", self.page)
+        self.assertIn("opacity:1!important;visibility:visible!important", self.page)
+        self.assertIn(".panel{content-visibility:visible!important", self.page)
+
+    def test_all_inline_svg_have_a_global_size_guard(self):
+        self.assertIn("html body svg{max-width:34px!important;max-height:34px!important}", self.page)
+        self.assertIn("html body a svg{", self.page)
+        self.assertIn("max-width:20px!important;max-height:20px!important", self.page)
+        self.assertIn("html body .svc svg{width:34px!important;height:34px!important", self.page)
+        self.assertIn("html body .footer-contact-icons svg", self.page)
+        self.assertIn("html body .quiz-messengers svg", self.page)
+
+    def test_hero_photo_is_a_full_bleed_background_not_a_content_element(self):
+        self.assertIn('#top .hero-photo{position:absolute!important;inset:0!important', self.page)
+        self.assertIn('#top .hero-photo img{display:block!important;width:100%!important;height:100%!important', self.page)
+        self.assertIn('object-fit:cover!important', self.page)
+
     def test_forms_keep_consent_and_contact_links(self):
         self.assertIn('name="personal_data_consent"', self.page)
         self.assertIn("/personal-data-consent", self.page)
