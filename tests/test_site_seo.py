@@ -133,7 +133,7 @@ class SiteRegressionTests(unittest.TestCase):
         for fragment in (
             ".quiz-select-trigger", ".quiz-select-options", ".quiz-select-option",
             "#quiz .quiz-options label span", "#quiz .quiz-controls button",
-            "#quiz .quiz-consent", "role=\"listbox\"",
+            "#quiz .quiz-consent", "setAttribute('role','listbox')",
             "aria-haspopup','listbox'", "select.dispatchEvent(new Event('change'",
         ):
             self.assertIn(fragment, self.page)
