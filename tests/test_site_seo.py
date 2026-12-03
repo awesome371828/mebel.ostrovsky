@@ -115,6 +115,38 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn('#top .hero-photo img{display:block!important;width:100%!important;height:100%!important', self.page)
         self.assertIn('object-fit:cover!important', self.page)
 
+
+    def test_hero_proof_is_a_responsive_card_not_a_plain_text_stack(self):
+        for fragment in (
+            "#top .hero-proof{display:block!important",
+            "#top .hero-proof-grid{display:grid!important",
+            "grid-template-columns:repeat(2,minmax(0,1fr))!important",
+            "#top .hero-proof-item strong{display:block!important",
+        ):
+            self.assertIn(fragment, self.page)
+
+    def test_header_contact_controls_do_not_overlap_the_navigation(self):
+        self.assertIn("#header .header-call,#header .header-messengers{display:none!important}", self.page)
+        self.assertIn("#header .burger{margin-left:auto!important}", self.page)
+
+    def test_project_quiz_has_branded_controls_and_custom_city_dropdown(self):
+        for fragment in (
+            ".quiz-select-trigger", ".quiz-select-options", ".quiz-select-option",
+            "#quiz .quiz-options label span", "#quiz .quiz-controls button",
+            "#quiz .quiz-consent", "role=\"listbox\"",
+            "aria-haspopup','listbox'", "select.dispatchEvent(new Event('change'",
+        ):
+            self.assertIn(fragment, self.page)
+        self.assertIn("quiz-select-native", self.page)
+        self.assertIn("custom||f).focus()", self.page)
+
+    def test_local_business_schema_and_search_engine_verification_remain(self):
+        self.assertIn('"@type": ["LocalBusiness", "HomeAndConstructionBusiness"]', self.page)
+        self.assertIn('name="yandex-verification"', self.page)
+        self.assertIn('name="google-site-verification"', self.page)
+        self.assertIn('rel="canonical"', self.page)
+        self.assertIn('application/ld+json', self.page)
+
     def test_forms_keep_consent_and_contact_links(self):
         self.assertIn('name="personal_data_consent"', self.page)
         self.assertIn("/personal-data-consent", self.page)
