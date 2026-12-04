@@ -1,5 +1,7 @@
 import pathlib
 import unittest
+
+from admin_templates import ADMIN_HTML, ADMIN_LOGIN_HTML
 import xml.etree.ElementTree as ET
 
 import mebel
@@ -173,6 +175,28 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertEqual(ctx["reviews"]["items"][0]["name"], first["name"])
         self.assertEqual(ctx["reviews"]["items"][0]["text"], first["text"])
 
+
+    def test_quiz_city_select_is_single_accessible_control(self):
+        self.assertIn('<div class="quiz-field"><label for="quizCity">', self.page)
+        self.assertIn("select.setAttribute('aria-hidden','true');select.tabIndex=-1;", self.page)
+        self.assertIn("#quiz .quiz-select-native{position:absolute!important", self.page)
+        self.assertNotIn('<label class="quiz-field"><span>{{quiz.city_label}}</span><select name="city"', self.page)
+
+    def test_page_script_tags_are_balanced(self):
+        self.assertEqual(self.page.count("<script"), self.page.count("</script>"))
+
+    def test_one_final_public_design_layer_remains(self):
+        self.assertIn('id="ostrovsky-unified-design-system-2026"', self.page)
+        self.assertNotIn('id="ostrovsky-turquoise-finish"', self.page)
+        self.assertNotIn('id="ostrovsky-site-unified-turquoise-2026"', self.page)
+        self.assertNotIn('id="ostrovsky-editorial-unified-final"', self.page)
+
+    def test_admin_templates_use_one_coherent_dark_skin(self):
+        self.assertIn('id="ostrovskyAdminUnified2026"', ADMIN_HTML)
+        self.assertNotIn('id="ostrovskyAdminGlass2026"', ADMIN_HTML)
+        self.assertNotIn('id="ostrovskyAdminEditorial2026"', ADMIN_HTML)
+        self.assertIn('id="ostrovskyLoginUnified2026"', ADMIN_LOGIN_HTML)
+        self.assertNotIn('ostrovskyLoginEditorial2026', ADMIN_LOGIN_HTML)
 
 if __name__ == "__main__":
     unittest.main()
