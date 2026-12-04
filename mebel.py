@@ -6062,7 +6062,139 @@ class Handler(BaseHTTPRequestHandler):
             if not lead:
                 self._send(404,build_404(load_data()),"text/html; charset=utf-8");return
             status={"new":"Новая","in_work":"В работе","measurement":"Замер","calculation":"Расчёт","contract":"Договор","done":"Завершена"}.get(lead.get("status"),"В работе")
-            html="""<!doctype html><html lang='ru'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Статус заказа — Кухни Островский</title><body class='client-portal'><style>body{font-family:system-ui;background:#0d0b08;color:#f5efe3;margin:0;padding:30px}.card{max-width:760px;margin:40px auto;padding:30px;border:1px solid #5d4a2b;border-radius:18px;background:#17130d}h1{font-family:Georgia,serif}.status{font-size:28px;color:#ecd09c;margin:20px 0}.muted{color:#b9ad9a}</style>
+            html="""<!doctype html><html lang='ru'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>Статус заказа — Кухни Островский</title><body class='client-portal'><style>body{font-family:system-ui;background:#0d0b08;color:#f5efe3;margin:0;padding:30px}.card{max-width:760px;margin:40px auto;padding:30px;border:1px solid #5d4a2b;border-radius:18px;background:#17130d}h1{font-family:Georgia,serif}.status{font-size:28px;color:#ecd09c;margin:20px 0}.muted{color:#b9ad9a}
+/* FINAL PUBLIC-SITE POLISH — consistent dark editorial system */
+:root{
+ --site-bg:#252a25!important;
+ --site-bg-2:#2b312b!important;
+ --site-card:#303830!important;
+ --site-card-2:#343c35!important;
+ --site-text:#f0eee7!important;
+ --site-muted:#b8beb4!important;
+ --site-line:rgba(232,235,224,.16)!important;
+ --site-accent:#91aaa0!important;
+ --site-accent-hover:#a2b9ae!important;
+ --site-font:'Manrope',Arial,sans-serif!important;
+}
+html,body{background:var(--site-bg)!important;color:var(--site-text)!important;font-family:var(--site-font)!important}
+body{background-image:linear-gradient(180deg,#252a25,#222722 52%,#252a25)!important}
+body,body *:not(svg):not(path):not(i):not(.icon){font-family:var(--site-font)}
+h1,h2,h3,h4,h5,h6,.logo .brand-txt .name,.stat .num,.step .n,.footer .flogo{
+ font-family:var(--site-font)!important;letter-spacing:-.035em!important
+}
+h1,h2,h3,h4,h5,h6{font-weight:600!important}
+p,li,label,input,textarea,select,button,a{font-family:var(--site-font)!important}
+.panel:not(.panel--hero),#about,#process,.local-seo-panel,#lead,#quiz{
+ background-color:var(--site-bg)!important;color:var(--site-text)!important
+}
+.panel:not(.panel--hero):nth-of-type(even){background-color:var(--site-bg-2)!important}
+.panel:not(.panel--hero)>.bg,#about>.bg,#process>.bg,.local-seo-panel>.bg{
+ display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+ opacity:1!important;filter:saturate(.72) brightness(.66)!important;
+ background-size:cover!important;background-position:center!important;background-repeat:no-repeat!important;
+ pointer-events:none!important
+}
+.panel:not(.panel--hero)>.bg:after,#about>.bg:after,#process>.bg:after,.local-seo-panel>.bg:after{
+ content:""!important;position:absolute!important;inset:0!important;
+ background:linear-gradient(90deg,rgba(23,28,23,.88),rgba(23,28,23,.68) 52%,rgba(23,28,23,.84))!important;
+}
+.panel:not(.panel--hero)>.wrap,.panel:not(.panel--hero)>.content,
+#about>.wrap,#process>.wrap,.local-seo-panel>.wrap{position:relative!important;z-index:2!important}
+.panel:not(.panel--hero) .sec-head h2,.panel:not(.panel--hero) h2,
+.panel:not(.panel--hero) .about-body h2,.panel:not(.panel--hero) .contact-info h2,
+#about h2,#process h2{color:var(--site-text)!important;-webkit-text-fill-color:var(--site-text)!important;background:none!important}
+.panel:not(.panel--hero) p,.panel:not(.panel--hero) .sub,
+.panel:not(.panel--hero) .sec-head p,.panel:not(.panel--hero) .section-note,
+.panel:not(.panel--hero) .about-body p{color:var(--site-muted)!important}
+.kicker,.eyebrow,.sec-head .kicker,.about-body .kicker{color:var(--site-accent)!important;-webkit-text-fill-color:var(--site-accent)!important}
+.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block,.car-slide,
+#lead .lead-shell,#quiz .project-quiz{
+ background:linear-gradient(145deg,rgba(55,64,56,.96),rgba(43,50,44,.97))!important;
+ color:var(--site-text)!important;border:1px solid var(--site-line)!important;
+ border-radius:16px!important;box-shadow:0 12px 32px rgba(0,0,0,.16)!important;
+}
+.stat .num,.step .n{color:#b5c8bd!important;-webkit-text-fill-color:#b5c8bd!important;background:none!important}
+.stat .lbl,.svc p,.step p,.guar p,.city p,.about-card p,.rev-card p,.rev-text,.rev-sub{
+ color:var(--site-muted)!important
+}
+.stat h3,.svc h3,.step h3,.guar h3,.city h3,.about-card h3,.rev-name{
+ color:var(--site-text)!important
+}
+#header,#header.solid{
+ background:rgba(35,41,36,.96)!important;color:var(--site-text)!important;
+ border-bottom:1px solid var(--site-line)!important;box-shadow:0 8px 26px rgba(0,0,0,.16)!important;
+ backdrop-filter:blur(16px)!important;-webkit-backdrop-filter:blur(16px)!important
+}
+#header a,#menu a,#header .header-call{color:#e4e8df!important}
+#menu a.active,#menu a:hover{color:var(--site-accent-hover)!important}
+#menu{background:#292f29!important}
+#header .header-messengers>a{background:#303830!important;border:1px solid var(--site-line)!important;color:var(--site-text)!important}
+footer,.footer{background:#202620!important;color:var(--site-muted)!important;border-top:1px solid var(--site-line)!important}
+footer a,.footer a,footer .flogo{color:var(--site-text)!important}
+#lead .lead-copy h2,#lead .lead-copy p,#lead .site-lead-form label>span,
+#lead .lead-simple-kicker b,#lead .lead-simple-choice>span,
+#quiz .quiz-field>span,#quiz .quiz-field legend,#quiz .quiz-step-label{color:var(--site-text)!important}
+#lead input,#lead textarea,#lead select,#quiz input:not([type=radio]),#quiz textarea,#quiz select,#quiz .quiz-select-trigger{
+ background:#222922!important;color:var(--site-text)!important;border:1px solid var(--site-line)!important;
+ border-radius:9px!important;box-shadow:none!important;font:500 14px/1.5 var(--site-font)!important
+}
+#lead input::placeholder,#lead textarea::placeholder,#quiz input::placeholder,#quiz textarea::placeholder{color:#929d92!important}
+#lead .choice,#quiz .quiz-options label span,#quiz .quiz-controls button,
+#quiz .quiz-select-options{background:#303830!important;color:var(--site-text)!important;border:1px solid var(--site-line)!important}
+#lead .choice.is-selected,#lead .choice[aria-pressed=true],#quiz .quiz-options input:checked+span,
+#quiz .quiz-select-option:hover,#quiz .quiz-select-option[aria-selected=true]{
+ background:rgba(145,170,160,.18)!important;border-color:var(--site-accent)!important;color:#fff!important
+}
+#quiz .quiz-select-option{color:var(--site-text)!important}
+#quiz .quiz-consent,#lead .lead-legal-links a,#lead .lead-consent span,#lead .lead-note{color:var(--site-muted)!important}
+#quiz #quizNext,#quiz #quizSubmit{background:var(--site-accent)!important;color:#172019!important;border-color:var(--site-accent)!important}
+#quiz #quizNext:hover,#quiz #quizSubmit:hover{background:var(--site-accent-hover)!important}
+/* One restrained button language across links, forms, sliders and contact actions */
+.btn,.panel .btn,.c-action,.site-lead-form .lead-submit,
+#quiz button,.quiz-messengers>a,.footer-contact-icons>a,
+.car-nav,.lb-nav,.lb-close,.car-dot,.cookie-bar .btn{
+ font-family:var(--site-font)!important;font-weight:650!important;letter-spacing:.015em!important;
+ text-transform:none!important;box-shadow:none!important;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease!important
+}
+.btn,.panel .btn,.site-lead-form .lead-submit,#quiz button:not(.quiz-select-option),
+.cookie-bar .btn{
+ min-height:46px!important;padding:12px 21px!important;border-radius:9px!important;
+ border:1px solid rgba(145,170,160,.38)!important;font-size:13px!important;line-height:1.2!important
+}
+.btn-solid,.panel .btn-solid,.site-lead-form .lead-submit,
+#quiz #quizNext,#quiz #quizSubmit,.cookie-bar .btn{
+ background:#829d91!important;color:#172019!important;border-color:#829d91!important;
+ box-shadow:0 5px 16px rgba(0,0,0,.16)!important
+}
+.btn-solid:hover,.panel .btn-solid:hover,.site-lead-form .lead-submit:hover,
+#quiz #quizNext:hover,#quiz #quizSubmit:hover,.cookie-bar .btn:hover{
+ background:#a0b7aa!important;border-color:#a0b7aa!important;color:#172019!important;transform:translateY(-1px)!important
+}
+.btn-line,.panel:not(.panel--hero) .btn-line{
+ background:rgba(255,255,255,.035)!important;color:#e8ebe4!important;
+ border:1px solid rgba(232,235,224,.3)!important
+}
+.btn-line:hover,.panel:not(.panel--hero) .btn-line:hover{
+ background:rgba(145,170,160,.13)!important;border-color:var(--site-accent)!important;color:#fff!important;transform:translateY(-1px)!important
+}
+.c-action{min-height:44px!important;padding:11px 16px!important;border-radius:9px!important;border:1px solid var(--site-line)!important;background:#303830!important;color:var(--site-text)!important}
+.c-action.c-call{background:#829d91!important;color:#172019!important;border-color:#829d91!important}
+.c-action.c-tg,.c-action.c-max{background:#303830!important;color:var(--site-text)!important}
+.car-nav,.lb-nav,.lb-close{background:#303830!important;color:var(--site-text)!important;border:1px solid var(--site-line)!important}
+.car-nav:hover,.lb-nav:hover,.lb-close:hover{background:#829d91!important;color:#172019!important}
+.quiz-messengers>a,.footer-contact-icons>a{background:#303830!important;color:var(--site-text)!important;border:1px solid var(--site-line)!important;border-radius:9px!important}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{
+ outline:2px solid var(--site-accent)!important;outline-offset:3px!important
+}
+.btn:disabled,button:disabled{opacity:.55!important;cursor:not-allowed!important;transform:none!important}
+@media(max-width:860px){#menu{background:#292f29!important}#menu a{color:var(--site-text)!important}}
+@media(max-width:600px){
+ .panel:not(.panel--hero){padding-top:60px!important;padding-bottom:60px!important}
+ .btn,.panel .btn,.site-lead-form .lead-submit,#quiz button:not(.quiz-select-option),.cookie-bar .btn{min-height:46px!important;padding:12px 16px!important;font-size:12px!important}
+}
+@media(prefers-reduced-motion:reduce){.btn,.c-action,.car-nav,.lb-nav,.lb-close{transition:none!important}}
+
+</style>
 <div class='card'><h1>Личный кабинет клиента</h1><p class='muted'>Кухни Островский</p><div class='status'>"""+_escape(status)+"</div><p>Заявка: "+_escape(lead.get("id"))+"</p><p>Город: "+_escape(lead.get("city") or "—")+"</p><p>Тип мебели: "+_escape(lead.get("furniture_type") or "—")+"</p><p>Сообщение: "+_escape(lead.get("message") or "—")+"</p>"+("<p><a style='color:#ecd09c' href='"+_escape(lead.get("photo_url"))+"' target='_blank'>Фото помещения</a></p>" if lead.get("photo_url") else "")+"<p class='muted'>Когда статус заявки изменится, обновите эту страницу.</p></div></html>"
             self._send(200,html,"text/html; charset=utf-8","no-cache");return
         if path == "/admin/logout":
