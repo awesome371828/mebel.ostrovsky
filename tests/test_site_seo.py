@@ -197,6 +197,9 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotIn('id="ostrovsky-turquoise-finish"', self.page)
         self.assertNotIn('id="ostrovsky-site-unified-turquoise-2026"', self.page)
         self.assertNotIn('id="ostrovsky-editorial-unified-final"', self.page)
+        self.assertIn('.panel.panel--dark:not(.panel--hero){background-color:var(--site-bg)', self.page)
+        self.assertIn('opacity:.34!important', self.page)
+        self.assertNotIn('background-color:#303835', self.page)
 
     def test_admin_templates_use_one_coherent_dark_skin(self):
         self.assertIn('id="ostrovskyAdminUnified2026"', ADMIN_HTML)
@@ -206,6 +209,12 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotIn('ostAdminUpgrade', ADMIN_HTML)
         self.assertIn('id="ostrovskyLoginUnified2026"', ADMIN_LOGIN_HTML)
         self.assertNotIn('ostrovskyLoginEditorial2026', ADMIN_LOGIN_HTML)
+
+
+    def test_backend_loads_split_template_modules(self):
+        source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
+        self.assertIn("from site_template import PAGE", source)
+        self.assertIn("from admin_templates import ADMIN_LOGIN_HTML, ADMIN_HTML", source)
 
 if __name__ == "__main__":
     unittest.main()
