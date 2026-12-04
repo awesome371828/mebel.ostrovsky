@@ -3783,9 +3783,6 @@ def render_site():
     html = _proxify_urls(html)
     html = _inject_site_ui(html, data)
     html = _notice_inject(html, data.get("site_notice") or {})
-    # The public design system is loaded once from /site-theme.css after all template styles.
-    # Do not append another late inline layer: it previously overrode section backgrounds and
-    # caused scroll-dependent color/contrast regressions.
     with _render_lock:
         _render_cache["sig"] = sig
         _render_cache["html"] = html
