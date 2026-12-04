@@ -160,7 +160,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
            'logo_url': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/logo/logo-256.jpg',
            'telegram': 'https://t.me/fanny161',
            'phone_raw': '+79508465397'},
- 'nav': {'items': [{'label': 'Руководитель', 'href': '#about'},
+ 'nav': {'items': [{'label': 'О мастерской', 'href': '#about'},
                    {'label': 'Работы', 'href': '#works'},
                    {'label': 'Отзывы', 'href': '#reviews'},
                    {'label': 'Услуги', 'href': '#services'},
@@ -170,7 +170,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
          'cta_label': 'Рассчитать проект',
          'cta_href': '#quiz'},
  'hero': {'bg': 'https://sun9-49.vkuserphoto.ru/s/v1/ig2/54RqB_cEOPzF_Xj9-FdI8pIegVBTKXk1KqQ7UYCmZ6CO7lzkigXLPoiQurkUnKJRXvN60EnbppdZ61nbnwiuVh6I.jpg?quality=95&as=1448x1086&from=bu&u=3cGCCyzcPcdydR6nNijaiupMvTquIwYh9wVg-sQITaM&cs=1448x0', 'rotation_enabled': False, 'rotation_interval': 6500, 'rotation_images': ['https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/works/w01.jpg','https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/works/w04.jpg','https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/works/w06.jpg'],
-          'sub': 'Создаем кухни и корпусную мебель «под ключ» в Ростове, Батайске и Азове. Индивидуальный проект от замера до монтажа.',
+          'sub': 'Создаём кухни и корпусную мебель под ключ в Ростове-на-Дону, Батайске и Азове — от первого замера до установки.',
           'btn1': 'Получить консультацию',
           'btn2': 'Смотреть работы',
           'eyebrow': 'Мебель, которая создаёт настроение',
@@ -179,7 +179,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
           'btn1_href': '#consult',
           'btn2_href': '#works',
           'watermark': 'Мебель',
-          'scroll_cue': 'Листайте'},
+          'scroll_cue': 'ПРОКРУТИТЕ ВНИЗ'},
  'stats': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/works/w02.jpg',
            'items': [{'prefix': '', 'num': '10', 'suffix': '+', 'decimal': '', 'label': 'лет опыта'},
                      {'prefix': '', 'num': '5', 'suffix': '', 'decimal': '1', 'label': 'средняя оценка клиентов'},
@@ -197,10 +197,10 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
                         'Гарантия качества'],
            'card_text': 'С командой изготавливаем кухни и корпусную мебель по индивидуальным проектам — с учётом ваших идей, размеров '
                         'и задач.',
-           'text': 'Мы помогаем с планировкой и подбором материалов, предлагаем решения даже для сложных задач — когда другие разводят '
+           'text': 'Помогаем продумать планировку и подобрать материалы. Находим решения даже для сложных помещений и нестандартных задач — '
                    'руками. Ведём вас от консультации и замера до сборки и установки.'},
  'consult': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/consult.jpg',
-             'text': 'Позвоните или напишите нам в Telegram или MAX — расскажем про кухни и мебель, всё обсудим и договоримся о '
+             'text': 'Позвоните или напишите в Telegram или MAX. Обсудим вашу задачу, ответим на вопросы и договоримся о '
                      'бесплатном замере.',
              'title': 'Консультация',
              'kicker': 'Бесплатно',
@@ -236,7 +236,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
            'title': 'Кухни и мебель, которые мы сделали',
            'kicker': 'Наши работы',
            'subtitle': 'Нажмите на фото, чтобы рассмотреть в большом размере.',
-           'hint': 'Листайте',
+           'hint': 'СМОТРИТЕ ПРОЕКТЫ',
            'watermark': 'Работы',
            'more_text': 'Больше работ — в сообществе',
            'more_label': 'ВКонтакте',
@@ -313,8 +313,8 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
                         'avatar': ''}],
              'title': 'Что говорят наши клиенты',
              'kicker': 'Отзывы',
-             'subtitle': 'Реальные отзывы о нашей работе. Листайте влево-вправо.',
-             'hint': 'Листайте',
+             'subtitle': 'Истории клиентов и впечатления от готовых проектов.',
+             'hint': 'СЛЕДУЮЩИЕ ОТЗЫВЫ',
              'watermark': 'Отзывы',
              'video_poster': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/reviews.jpg',
              'more_text': 'Больше отзывов — в нашем сообществе',
@@ -341,15 +341,15 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
                          'title': 'Обновление мебели'}],
               'title': 'Услуги',
               'kicker': 'Что мы делаем',
-              'subtitle': 'Индивидуальный подход к каждому проекту и полный цикл производства.',
+              'subtitle': 'Продумываем каждую деталь и сопровождаем проект от замера до установки.',
               'watermark': 'Услуги'},
  'process': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/process.jpg',
-             'items': [{'n': '01', 'text': 'Вы звоните или пишете — обговариваем задачу и пожелания.', 'title': 'Обращение'},
-                       {'n': '02', 'text': 'Выезжаем, снимаем размеры и обсуждаем планировку. Бесплатно.', 'title': 'Замер'},
-                       {'n': '03', 'text': 'Готовим 3D-проект и подбираем материалы с фурнитурой.', 'title': 'Проект'},
-                       {'n': '04', 'text': 'Фиксируем стоимость и условия, подписываем договор.', 'title': 'Договор'},
+             'items': [{'n': '01', 'text': 'Вы звоните или пишете нам. Обсуждаем задачу, пожелания и сроки.', 'title': 'Обращение'},
+                       {'n': '02', 'text': 'Приезжаем на замер, уточняем размеры и вместе продумываем планировку.', 'title': 'Замер'},
+                       {'n': '03', 'text': 'Готовим 3D-проект, подбираем материалы, фасады и фурнитуру.', 'title': 'Проект'},
+                       {'n': '04', 'text': 'Согласовываем комплектацию, стоимость и сроки, затем заключаем договор.', 'title': 'Договор'},
                        {'n': '05', 'text': 'Изготавливаем мебель на собственном производстве.', 'title': 'Производство'},
-                       {'n': '06', 'text': 'Привозим, собираем и устанавливаем. Сдаём с гарантией.', 'title': 'Доставка и монтаж'}],
+                       {'n': '06', 'text': 'Доставляем мебель, собираем и устанавливаем её. Передаём готовый проект с гарантией.', 'title': 'Доставка и монтаж'}],
              'title': 'Путь от идеи до готовой мебели',
              'kicker': 'Как мы работаем'},
  'guarantees': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/guarantees.jpg',
@@ -373,20 +373,20 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
                       {'name': 'Азов', 'text': 'Индивидуальные проекты, доставка, сборка и установка с гарантией.'}],
             'title': 'Три города — один стандарт качества',
             'kicker': 'Где работаем',
-            'subtitle': 'Бесплатный замер и проект в каждом из городов.'},
+            'subtitle': 'Работаем в Ростове-на-Дону, Батайске и Азове. Замер и проект — бесплатно.'},
  'cta': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/reviews.jpg',
-         'text': 'Позвоните нам — бесплатно проконсультируем, посчитаем и запишем на замер.',
+         'text': 'Обсудим вашу задачу, предварительно рассчитаем стоимость и договоримся о замере.',
          'title': 'Готовы обсудить вашу мебель?',
-         'button': '📞 Позвонить специалисту',
+         'button': 'Позвонить и обсудить проект',
          'phone_raw': '+79508465397'},
  'contacts': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/works/w12.jpg',
               'title': 'Создадим мебель, о которой вы мечтали',
               'kicker': 'Контакты',
               'regions': 'Ростов-на-Дону, Батайск, Азов',
-              'subtitle': 'Позвоните или напишите — ответим быстро и подскажем по всем вопросам.',
+              'subtitle': 'Свяжитесь с нами удобным способом — обсудим проект и ответим на ваши вопросы.',
               'call_label': 'Свяжитесь с нами удобным способом',
               'call_number': '+7 (950) 846-53-97',
-              'call_hint': 'Бесплатная консультация и запись на замер.\nЗвоните или пишите в любой мессенджер.',
+              'call_hint': 'Консультация и замер — бесплатно.\nПозвоните или напишите в удобный мессенджер.',
               'lines': [{'label': 'Регион работы',
                          'value': 'Ростов-на-Дону, Батайск, Азов',
                          'href': '',
@@ -424,7 +424,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
                            'cls': 'c-max',
                            'external': True,
                            'icon': 'M12 3a9 9 0 1 0 8.5 6h-3.2a6 6 0 1 1-1.7-2.1L13 9.5h8V2l-2.2 2.2A8.9 8.9 0 0 0 12 3z'}]},
- 'footer': {'line': 'Кухни и корпусная мебель на заказ — Ростов, Батайск, Азов',
+ 'footer': {'line': 'Кухни и корпусная мебель на заказ · Ростов-на-Дону · Батайск · Азов',
             'copyright': 'Кухни Островский. Все права защищены.',
             'socials': [{'label': 'Позвонить',
                          'href': 'tel:+79508465397',
@@ -1985,7 +1985,112 @@ footer a,.footer a{color:#e7ebe3!important}
  .sec-head{margin-bottom:26px!important}
  .stat{min-height:124px!important}
 }
-@media(prefers-reduced-motion:reduce){
+@media(pre
+/* FINAL PUBLIC PAGE OVERRIDES — real kitchen photography, unified copy typography and surfaces */
+:root{
+ --ep-bg:#252a25!important;--ep-paper:#303830!important;--ep-ink:#f0eee7!important;
+ --ep-muted:#c0c4ba!important;--ep-line:rgba(232,235,224,.16)!important;
+ --ep-accent:#91aaa0!important;--ep-font:'Manrope',Arial,sans-serif!important;
+}
+html,body{background:#252a25!important;color:#f0eee7!important;font-family:var(--ep-font)!important}
+body,body *:not(svg):not(path):not(i):not(.icon){font-family:var(--ep-font)!important}
+h1,h2,h3,h4,h5,h6{font-family:var(--ep-font)!important;font-weight:600!important;letter-spacing:-.035em!important}
+p,li,a,button,label,input,textarea,select,small,strong,span{font-family:var(--ep-font)!important}
+.panel:not(.panel--hero),#about,#process,.local-seo-panel,#lead,#quiz,#contacts{
+ background:#252a25!important;color:var(--ep-ink)!important;
+}
+.panel:not(.panel--hero)>.bg,.panel--dark>.bg,
+#about>.bg,#process>.bg,.local-seo-panel>.bg,
+#lead>.bg,#quiz>.bg,#contacts>.bg{
+ display:block!important;position:absolute!important;inset:0!important;z-index:0!important;
+ opacity:1!important;visibility:visible!important;filter:saturate(.82) brightness(.66)!important;
+ background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+ pointer-events:none!important;
+}
+.panel:not(.panel--hero)>.bg:after,.panel--dark>.bg:after,
+#about>.bg:after,#process>.bg:after,.local-seo-panel>.bg:after,
+#lead>.bg:after,#quiz>.bg:after,#contacts>.bg:after{
+ content:""!important;position:absolute!important;inset:0!important;display:block!important;
+ background:linear-gradient(90deg,rgba(20,25,21,.84),rgba(20,25,21,.68) 52%,rgba(20,25,21,.82))!important;
+}
+.panel:not(.panel--hero)>.wrap,.panel:not(.panel--hero)>.content,
+#about>.wrap,#process>.wrap,.local-seo-panel>.wrap,
+#lead>.wrap,#quiz>.wrap,#contacts>.wrap{position:relative!important;z-index:2!important}
+.panel:not(.panel--hero) h2,.panel:not(.panel--hero) h3,
+.panel:not(.panel--hero) .sec-head h2,.panel:not(.panel--hero) .about-body h2,
+#about h2,#process h2,#lead h2,#quiz h2,#contacts h2{
+ color:#f0eee7!important;-webkit-text-fill-color:#f0eee7!important;background:none!important;
+}
+.panel:not(.panel--hero) p,.panel:not(.panel--hero) .sub,
+.panel:not(.panel--hero) .sec-head p,.panel:not(.panel--hero) .section-note,
+.panel:not(.panel--hero) .about-body p,#lead p,#quiz p,#contacts p{color:#c0c4ba!important}
+.panel .kicker,.panel .eyebrow,.sec-head .kicker,.about-body .kicker{color:#a9c1b5!important;-webkit-text-fill-color:#a9c1b5!important}
+.stat,.svc,.guar,.step,.about-card,.rev-card,.car-slide,.empty,.city,.call-block,
+#lead .lead-shell,#quiz .project-quiz{
+ background:rgba(43,51,44,.94)!important;color:#f0eee7!important;
+ border:1px solid rgba(232,235,224,.17)!important;border-radius:16px!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.2)!important;backdrop-filter:blur(8px)!important;
+}
+.stat .num,.step .n{color:#b5c8bd!important;-webkit-text-fill-color:#b5c8bd!important;background:none!important}
+.stat .lbl,.svc p,.guar p,.step p,.rev-sub,.rev-text,.about-card p,.features li,.city p{color:#c0c4ba!important}
+.stat h3,.svc h3,.guar h3,.step h3,.rev-name,.about-card h3,.city h3{color:#f0eee7!important}
+#header,#header.solid{background:rgba(35,41,36,.96)!important;color:#f0eee7!important;border-bottom:1px solid var(--ep-line)!important;box-shadow:0 8px 26px rgba(0,0,0,.18)!important;backdrop-filter:blur(18px)!important}
+#header a,#menu a,#header .header-call{color:#e8ebe4!important}
+#menu{background:#292f29!important}
+#menu a.active,#menu a:hover{color:#a9c1b5!important}
+#header .header-messengers>a{background:#303830!important;border:1px solid var(--ep-line)!important;color:#f0eee7!important}
+footer,.footer{background:#202620!important;color:#c0c4ba!important;border-top:1px solid var(--ep-line)!important}
+footer a,.footer a,footer .flogo{color:#e8ebe4!important}
+#lead .lead-copy h2,#lead .lead-copy p,#lead .site-lead-form label>span,
+#lead .lead-simple-kicker b,#lead .lead-simple-choice>span,
+#quiz .quiz-field>span,#quiz .quiz-field legend,#quiz .quiz-step-label{color:#f0eee7!important}
+#lead input,#lead textarea,#lead select,#quiz input:not([type=radio]),#quiz textarea,#quiz select,#quiz .quiz-select-trigger{
+ background:#222922!important;color:#f0eee7!important;border:1px solid var(--ep-line)!important;
+ border-radius:9px!important;box-shadow:none!important;font:500 14px/1.5 var(--ep-font)!important;
+}
+#lead input::placeholder,#lead textarea::placeholder,#quiz input::placeholder,#quiz textarea::placeholder{color:#a0a99f!important}
+#lead .choice,#quiz .quiz-options label span,#quiz .quiz-controls button,#quiz .quiz-select-options{
+ background:#303830!important;color:#f0eee7!important;border:1px solid var(--ep-line)!important;
+}
+#lead .choice.is-selected,#lead .choice[aria-pressed=true],#quiz .quiz-options input:checked+span,
+#quiz .quiz-select-option:hover,#quiz .quiz-select-option[aria-selected=true]{
+ background:rgba(145,170,160,.2)!important;border-color:#91aaa0!important;color:#fff!important;
+}
+#quiz .quiz-select-option{color:#f0eee7!important}
+#quiz .quiz-consent,#lead .lead-legal-links a,#lead .lead-consent span,#lead .lead-note{color:#c0c4ba!important}
+#quiz #quizNext,#quiz #quizSubmit{background:#829d91!important;color:#172019!important;border-color:#829d91!important}
+.btn,.panel .btn,.c-action,.site-lead-form .lead-submit,#quiz button,
+.quiz-messengers>a,.footer-contact-icons>a,.car-nav,.lb-nav,.lb-close,.cookie-bar .btn{
+ font-family:var(--ep-font)!important;font-weight:650!important;letter-spacing:.01em!important;
+ text-transform:none!important;box-shadow:none!important;transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease!important;
+}
+.btn,.panel .btn,.site-lead-form .lead-submit,#quiz button:not(.quiz-select-option),.cookie-bar .btn{
+ min-height:46px!important;padding:12px 21px!important;border-radius:9px!important;
+ border:1px solid rgba(145,170,160,.42)!important;font-size:13px!important;line-height:1.25!important;
+}
+.btn-solid,.panel .btn-solid,.site-lead-form .lead-submit,#quiz #quizNext,#quiz #quizSubmit,.cookie-bar .btn{
+ background:#829d91!important;color:#172019!important;border-color:#829d91!important;
+}
+.btn-solid:hover,.panel .btn-solid:hover,.site-lead-form .lead-submit:hover,#quiz #quizNext:hover,#quiz #quizSubmit:hover,.cookie-bar .btn:hover{
+ background:#a0b7aa!important;color:#172019!important;transform:translateY(-1px)!important;
+}
+.btn-line,.panel:not(.panel--hero) .btn-line{
+ background:rgba(255,255,255,.035)!important;color:#f0eee7!important;border:1px solid rgba(232,235,224,.34)!important;
+}
+.btn-line:hover,.panel:not(.panel--hero) .btn-line:hover{background:rgba(145,170,160,.14)!important;border-color:#91aaa0!important;transform:translateY(-1px)!important}
+.c-action,.quiz-messengers>a,.footer-contact-icons>a,.car-nav,.lb-nav,.lb-close{
+ background:#303830!important;color:#f0eee7!important;border:1px solid var(--ep-line)!important;border-radius:9px!important;
+}
+.c-action.c-call{background:#829d91!important;color:#172019!important;border-color:#829d91!important}
+.car-nav:hover,.lb-nav:hover,.lb-close:hover{background:#829d91!important;color:#172019!important}
+.scroll-cue{color:#f0eee7!important;font:700 10px/1.2 var(--ep-font)!important;letter-spacing:.16em!important;text-transform:uppercase!important}
+.scroll-cue span{color:inherit!important}
+.scroll-cue-arrow{color:#a9c1b5!important}
+.btn:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #91aaa0!important;outline-offset:3px!important}
+@media(max-width:860px){#menu{background:#292f29!important}#menu a{color:#f0eee7!important}}
+@media(max-width:600px){.panel:not(.panel--hero){padding-top:62px!important;padding-bottom:62px!important}.btn,.panel .btn,.site-lead-form .lead-submit,#quiz button:not(.quiz-select-option),.cookie-bar .btn{min-height:46px!important;padding:12px 16px!important;font-size:12px!important}}
+
+fers-reduced-motion:reduce){
  .panel,.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block,.car-slide{transition:none!important}
 }
 
