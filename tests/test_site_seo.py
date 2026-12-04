@@ -195,6 +195,8 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn('id="ostrovskyAdminUnified2026"', ADMIN_HTML)
         self.assertNotIn('id="ostrovskyAdminGlass2026"', ADMIN_HTML)
         self.assertNotIn('id="ostrovskyAdminEditorial2026"', ADMIN_HTML)
+        self.assertIn('id="ostAdminStructure2026"', ADMIN_HTML)
+        self.assertNotIn('ostAdminUpgrade', ADMIN_HTML)
         self.assertIn('id="ostrovskyLoginUnified2026"', ADMIN_LOGIN_HTML)
         self.assertNotIn('ostrovskyLoginEditorial2026', ADMIN_LOGIN_HTML)
 
