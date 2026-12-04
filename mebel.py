@@ -2340,7 +2340,136 @@ footer .footer-telegram .telegram-mark{width:24px;height:24px}
 @media(max-width:390px){#quiz .project-quiz{padding:19px 14px!important}#quiz .quiz-step-label{gap:10px!important}#quiz .quiz-step-label>span{font-size:17px!important}.btn{min-height:56px!important;padding:15px 19px!important}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.panel--hero .scroll-cue .line,.panel--hero .scroll-cue .line:after{animation:none!important}}
 </style>
-</head>
+<style id="ostrovsky-editorial-unified-final">
+:root{
+ --bg:#242522!important;--gold:#79adae!important;--gold-soft:#b8d2ce!important;--gold-deep:#4d7778!important;
+ --text:#f2eee6!important;--muted:#c4beb3!important;--ep-line:rgba(239,233,220,.17)!important;
+ --ep-shadow:0 18px 48px rgba(0,0,0,.24)!important;
+}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{background:#242522!important;color:#f2eee6!important}
+body::before{
+ background:
+ radial-gradient(900px 520px at 12% 8%,rgba(190,166,132,.10),transparent 65%),
+ radial-gradient(850px 540px at 88% 40%,rgba(103,157,157,.07),transparent 68%),
+ linear-gradient(180deg,#292a26 0%,#222320 48%,#292923 100%)!important;
+}
+body::after{background:linear-gradient(115deg,transparent 30%,rgba(244,239,229,.018) 50%,transparent 70%)!important}
+.orb-1,.orb-2,.orb-3{opacity:.16!important}
+.panel{background-color:transparent!important}
+.panel .bg{opacity:1!important;filter:none!important;background-size:cover!important;background-position:center!important}
+.panel .bg::after{background:linear-gradient(90deg,rgba(25,26,23,.60) 0%,rgba(25,26,23,.34) 52%,rgba(25,26,23,.54) 100%)!important}
+.panel--center .bg::after{background:linear-gradient(180deg,rgba(25,26,23,.43),rgba(25,26,23,.55))!important}
+.panel--dark .bg::after{background:linear-gradient(180deg,rgba(25,26,23,.48),rgba(25,26,23,.58))!important}
+.panel:not(.panel--hero){
+ background-image:linear-gradient(90deg,transparent calc(50% - 28px),rgba(190,166,132,.72) 50%,transparent calc(50% + 28px));
+ background-repeat:no-repeat;background-size:100% 1px;background-position:top center;
+}
+.gold-divider{opacity:.8!important;gap:12px!important;margin-block:8px!important}
+.gold-divider i{height:1px!important;background:linear-gradient(90deg,transparent,rgba(190,166,132,.7))!important}
+.gold-divider b{width:5px!important;height:5px!important;border-color:#bfae91!important;background:#292a26!important}
+#header,#header.solid{
+ background:rgba(36,37,34,.91)!important;color:#f2eee6!important;
+ border-bottom:1px solid rgba(239,233,220,.13)!important;
+ box-shadow:0 6px 24px rgba(0,0,0,.12)!important;
+ backdrop-filter:blur(14px)!important;-webkit-backdrop-filter:blur(14px)!important;
+}
+#header a,#menu a{color:#f2eee6!important}
+#header .header-call{color:#f2eee6!important}
+#header .header-messengers>a{background:rgba(255,255,255,.055)!important;border:1px solid rgba(239,233,220,.16)!important}
+#menu{background:#292a26!important;border:1px solid rgba(239,233,220,.13)!important}
+#menu a.active{color:#91c2c0!important;background:rgba(121,173,174,.09)!important}
+h1,h2,h3,.sec-head h2{color:#f4f0e8}
+.kicker,.eyebrow{color:#a9c9c4!important;letter-spacing:2.2px!important}
+.panel .content{color:#f2eee6}
+.stat,.service-card,.process-card,.process-item,.rev-card,.city,.call-block,.guarantee-card,.contact-info,.contact-grid>div{
+ background:rgba(39,41,37,.78)!important;border:1px solid rgba(239,233,220,.14)!important;
+ box-shadow:0 14px 36px rgba(0,0,0,.13)!important;backdrop-filter:blur(7px);
+}
+.btn,.quiz-controls button,.car-nav,.lb-nav,.lb-close,.cookie-bar button,.c-action{
+ border-radius:9px!important;letter-spacing:.25px!important;text-transform:none!important;
+ font-weight:650!important;box-shadow:none!important;
+ transition:background .2s ease,border-color .2s ease,color .2s ease,transform .2s ease!important;
+}
+.btn{min-height:54px!important;padding:15px 25px!important}
+.btn-solid,.btn-primary,.quiz-controls #quizNext,.quiz-controls #quizSubmit{
+ background:#78aaaa!important;color:#182321!important;border:1px solid #78aaaa!important;
+}
+.btn:hover,.quiz-controls button:hover,.c-action:hover{transform:translateY(-2px)!important;filter:none!important}
+.btn-outline,.btn-ghost{background:rgba(255,255,255,.045)!important;color:#f2eee6!important;border:1px solid rgba(239,233,220,.3)!important}
+#quiz{background:transparent!important;color:#f2eee6!important;padding-block:clamp(78px,9vw,132px)!important}
+#quiz>.bg{opacity:1!important;filter:none!important}
+#quiz .sec-head h2{color:#f4f0e8!important}
+#quiz .sec-head p{color:#d2ccc1!important}
+#quiz .project-quiz{
+ width:min(100%,900px)!important;margin:30px auto 0!important;
+ padding:clamp(22px,3.8vw,42px)!important;
+ background:rgba(37,39,35,.91)!important;color:#f2eee6!important;
+ border:1px solid rgba(239,233,220,.2)!important;border-radius:16px!important;
+ box-shadow:0 22px 58px rgba(0,0,0,.24)!important;backdrop-filter:blur(12px)!important;
+}
+#quiz .quiz-progress{height:5px!important;background:rgba(255,255,255,.12)!important;border-radius:99px!important}
+#quiz .quiz-progress span{background:#83b8b5!important;border-radius:99px!important}
+#quiz .quiz-step-label{color:#f2eee6!important;display:flex!important;align-items:center!important;gap:14px!important;margin-bottom:24px!important}
+#quiz .quiz-step-label b{background:rgba(121,173,174,.13)!important;color:#a9ceca!important;border:1px solid rgba(121,173,174,.3)!important;border-radius:7px!important;padding:8px 11px!important}
+#quiz .quiz-field>span,#quiz .quiz-field legend{color:#f0ece4!important;font-weight:650!important;font-size:15px!important}
+#quiz .quiz-field input:not([type=radio]),#quiz .quiz-field textarea{
+ min-height:54px!important;padding:14px 16px!important;background:rgba(17,19,17,.62)!important;
+ border:1px solid rgba(239,233,220,.22)!important;border-radius:9px!important;color:#f6f2e9!important;
+ font:500 15px/1.5 'Manrope',system-ui,sans-serif!important;
+}
+#quiz .quiz-field textarea{min-height:104px!important}
+#quiz .quiz-field input::placeholder,#quiz .quiz-field textarea::placeholder{color:#aaa69d!important;opacity:1!important}
+#quiz .quiz-field input:focus,#quiz .quiz-field textarea:focus{outline:none!important;border-color:#83b8b5!important;box-shadow:0 0 0 3px rgba(121,173,174,.13)!important}
+#quiz .quiz-select-native{color:#f2eee6!important}
+#quiz .quiz-select-trigger{min-height:56px!important;padding:14px 16px!important;background:rgba(17,19,17,.72)!important;color:#f6f2e9!important;border:1px solid rgba(239,233,220,.22)!important;border-radius:9px!important}
+#quiz .quiz-select-trigger .select-arrow{border-color:#9fc9c5!important}
+#quiz .quiz-select-options{background:#292b27!important;border:1px solid rgba(239,233,220,.2)!important;border-radius:9px!important;box-shadow:0 18px 42px rgba(0,0,0,.32)!important}
+#quiz .quiz-select-option{min-height:48px!important;color:#f2eee6!important;text-align:left!important}
+#quiz .quiz-select-option:hover,#quiz .quiz-select-option[aria-selected=true]{background:rgba(121,173,174,.17)!important;color:#fff!important}
+#quiz .quiz-options{gap:12px!important}
+#quiz .quiz-options label span{min-height:58px!important;display:flex!important;align-items:center!important;padding:15px 17px!important;
+ background:rgba(17,19,17,.52)!important;border:1px solid rgba(239,233,220,.2)!important;border-radius:9px!important;color:#f2eee6!important;
+ font-size:15px!important;line-height:1.35!important;transition:background .2s,border-color .2s!important}
+#quiz .quiz-options label:hover span{border-color:rgba(131,184,181,.62)!important;background:rgba(121,173,174,.08)!important}
+#quiz .quiz-options input:checked+span{background:rgba(121,173,174,.17)!important;border-color:#83b8b5!important;color:#fff!important}
+#quiz .quiz-consent{color:#c7c1b6!important;line-height:1.55!important}
+#quiz .quiz-consent a{color:#a9ceca!important}
+#quiz .quiz-controls{display:flex!important;gap:12px!important;margin-top:24px!important}
+#quiz .quiz-controls button{min-height:58px!important;padding:15px 24px!important;font-size:15px!important}
+#quiz #quizBack{background:rgba(255,255,255,.055)!important;color:#f2eee6!important;border:1px solid rgba(239,233,220,.2)!important}
+#quiz #quizBack:disabled{opacity:.45!important;cursor:not-allowed!important}
+#quiz #quizNext,#quiz #quizSubmit{background:#83b8b5!important;color:#172321!important;border:1px solid #83b8b5!important}
+#quiz .quiz-status{min-height:22px!important;color:#b5d5d0!important;margin-top:13px!important}
+#quiz .quiz-messengers{display:flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;flex-wrap:wrap!important;margin:24px auto 0!important;color:#d0cabf!important}
+#quiz .quiz-messengers>a{min-height:46px!important;padding:10px 15px!important;border:1px solid rgba(239,233,220,.18)!important;border-radius:8px!important;background:rgba(255,255,255,.045)!important;color:#f2eee6!important}
+#quiz .quiz-messengers img{width:20px!important;height:20px!important;object-fit:contain!important}
+#contacts .c-ico{display:flex!important;align-items:center!important;justify-content:center!important;width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:8px!important;background:rgba(121,173,174,.13)!important;color:#b8d2ce!important}
+.contact-brand-icon{display:inline-block!important;width:22px!important;height:22px!important;min-width:22px!important;object-fit:contain!important;vertical-align:middle!important;border-radius:0!important;background:transparent!important}
+#contacts .c-action{min-height:52px!important;padding:13px 17px!important;background:rgba(255,255,255,.055)!important;color:#f2eee6!important;border:1px solid rgba(239,233,220,.2)!important}
+#contacts .c-action.c-tg,#contacts .c-action.c-max{background:rgba(121,173,174,.12)!important;border-color:rgba(121,173,174,.35)!important}
+footer,.footer{background:#222320!important;color:#c9c3b8!important;border-top:1px solid rgba(239,233,220,.14)!important}
+footer .flogo,footer a{color:#f2eee6!important}
+footer .footer-contact-icons a{border:1px solid rgba(239,233,220,.17)!important;background:rgba(255,255,255,.045)!important;border-radius:8px!important}
+footer .footer-contact-icons img{width:21px!important;height:21px!important;object-fit:contain!important}
+#quiz .quiz-step[hidden]{display:none!important}
+#quiz .quiz-step.is-active{animation:quizStepIn .28s ease both}
+@keyframes quizStepIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:640px){
+ #quiz .project-quiz{padding:20px 16px!important;border-radius:12px!important}
+ #quiz .quiz-options{grid-template-columns:1fr!important}
+ #quiz .quiz-options label span{min-height:54px!important}
+ #quiz .quiz-controls{display:grid!important;grid-template-columns:.8fr 1.4fr!important}
+ #quiz .quiz-controls button{min-width:0!important;padding:13px 12px!important}
+ #quiz .quiz-messengers{justify-content:flex-start!important}
+ .panel:not(.panel--hero){background-size:100% 1px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #quiz .quiz-step.is-active{animation:none!important}
+ html{scroll-behavior:auto!important}
+ *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+</style></head>
 <body>
 
 <div class="progress" id="progress"></div>
@@ -2359,7 +2488,7 @@ footer .footer-telegram .telegram-mark{width:24px;height:24px}
     </a>
     <button class="burger" id="burger" aria-label="Меню"><span></span><span></span><span></span></button>
     <a class="header-call" href="tel:+79508465397" aria-label="Позвонить в мастерскую: +7 950 846-53-97">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg><span>+7 950 846-53-97</span>
+      <img class="contact-brand-icon contact-phone-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDQLB5jPDLsFN7lDIyML7pfoLD14VdD3o2uBXcCcLX6g&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async"><span>+7 950 846-53-97</span>
     </a>
     <div class="header-messengers" aria-label="Мессенджеры мастерской">
       <a class="telegram-link" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="24" height="24" loading="lazy" decoding="async"></a>
@@ -2508,9 +2637,9 @@ footer .footer-telegram .telegram-mark{width:24px;height:24px}
     </form>
     <div class="quiz-messengers" aria-label="Другие способы связи">
       <span>Удобнее напрямую?</span>
-      <a href="tel:+79508465397" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg>Телефон</a>
+      <a href="tel:+79508465397" aria-label="Позвонить"><img class="contact-brand-icon contact-phone-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDQLB5jPDLsFN7lDIyML7pfoLD14VdD3o2uBXcCcLX6g&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async">Телефон</a>
       <a class="quiz-telegram" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="19" height="19" loading="lazy" decoding="async">Telegram</a>
-      <a href="{{brand.vk}}" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M3.5 7.2h3.2c.2 4.1 1.9 5.8 3.2 6.2V7.2h3v3.6c1.3-.1 2.7-1.7 3.2-3.6h3.1c-.3 2.2-2 4-3.1 4.8 1.1.6 3.1 2.1 3.8 4.8h-3.4c-.6-1.8-2.1-3.2-3.6-3.3v3.3h-.4C6.7 16.8 3.7 13.4 3.5 7.2z"/></svg>ВКонтакте</a>
+      <a href="{{brand.vk}}" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><img class="contact-brand-icon contact-vk-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlC4EWkQLGtNqnUiD-PDPvqf-pTS095tkv37AJGYU8AA&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async">ВКонтакте</a>
        <a class="quiz-max" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&s=10" alt="" width="20" height="20" loading="lazy" decoding="async">MAX</a>
 
     </div>
@@ -2680,8 +2809,8 @@ footer .footer-telegram .telegram-mark{width:24px;height:24px}
 {{#if sections.footer}}<footer>
   <div class="flogo">{{brand.name}}<span> · {{brand.sub}}</span></div>
   <div class="footer-contact-icons" aria-label="Связаться с мастерской">
-    <a href="tel:+79508465397" aria-label="Позвонить по телефону +7 950 846-53-97" title="Телефон"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg><span>Позвонить</span></a>
-    <a href="https://vk.com/mebel.ostrovsky" target="_blank" rel="noopener noreferrer" aria-label="Группа Кухни Островский во ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.2h3.2c.2 4.1 1.9 5.8 3.2 6.2V7.2h3v3.6c1.3-.1 2.7-1.7 3.2-3.6h3.1c-.3 2.2-2 4-3.1 4.8 1.1.6 3.1 2.1 3.8 4.8h-3.4c-.6-1.8-2.1-3.2-3.6-3.3v3.3h-.4C6.7 16.8 3.7 13.4 3.5 7.2z"/></svg><span>ВКонтакте</span></a>
+    <a href="tel:+79508465397" aria-label="Позвонить по телефону +7 950 846-53-97" title="Телефон"><img class="contact-brand-icon contact-phone-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDQLB5jPDLsFN7lDIyML7pfoLD14VdD3o2uBXcCcLX6g&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Позвонить</span></a>
+    <a href="https://vk.com/mebel.ostrovsky" target="_blank" rel="noopener noreferrer" aria-label="Группа Кухни Островский во ВКонтакте" title="ВКонтакте"><img class="contact-brand-icon contact-vk-icon" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlC4EWkQLGtNqnUiD-PDPvqf-pTS095tkv37AJGYU8AA&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async"><span>ВКонтакте</span></a>
     
     <a class="footer-max" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" title="MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&amp;s=10" alt="" width="20" height="20"><span>MAX</span></a>
     <a class="footer-telegram" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram"><img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Telegram</span></a>
@@ -3111,15 +3240,125 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
 </script>
 <script>
 (function(){
- var form=document.getElementById('projectQuiz');if(!form)return;
- var steps=Array.prototype.slice.call(form.querySelectorAll('[data-quiz-step]')),index=0,bar=document.getElementById('quizProgressBar'),back=document.getElementById('quizBack'),next=document.getElementById('quizNext'),submit=document.getElementById('quizSubmit'),status=document.getElementById('quizStatus');
- function show(){steps.forEach(function(s,i){s.hidden=i!==index;s.classList.toggle('is-active',i===index)});if(bar)bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.hidden=index===steps.length-1;submit.hidden=index!==steps.length-1;if(index===0)next.innerHTML='Продолжить к деталям <span aria-hidden="true">→</span>';else if(index===1)next.innerHTML='Продолжить к контактам <span aria-hidden="true">→</span>';status.textContent='Этап '+(index+1)+' из '+steps.length+' · '+(index===0?'Город и мебель':index===1?'Параметры проекта':'Контактные данные');}
- function valid(){var fields=steps[index].querySelectorAll('input[required],select[required],textarea[required]');for(var i=0;i<fields.length;i++){var f=fields[i];if(f.type==='radio'){if(!form.querySelector('input[name="'+f.name+'"]:checked')){status.textContent='Выберите один из вариантов.';return false;}continue;}if(f.type==='checkbox'&&!f.checked){status.textContent='Необходимо подтвердить согласие на обработку персональных данных.';return false;}if(!f.value.trim()){var custom=f.classList&&f.classList.contains('quiz-select-native')?f.parentNode.querySelector('.quiz-select-trigger'):null;(custom||f).focus();status.textContent='Заполните обязательные поля.';return false;}}return true;}
- next.addEventListener('click',function(){if(!valid())return;index=Math.min(index+1,steps.length-1);show()});back.addEventListener('click',function(){index=Math.max(0,index-1);show()});
- form.addEventListener('submit',function(e){e.preventDefault();if(!valid())return;var d=new FormData(form),message=['Расчёт проекта с сайта','Тип мебели: '+(d.get('furniture_type')||'не указан'),'Стиль: '+(d.get('style')||'не указан'),'Размеры: '+(d.get('dimensions')||'не указаны'),'Пожелания: '+(d.get('details')||'не указаны')].join('\n');var payload={name:d.get('name'),phone:d.get('phone'),message:message,city:d.get('city'),furniture_type:d.get('furniture_type'),style:d.get('style'),source:'quiz',page:location.pathname,personal_data_consent:d.get('personal_data_consent')==='on',website:d.get('website')||''};submit.disabled=true;submit.textContent='Отправляем…';status.textContent='Передаём параметры проекта в мастерскую…';fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Не удалось отправить данные проекта');return j})}).then(function(){form.innerHTML='<div class="quiz-success"><span>✓</span><h3>{{quiz.success_title}}</h3><p>{{quiz.success_text}}</p></div>'}).catch(function(err){status.textContent=err.message;submit.disabled=false;submit.innerHTML='Повторить отправку <span aria-hidden="true">↗</span>'});});
+ var form=document.getElementById('projectQuiz');
+ if(!form)return;
+ var steps=Array.prototype.slice.call(form.querySelectorAll('[data-quiz-step]'));
+ var index=0;
+ var bar=document.getElementById('quizProgressBar');
+ var back=document.getElementById('quizBack');
+ var next=document.getElementById('quizNext');
+ var submit=document.getElementById('quizSubmit');
+ var status=document.getElementById('quizStatus');
+ if(!steps.length||!back||!next||!submit||!status)return;
+ function show(){
+   steps.forEach(function(step,i){
+     step.hidden=i!==index;
+     step.classList.toggle('is-active',i===index);
+     step.setAttribute('aria-hidden',String(i!==index));
+   });
+   if(bar)bar.style.width=((index+1)/steps.length*100)+'%';
+   back.disabled=index===0;
+   next.hidden=index===steps.length-1;
+   submit.hidden=index!==steps.length-1;
+   next.textContent=index===0?'Продолжить к деталям →':'Продолжить к контактам →';
+   status.textContent='Этап '+(index+1)+' из '+steps.length+' · '+(index===0?'Город и мебель':index===1?'Параметры проекта':'Контактные данные');
+ }
+ function valid(){
+   var fields=steps[index].querySelectorAll('input[required],select[required],textarea[required]');
+   var radioGroups={};
+   for(var i=0;i<fields.length;i++){
+     var field=fields[i];
+     if(field.type==='radio'){
+       if(radioGroups[field.name])continue;
+       radioGroups[field.name]=true;
+       if(!form.querySelector('input[name="'+field.name+'"]:checked')){
+         status.textContent='Выберите тип мебели, чтобы продолжить.';
+         var first=steps[index].querySelector('input[name="'+field.name+'"]');
+         if(first)first.focus();
+         return false;
+       }
+       continue;
+     }
+     if(field.type==='checkbox'&&!field.checked){
+       status.textContent='Необходимо подтвердить согласие на обработку персональных данных.';
+       field.focus();
+       return false;
+     }
+     if(!String(field.value||'').trim()){
+       var trigger=field.classList&&field.classList.contains('quiz-select-native')?field.parentNode.querySelector('.quiz-select-trigger'):null;
+       (trigger||field).focus();
+       status.textContent='Заполните обязательные поля, чтобы продолжить.';
+       return false;
+     }
+   }
+   status.textContent='';
+   return true;
+ }
+ function move(delta){
+   if(delta>0&&!valid())return;
+   index=Math.max(0,Math.min(index+delta,steps.length-1));
+   show();
+   window.requestAnimationFrame(function(){
+     steps[index].scrollIntoView({behavior:'smooth',block:'nearest'});
+   });
+ }
+ next.addEventListener('click',function(){move(1)});
+ back.addEventListener('click',function(){move(-1)});
+ form.addEventListener('submit',function(e){
+   e.preventDefault();
+   if(!valid())return;
+   var d=new FormData(form);
+   var message=['Расчёт проекта с сайта','Тип мебели: '+(d.get('furniture_type')||'не указан'),'Стиль: '+(d.get('style')||'не указан'),'Размеры: '+(d.get('dimensions')||'не указаны'),'Пожелания: '+(d.get('details')||'не указаны')].join('\n');
+   var payload={name:d.get('name'),phone:d.get('phone'),message:message,city:d.get('city'),furniture_type:d.get('furniture_type'),style:d.get('style'),source:'quiz',page:location.pathname,personal_data_consent:d.get('personal_data_consent')==='on',website:d.get('website')||''};
+   submit.disabled=true;
+   submit.textContent='Отправляем…';
+   status.textContent='Передаём параметры проекта в мастерскую…';
+   fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+     .then(function(response){return response.json().then(function(data){if(!response.ok)throw new Error(data.error||'Не удалось отправить данные проекта');return data;});})
+     .then(function(){
+       form.innerHTML='<div class="quiz-success"><span>✓</span><h3>{{quiz.success_title}}</h3><p>{{quiz.success_text}}</p></div>';
+     })
+     .catch(function(error){
+       status.textContent=error.message||'Не удалось отправить заявку. Попробуйте ещё раз.';
+       submit.disabled=false;
+       submit.textContent='Повторить отправку ↗';
+     });
+ });
  show();
 })();
-
+</script>
+<script>
+/* Replace CMS-provided contact glyphs with the owner's supplied brand icons. */
+(function(){
+ var ICONS={
+  phone:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTDQLB5jPDLsFN7lDIyML7pfoLD14VdD3o2uBXcCcLX6g&amp;s=10',
+  vk:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSlC4EWkQLGtNqnUiD-PDPvqf-pTS095tkv37AJGYU8AA&amp;s=10',
+  telegram:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10'
+ };
+ function setIcon(box,src,kind){
+  if(!box||!src)return;
+  var old=box.querySelector('svg');
+  if(!old)return;
+  var img=document.createElement('img');
+  img.className='contact-brand-icon contact-'+kind+'-icon';
+  img.src=src;img.alt='';img.width=22;img.height=22;img.loading='lazy';img.decoding='async';
+  old.replaceWith(img);
+ }
+ document.querySelectorAll('#contacts .c-line').forEach(function(line){
+  var link=line.querySelector('a[href]');
+  var href=link?(link.getAttribute('href')||'').toLowerCase():'';
+  var label=(line.querySelector('.lab')?.textContent||'').toLowerCase();
+  if(href.indexOf('tel:')===0||/телефон|позвон/.test(label))setIcon(line.querySelector('.c-ico'),ICONS.phone,'phone');
+  else if(href.indexOf('vk.com')!==-1)setIcon(line.querySelector('.c-ico'),ICONS.vk,'vk');
+  else if(href.indexOf('t.me')!==-1||/telegram/.test(label))setIcon(line.querySelector('.c-ico'),ICONS.telegram,'telegram');
+ });
+ document.querySelectorAll('#contacts .c-action').forEach(function(link){
+  var href=(link.getAttribute('href')||'').toLowerCase();
+  var kind=href.indexOf('tel:')===0?'phone':href.indexOf('vk.com')!==-1?'vk':href.indexOf('t.me')!==-1?'telegram':'';
+  if(kind)setIcon(link,ICONS[kind],kind);
+ });
+})();
+</script>
 <script>
 /* Accessible branded dropdowns for the project calculator; native select remains the data source. */
 (function(){
