@@ -1820,6 +1820,7 @@ footer,.footer{background:#E8E3DA!important;color:#66665F!important;border-top:1
 #quiz .quiz-options label:hover span{border-color:rgba(85,155,152,.55)!important;background:#F7FAF7!important}#quiz .quiz-options input:checked+span{background:rgba(85,155,152,.1)!important;border-color:var(--site-accent)!important;color:var(--site-accent-dark)!important}
 #quiz .quiz-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}#quiz .quiz-controls button{min-height:54px!important;padding:14px 22px!important;border-radius:8px!important;font-size:14px!important}#quiz #quizBack{background:transparent!important;color:var(--site-ink)!important;border:1px solid rgba(45,48,45,.22)!important}#quiz #quizBack:disabled{opacity:.45!important;cursor:not-allowed!important}
 #quiz .quiz-status{min-height:24px!important;margin-top:12px!important;color:var(--site-accent-dark)!important;font-size:13px!important}#quiz .quiz-status:not(:empty){padding:9px 12px!important;background:rgba(85,155,152,.08)!important;border-radius:6px!important}
+#quiz .quiz-status.is-error{color:#A34F3D!important;background:rgba(163,79,61,.09)!important;border:1px solid rgba(163,79,61,.16)!important}
 #quiz .quiz-messengers{display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;flex-wrap:wrap!important;color:var(--site-muted)!important}#quiz .quiz-messengers>a{min-height:44px!important;padding:10px 14px!important;background:#F8F5EF!important;color:var(--site-ink)!important;border:1px solid var(--site-line)!important}
 .contact-brand-icon,#quiz .quiz-messengers img,#contacts .c-ico img,#contacts .c-action img,footer .footer-contact-icons img{display:inline-block!important;width:21px!important;height:21px!important;max-width:21px!important;max-height:21px!important;object-fit:contain!important;vertical-align:middle!important}
 #contacts .c-ico{background:rgba(85,155,152,.09)!important;color:var(--site-accent-dark)!important;border-radius:8px!important}#contacts .c-action{background:#F8F5EF!important;color:var(--site-ink)!important;border:1px solid var(--site-line)!important}#contacts .c-action.c-call{background:var(--site-accent-dark)!important;color:#fff!important}#contacts .c-action.c-tg,#contacts .c-action.c-max{background:#F8F5EF!important;color:var(--site-ink)!important}
@@ -2602,7 +2603,7 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
 <script>
 (function(){
  var form=document.getElementById('projectQuiz');
- if(!form)return;
+ if(!form||form.dataset.quizReady==='1')return;
  var steps=Array.prototype.slice.call(form.querySelectorAll('[data-quiz-step]'));
  var index=0;
  var bar=document.getElementById('quizProgressBar');
@@ -2610,7 +2611,8 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
  var next=document.getElementById('quizNext');
  var submit=document.getElementById('quizSubmit');
  var status=document.getElementById('quizStatus');
- if(!steps.length||!back||!next||!submit||!status)return;
+ if(!steps.length||!back||!next||!submit||!status){if(status){status.textContent='Анкета временно недоступна. Обновите страницу или свяжитесь с нами напрямую.';status.classList.add('is-error');}return;}
+ form.dataset.quizReady='1';
  function show(){
    steps.forEach(function(step,i){
      step.hidden=i!==index;
@@ -2621,9 +2623,10 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
    back.disabled=index===0;
    next.hidden=index===steps.length-1;
    submit.hidden=index!==steps.length-1;
-   next.textContent=index===0?'Продолжить к деталям →':'Продолжить к контактам →';
-   status.textContent='Этап '+(index+1)+' из '+steps.length+' · '+(index===0?'Город и мебель':index===1?'Параметры проекта':'Контактные данные');
+   next.innerHTML=(index===0?'Продолжить к деталям':'Продолжить к контактам')+' <span aria-hidden="true">→</span>';
+   status.textContent='Этап '+(index+1)+' из '+steps.length+' · '+(index===0?'Город и мебель':index===1?'Параметры проекта':'Контактные данные');status.classList.remove('is-error');
  }
+ function announce(message,isError){status.textContent=message;status.classList.toggle('is-error',!!isError);if(isError){window.requestAnimationFrame(function(){status.scrollIntoView({behavior:'smooth',block:'nearest'});});}}
  function valid(){
    var fields=steps[index].querySelectorAll('input[required],select[required],textarea[required]');
    var radioGroups={};
@@ -2633,7 +2636,7 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
        if(radioGroups[field.name])continue;
        radioGroups[field.name]=true;
        if(!form.querySelector('input[name="'+field.name+'"]:checked')){
-         status.textContent='Выберите тип мебели, чтобы продолжить.';
+         announce('Выберите тип мебели, чтобы продолжить.',true);
          var first=steps[index].querySelector('input[name="'+field.name+'"]');
          if(first)first.focus();
          return false;
@@ -2641,18 +2644,18 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
        continue;
      }
      if(field.type==='checkbox'&&!field.checked){
-       status.textContent='Необходимо подтвердить согласие на обработку персональных данных.';
+       announce('Необходимо подтвердить согласие на обработку персональных данных.',true);
        field.focus();
        return false;
      }
      if(!String(field.value||'').trim()){
        var trigger=field.classList&&field.classList.contains('quiz-select-native')?field.parentNode.querySelector('.quiz-select-trigger'):null;
        (trigger||field).focus();
-       status.textContent='Заполните обязательные поля, чтобы продолжить.';
+       announce(field.name==='city'?'Сначала выберите город.':'Заполните обязательные поля, чтобы продолжить.',true);
        return false;
      }
    }
-   status.textContent='';
+   announce('',false);
    return true;
  }
  function move(delta){
@@ -2663,8 +2666,9 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
      steps[index].scrollIntoView({behavior:'smooth',block:'nearest'});
    });
  }
- next.addEventListener('click',function(){move(1)});
- back.addEventListener('click',function(){move(-1)});
+ next.addEventListener('click',function(e){e.preventDefault();move(1)});
+ back.addEventListener('click',function(e){e.preventDefault();move(-1)});
+ form.addEventListener('change',function(e){if(e.target&&e.target.matches('input,select,textarea'))status.classList.remove('is-error')});
  form.addEventListener('submit',function(e){
    e.preventDefault();
    if(!valid())return;
@@ -2672,17 +2676,17 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
    var message=['Расчёт проекта с сайта','Тип мебели: '+(d.get('furniture_type')||'не указан'),'Стиль: '+(d.get('style')||'не указан'),'Размеры: '+(d.get('dimensions')||'не указаны'),'Пожелания: '+(d.get('details')||'не указаны')].join('\n');
    var payload={name:d.get('name'),phone:d.get('phone'),message:message,city:d.get('city'),furniture_type:d.get('furniture_type'),style:d.get('style'),source:'quiz',page:location.pathname,personal_data_consent:d.get('personal_data_consent')==='on',website:d.get('website')||''};
    submit.disabled=true;
-   submit.textContent='Отправляем…';
-   status.textContent='Передаём параметры проекта в мастерскую…';
+   submit.innerHTML='Отправляем…';
+   status.textContent='Передаём параметры проекта в мастерскую…';status.classList.remove('is-error');
    fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
      .then(function(response){return response.json().then(function(data){if(!response.ok)throw new Error(data.error||'Не удалось отправить данные проекта');return data;});})
      .then(function(){
        form.innerHTML='<div class="quiz-success"><span>✓</span><h3>{{quiz.success_title}}</h3><p>{{quiz.success_text}}</p></div>';
      })
      .catch(function(error){
-       status.textContent=error.message||'Не удалось отправить заявку. Попробуйте ещё раз.';
+       status.textContent=error.message||'Не удалось отправить заявку. Попробуйте ещё раз.';status.classList.add('is-error');
        submit.disabled=false;
-       submit.textContent='Повторить отправку ↗';
+       submit.innerHTML='Повторить отправку <span aria-hidden="true">↗</span>';
      });
  });
  show();
