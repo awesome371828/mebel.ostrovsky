@@ -2106,7 +2106,7 @@ h1,h2,h3,h4,h5,h6{font-family:'Manrope',Arial,sans-serif!important;font-weight:6
 }
 .panel--dark>.bg,.panel>.bg,#about>.bg,#works>.bg,#reviews>.bg,#services>.bg,#process>.bg,#guarantees>.bg,#cities>.bg,#consult>.bg,#contacts>.bg,#quiz>.bg{
  display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;
- width:100%!important;height:100%!important;z-index:-1!important;pointer-events:none!important;
+ width:100%!important;height:100%!important;z-index:0!important;pointer-events:none!important;
  background-color:#242923!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
  filter:saturate(.78) brightness(.66)!important
 }
@@ -2140,6 +2140,7 @@ footer a,.footer a{color:#e8ebe4!important}
 .scroll-cue{font-family:'Manrope',Arial,sans-serif!important;color:#e8ebe4!important;letter-spacing:.14em!important}
 .swipe-hint{font-family:'Manrope',Arial,sans-serif!important;color:#c0c4ba!important;letter-spacing:.1em!important}
 @media(max-width:860px){#menu{background:#292f29!important}#menu a{color:#f0eee7!important}}
+
 
 </style>
 
@@ -2287,7 +2288,7 @@ footer a,.footer a{color:#e8ebe4!important}
       </div>
       <button class="car-nav car-next" id="carNext" aria-label="Вперёд">❯</button>
       <div class="car-dots" id="carDots"></div>
-      <div class="swipe-hint">{{works.hint}}</div>
+      <div class="swipe-hint" aria-label="Подсказка к галерее">{{works.hint}}</div>
     </div>
     {{/if}}
     {{#if works.more_label}}<p class="section-note">{{works.more_text}} <a href="{{works.more_href}}" target="_blank" rel="noopener">{{works.more_label}}</a></p>{{/if}}
