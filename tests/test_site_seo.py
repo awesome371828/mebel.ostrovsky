@@ -46,23 +46,13 @@ class SiteRegressionTests(unittest.TestCase):
                         "services", "process", "cities", "contacts"):
             self.assertIn('id="' + section + '"', self.page)
 
-    def test_theme_is_embedded_and_inlined(self):
-        self.assertIn("ostrovskyEditorialPremium2026", self.page)
-        self.assertIn("OSTROVSKY CONSISTENCY FIX", self.page)
-        self.assertIn("--ep-bg:#191816", self.page)
-        self.assertIn("--ep-white:#F7F5F0", self.page)
-        self.assertIn("--ep-gold:#D8C29B", self.page)
-        self.assertIn("html = _inline_theme_styles(html)", self.source)
-        self.assertIn("html=_inline_theme_styles(html)", self.source)
-        sample = ('<html><head><link rel="stylesheet" href="/site-theme.css?v=1">'
-                  '<link rel="stylesheet" href="/site-premium.css?v=2">'
-                  '<link rel="stylesheet" href="/site-redesign.css?v=3"></head></html>')
-        rendered = mebel._inline_theme_styles(sample)
-        self.assertIn('id="ostUnifiedTheme"', rendered)
-        self.assertEqual(rendered.count('id="ostUnifiedTheme"'), 1)
-        self.assertNotIn('href="/site-theme.css', rendered)
-        self.assertNotIn('href="/site-premium.css', rendered)
-        self.assertNotIn('href="/site-redesign.css', rendered)
+    def test_embedded_theme_has_no_dangling_stylesheet_dependencies(self):
+        for stylesheet in ("site-theme.css", "site-premium.css", "site-redesign.css"):
+            self.assertNotIn('href="/' + stylesheet, self.page)
+        self.assertIn("<style>", self.page)
+        self.assertIn('id="designVars"', self.page)
+        self.assertIn('id="cmsExtras"', self.page)
+        self.assertIn('id="beautyCSS"', self.page)
 
     def test_contact_icons_have_fixed_dimensions(self):
         for rule in (
