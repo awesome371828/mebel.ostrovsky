@@ -2219,18 +2219,7 @@ footer a,.footer a{color:#e8ebe4!important}
 
 <div class="gold-divider"><i></i><b></b><i></i></div>
 
-{{#if stats.items}}
-{{#if sections.stats}}<section class="panel panel--dark">
-  <div class="bg" style="background-image:url('{{{stats.bg}}}')"></div>
-  <div class="wrap"><div class="content">
-    <div class="stats">
-      {{#each stats.items}}<div class="stat reveal"><div class="num" data-count="{{this.num}}"{{#if this.decimal}} data-decimal="{{this.decimal}}"{{/if}}{{#if this.suffix}} data-suffix="{{this.suffix}}"{{/if}}{{#if this.prefix}} data-prefix="{{this.prefix}}"{{/if}}>{{this.prefix}}0</div><div class="lbl">{{this.label}}</div></div>
-      {{/each}}
-    </div>
-  </div></div>
-</section>{{/if}}
-<div class="gold-divider"><i></i><b></b><i></i></div>
-{{/if}}
+{{!-- Цифры уже показаны в hero-proof: отдельную повторную секцию не выводим. --}}
 
 {{#if sections.about}}<section class="panel panel--dark" id="about">
   <div class="bg" style="background-image:url('{{{about.bg}}}')"></div>
@@ -2302,7 +2291,7 @@ footer a,.footer a{color:#e8ebe4!important}
     <form class="project-quiz reveal" id="projectQuiz" novalidate>
       <div class="quiz-progress"><span id="quizProgressBar"></span></div>
       <div class="quiz-step is-active" data-quiz-step="0">
-        <div class="quiz-step-label"><b>01</b><span>{{quiz.step1_title}}</span></div>
+        <div class="quiz-step-label"><b>01 <i>/ 03</i></b><span>{{quiz.step1_title}}</span></div>
         <label class="quiz-field"><span>{{quiz.city_label}}</span><select name="city" required><option value="">Выберите город</option><option>Ростов-на-Дону</option><option>Батайск</option><option>Азов</option></select></label>
         <fieldset class="quiz-field"><legend>{{quiz.type_label}}</legend><div class="quiz-options">
           <label><input type="radio" name="furniture_type" value="Кухня" required><span>Кухню</span></label>
@@ -2312,19 +2301,19 @@ footer a,.footer a{color:#e8ebe4!important}
         </div></fieldset>
       </div>
       <div class="quiz-step" data-quiz-step="1" hidden>
-        <div class="quiz-step-label"><b>02</b><span>{{quiz.step2_title}}</span></div>
+        <div class="quiz-step-label"><b>02 <i>/ 03</i></b><span>{{quiz.step2_title}}</span></div>
         <label class="quiz-field"><span>{{quiz.style_label}}</span><select name="style"><option value="">Пока не определились</option><option>Современный</option><option>Классический</option><option>Минимализм</option><option>Другой / нужна консультация</option></select></label>
         <label class="quiz-field"><span>{{quiz.dimensions_label}}</span><input name="dimensions" maxlength="180" placeholder="Например: прямая кухня, длина примерно 3 метра"></label>
         <label class="quiz-field"><span>{{quiz.details_label}}</span><textarea name="details" rows="3" maxlength="700" placeholder="Материалы, техника, хранение и другие важные детали"></textarea></label>
       </div>
       <div class="quiz-step" data-quiz-step="2" hidden>
-        <div class="quiz-step-label"><b>03</b><span>{{quiz.step3_title}}</span></div>
+        <div class="quiz-step-label"><b>03 <i>/ 03</i></b><span>{{quiz.step3_title}}</span></div>
         <label class="quiz-field"><span>{{quiz.name_label}}</span><input name="name" autocomplete="given-name" maxlength="80" required placeholder="Имя"></label>
         <label class="quiz-field"><span>{{quiz.phone_label}}</span><input name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40" required placeholder="+7 (___) ___-__-__"></label>
         <label class="quiz-consent"><input type="checkbox" name="personal_data_consent" required><span>Согласен(на) на обработку персональных данных согласно <a href="/personal-data-consent" target="_blank" rel="noopener">условиям согласия</a> и <a href="/privacy" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
         <label class="quiz-honeypot" aria-hidden="true">Сайт<input name="website" tabindex="-1" autocomplete="off"></label>
       </div>
-      <div class="quiz-controls"><button type="button" class="quiz-back" id="quizBack" disabled>Назад</button><button type="button" class="quiz-next" id="quizNext">Продолжить <span aria-hidden="true">→</span></button><button type="submit" class="quiz-submit" id="quizSubmit" hidden>{{quiz.submit_label}} <span aria-hidden="true">↗</span></button></div>
+      <div class="quiz-controls"><button type="button" class="quiz-back" id="quizBack" disabled>Назад</button><button type="button" class="quiz-next" id="quizNext">Продолжить дальше <span aria-hidden="true">→</span></button><button type="submit" class="quiz-submit" id="quizSubmit" hidden>{{quiz.submit_label}} <span aria-hidden="true">↗</span></button></div>
       <p class="quiz-status" id="quizStatus" role="status" aria-live="polite"></p>
     </form>
     <div class="quiz-messengers" aria-label="Другие способы связи">
@@ -2366,7 +2355,7 @@ footer a,.footer a{color:#e8ebe4!important}
       <div class="car-track rev-track" id="revTrack">
         {{#each reviews.items}}<div class="rev-card">
           <div class="rev-head">
-            <span class="rev-ava-w"><span class="rev-ava-txt" aria-hidden="true">{{this.initial}}</span>{{#if this.avatar}}<img class="rev-ava" loading="lazy" decoding="async" width="50" height="50" src="{{this.avatar}}" alt="Отзыв: {{this.name}}">{{/if}}</span>
+            <span class="rev-ava-w"><span class="rev-ava-txt" aria-hidden="true">{{this.initial}}</span>{{#if this.avatar}}<img class="rev-ava" loading="lazy" decoding="async" width="50" height="50" src="{{this.avatar}}" alt="" aria-hidden="true">{{/if}}</span>
             <div><div class="rev-name">{{this.name}}</div><div class="rev-sub">{{this.sub}}</div></div>
             {{#if this.stars}}<div class="rev-stars">{{this.stars|stars}}</div>{{/if}}
           </div>
@@ -2934,7 +2923,7 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
 (function(){
  var form=document.getElementById('projectQuiz');if(!form)return;
  var steps=Array.prototype.slice.call(form.querySelectorAll('[data-quiz-step]')),index=0,bar=document.getElementById('quizProgressBar'),back=document.getElementById('quizBack'),next=document.getElementById('quizNext'),submit=document.getElementById('quizSubmit'),status=document.getElementById('quizStatus');
- function show(){steps.forEach(function(s,i){s.hidden=i!==index;s.classList.toggle('is-active',i===index)});if(bar)bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.hidden=index===steps.length-1;submit.hidden=index!==steps.length-1;status.textContent='Шаг '+(index+1)+' из '+steps.length;}
+ function show(){steps.forEach(function(s,i){s.hidden=i!==index;s.classList.toggle('is-active',i===index)});if(bar)bar.style.width=((index+1)/steps.length*100)+'%';back.disabled=index===0;next.hidden=index===steps.length-1;submit.hidden=index!==steps.length-1;if(index===0)next.innerHTML='Продолжить к деталям <span aria-hidden="true">→</span>';else if(index===1)next.innerHTML='Продолжить к контактам <span aria-hidden="true">→</span>';status.textContent='Этап '+(index+1)+' из '+steps.length+' · '+(index===0?'Город и мебель':index===1?'Параметры проекта':'Контактные данные');}
  function valid(){var fields=steps[index].querySelectorAll('input[required],select[required],textarea[required]');for(var i=0;i<fields.length;i++){var f=fields[i];if(f.type==='radio'){if(!form.querySelector('input[name="'+f.name+'"]:checked')){status.textContent='Выберите один из вариантов.';return false;}continue;}if(f.type==='checkbox'&&!f.checked){status.textContent='Необходимо подтвердить согласие на обработку персональных данных.';return false;}if(!f.value.trim()){var custom=f.classList&&f.classList.contains('quiz-select-native')?f.parentNode.querySelector('.quiz-select-trigger'):null;(custom||f).focus();status.textContent='Заполните обязательные поля.';return false;}}return true;}
  next.addEventListener('click',function(){if(!valid())return;index=Math.min(index+1,steps.length-1);show()});back.addEventListener('click',function(){index=Math.max(0,index-1);show()});
  form.addEventListener('submit',function(e){e.preventDefault();if(!valid())return;var d=new FormData(form),message=['Расчёт проекта с сайта','Тип мебели: '+(d.get('furniture_type')||'не указан'),'Стиль: '+(d.get('style')||'не указан'),'Размеры: '+(d.get('dimensions')||'не указаны'),'Пожелания: '+(d.get('details')||'не указаны')].join('\n');var payload={name:d.get('name'),phone:d.get('phone'),message:message,city:d.get('city'),furniture_type:d.get('furniture_type'),style:d.get('style'),source:'quiz',page:location.pathname,personal_data_consent:d.get('personal_data_consent')==='on',website:d.get('website')||''};submit.disabled=true;submit.textContent='Отправляем…';status.textContent='Передаём параметры проекта в мастерскую…';fetch('/api/lead',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'Не удалось отправить данные проекта');return j})}).then(function(){form.innerHTML='<div class="quiz-success"><span>✓</span><h3>{{quiz.success_title}}</h3><p>{{quiz.success_text}}</p></div>'}).catch(function(err){status.textContent=err.message;submit.disabled=false;submit.innerHTML='Повторить отправку <span aria-hidden="true">↗</span>'});});
