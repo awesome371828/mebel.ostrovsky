@@ -1778,7 +1778,7 @@ body{overflow-x:clip}
 </style>
 
 <style id="ostrovsky-unified-design-system-2026">
-:root{--site-bg:#F2EFE8;--site-bg-soft:#EAE5DC;--site-card:#FAF8F3;--site-ink:#2D302D;--site-muted:#706F68;--site-accent:#559B98;--site-accent-dark:#367C79;--site-line:rgba(45,48,45,.14);--site-shadow:0 16px 42px rgba(48,43,35,.09);--site-font:'Manrope',Arial,sans-serif}
+:root{--site-bg:#F2EFE8;--site-bg-soft:#EAE5DC;--site-card:#FAF8F3;--site-ink:#2D302D;--site-muted:#706F68;--site-accent:#559B98;--site-accent-dark:#367C79;--site-line:rgba(45,48,45,.14);--site-shadow:0 16px 42px rgba(48,43,35,.09);--site-font:'Manrope',Arial,sans-serif;--bg:var(--site-bg);--text:var(--site-ink);--muted:var(--site-muted);--gold:var(--site-accent);--gold-soft:#8AB9B5;--gold-deep:var(--site-accent-dark)}
 html{scroll-behavior:smooth;scroll-padding-top:86px}html,body{background:var(--site-bg)!important;color:var(--site-ink)!important;font-family:var(--site-font)!important}
 body{background-image:linear-gradient(180deg,#F5F2EC,#F0ECE4 54%,#F3F0E9)!important}
 body::before{background:radial-gradient(900px 540px at 88% 0%,rgba(85,155,152,.075),transparent 66%),radial-gradient(780px 480px at 4% 48%,rgba(185,166,139,.08),transparent 68%),linear-gradient(180deg,#F5F2EC,#EEEAE2)!important}body::after{opacity:.16!important}
