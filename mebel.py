@@ -187,10 +187,10 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
                      {'prefix': '', 'num': '100', 'suffix': '%', 'decimal': '', 'label': 'полный цикл под ключ'}]},
  'about': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/about.jpg',
            'name': 'Роман Островский',
-           'role': 'Руководитель мебельной мастерской Островского',
+           'role': 'Основатель мастерской',
            'photo': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/hd/about/roman.jpg',
-           'title': 'Кухни и мебель под ключ — с заботой о деталях',
-           'kicker': 'О руководителе',
+           'title': 'Кухни и мебель, продуманные до мелочей',
+           'kicker': 'Мастерская',
            'features': ['Кухни, шкафы, гардеробные и прихожие',
                         'Честный расчёт — без навязывания лишнего',
                         'Аккуратность, пунктуальность, сопровождение',
@@ -236,7 +236,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
            'title': 'Кухни и мебель, которые мы сделали',
            'kicker': 'Наши работы',
            'subtitle': 'Нажмите на фото, чтобы рассмотреть в большом размере.',
-           'hint': 'СМОТРИТЕ ПРОЕКТЫ',
+           'hint': 'ЛИСТАЙТЕ ПРОЕКТЫ',
            'watermark': 'Работы',
            'more_text': 'Больше работ — в сообществе',
            'more_label': 'ВКонтакте',
@@ -314,7 +314,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
              'title': 'Что говорят наши клиенты',
              'kicker': 'Отзывы',
              'subtitle': 'Истории клиентов и впечатления от готовых проектов.',
-             'hint': 'СЛЕДУЮЩИЕ ОТЗЫВЫ',
+             'hint': 'ЛИСТАЙТЕ, ЧТОБЫ УВИДЕТЬ ДРУГИЕ ОТЗЫВЫ',
              'watermark': 'Отзывы',
              'video_poster': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/reviews.jpg',
              'more_text': 'Больше отзывов — в нашем сообществе',
@@ -2094,6 +2094,53 @@ fers-reduced-motion:reduce){
  .panel,.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block,.car-slide{transition:none!important}
 }
 
+
+/* SITE-WIDE FINAL REPAIR: consistent photo sections, copy and typography */
+:root{--site-deep:#242923!important;--site-deep-2:#292f29!important;--site-card:#303830!important;--site-ink:#f0eee7!important;--site-muted:#c0c4ba!important;--site-line:rgba(232,235,224,.16)!important;--site-accent:#91aaa0!important}
+html,body{background:#242923!important;color:#f0eee7!important}
+body{font-family:'Manrope',Arial,sans-serif!important}
+body *:not(svg):not(path):not(i):not(.icon){font-family:'Manrope',Arial,sans-serif!important}
+h1,h2,h3,h4,h5,h6{font-family:'Manrope',Arial,sans-serif!important;font-weight:600!important;letter-spacing:-.025em!important}
+.panel:not(.panel--hero),.panel--dark,.panel--center,.project-quiz-panel,#about,#works,#reviews,#services,#process,#guarantees,#cities,#consult,#contacts,#quiz,.local-seo-panel{
+ position:relative!important;background-color:#242923!important;color:#f0eee7!important;isolation:isolate!important
+}
+.panel--dark>.bg,.panel>.bg,#about>.bg,#works>.bg,#reviews>.bg,#services>.bg,#process>.bg,#guarantees>.bg,#cities>.bg,#consult>.bg,#contacts>.bg,#quiz>.bg{
+ display:block!important;visibility:visible!important;opacity:1!important;position:absolute!important;inset:0!important;
+ width:100%!important;height:100%!important;z-index:-1!important;pointer-events:none!important;
+ background-color:#242923!important;background-size:cover!important;background-position:center center!important;background-repeat:no-repeat!important;
+ filter:saturate(.78) brightness(.66)!important
+}
+.panel--dark>.bg:after,.panel>.bg:after{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;
+ background:linear-gradient(90deg,rgba(20,25,21,.78),rgba(20,25,21,.62) 50%,rgba(20,25,21,.78))!important
+}
+.panel--dark>.wrap,.panel>.wrap,.panel>.content{position:relative!important;z-index:1!important}
+.panel:not(.panel--hero) .content,.panel:not(.panel--hero) .wrap{color:#f0eee7!important}
+.panel:not(.panel--hero) h2,.panel:not(.panel--hero) h3,.panel:not(.panel--hero) .sec-head h2,.panel:not(.panel--hero) .about-body h2{color:#f0eee7!important;-webkit-text-fill-color:#f0eee7!important;background:none!important}
+.panel:not(.panel--hero) p,.panel:not(.panel--hero) .sub,.panel:not(.panel--hero) .sec-head p,.panel:not(.panel--hero) .about-body p,.panel:not(.panel--hero) li{color:#c0c4ba!important}
+.panel:not(.panel--hero) .kicker,.panel:not(.panel--hero) .eyebrow{color:#a9c1b5!important;-webkit-text-fill-color:#a9c1b5!important}
+.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.car-slide,.call-block,.lead-shell,.project-quiz{
+ background:rgba(45,53,46,.94)!important;color:#f0eee7!important;border:1px solid rgba(232,235,224,.16)!important;border-radius:15px!important;box-shadow:0 12px 30px rgba(0,0,0,.18)!important
+}
+.stat h3,.svc h3,.step h3,.guar h3,.city h3,.about-card h3,.rev-name{color:#f0eee7!important}
+.stat p,.svc p,.step p,.guar p,.city p,.about-card p,.rev-text{color:#c0c4ba!important}
+#header,#header.solid{background:rgba(35,41,36,.97)!important;color:#f0eee7!important;border-bottom:1px solid var(--site-line)!important}
+#menu{background:#292f29!important}
+#menu a,#header a{color:#e8ebe4!important}
+footer,.footer{background:#202620!important;color:#c0c4ba!important}
+footer a,.footer a{color:#e8ebe4!important}
+#lead,#quiz,#contacts{background-color:#242923!important;color:#f0eee7!important}
+#lead input,#lead textarea,#lead select,#quiz input:not([type=radio]),#quiz textarea,#quiz select,#quiz .quiz-select-trigger{background:#202620!important;color:#f0eee7!important;border:1px solid var(--site-line)!important}
+.btn,.btn-solid,.btn-line,.car-nav,.lb-nav,.lb-close,.c-action,.site-lead-form button,#quiz button,.cookie-bar button{
+ font-family:'Manrope',Arial,sans-serif!important;font-weight:650!important;text-transform:none!important;letter-spacing:.01em!important;border-radius:9px!important;box-shadow:none!important;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease!important
+}
+.btn-solid,.site-lead-form button[type=submit],#quiz button[type=submit],#quiz #quizNext,#quiz #quizSubmit{background:#829d91!important;color:#172019!important;border:1px solid #829d91!important}
+.btn-line{background:rgba(255,255,255,.035)!important;color:#f0eee7!important;border:1px solid rgba(232,235,224,.32)!important}
+.btn:hover,.car-nav:hover,.lb-nav:hover,.lb-close:hover,.c-action:hover{transform:translateY(-1px)!important}
+.scroll-cue{font-family:'Manrope',Arial,sans-serif!important;color:#e8ebe4!important;letter-spacing:.14em!important}
+.swipe-hint{font-family:'Manrope',Arial,sans-serif!important;color:#c0c4ba!important;letter-spacing:.1em!important}
+@media(max-width:860px){#menu{background:#292f29!important}#menu a{color:#f0eee7!important}}
+
 </style>
 
 
@@ -2133,7 +2180,7 @@ fers-reduced-motion:reduce){
 </header>
 <ul class="menu" id="menu">
   <li class="sheet-handle"><span></span></li>
-  <li><a href="#about">Руководитель</a></li>
+  <li><a href="#about">О мастерской</a></li>
   <li><a href="#works">Работы</a></li>
   <li><a href="#reviews">Отзывы</a></li>
   <li><a href="#services">Услуги</a></li>
@@ -2144,7 +2191,7 @@ fers-reduced-motion:reduce){
   <li><a href="#quiz">Рассчитать проект</a></li>
 </ul>
 <div class="scrim" id="scrim"></div>
-<nav class="section-rail" aria-label="Навигация по разделам"><a href="#top" aria-label="Главная"></a><a href="#about" aria-label="Руководитель"></a><a href="#works" aria-label="Работы"></a><a href="#reviews" aria-label="Отзывы"></a><a href="#services" aria-label="Услуги"></a><a href="#process" aria-label="Как работаем"></a><a href="#cities" aria-label="Города"></a><a href="#contacts" aria-label="Контакты"></a><a href="#quiz" aria-label="Рассчитать проект"></a></nav>
+<nav class="section-rail" aria-label="Навигация по разделам"><a href="#top" aria-label="Главная"></a><a href="#about" aria-label="О мастерской"></a><a href="#works" aria-label="Работы"></a><a href="#reviews" aria-label="Отзывы"></a><a href="#services" aria-label="Услуги"></a><a href="#process" aria-label="Как работаем"></a><a href="#cities" aria-label="Города"></a><a href="#contacts" aria-label="Контакты"></a><a href="#quiz" aria-label="Рассчитать проект"></a></nav>
 
 <section class="panel panel--hero" id="top"{{#if hero.watermark}} data-watermark="{{hero.watermark}}"{{/if}}>
   <div class="hero-photo" aria-hidden="true">{{#if hero.bg}}<img src="{{hero.bg}}" data-fallback="https://sun9-49.vkuserphoto.ru/s/v1/ig2/54RqB_cEOPzF_Xj9-FdI8pIegVBTKXk1KqQ7UYCmZ6CO7lzkigXLPoiQurkUnKJRXvN60EnbppdZ61nbnwiuVh6I.jpg?quality=95&amp;as=1448x1086&amp;from=bu&amp;u=3cGCCyzcPcdydR6nNijaiupMvTquIwYh9wVg-sQITaM&amp;cs=1448x0" alt="" fetchpriority="high" decoding="async">{{else}}<img src="https://sun9-49.vkuserphoto.ru/s/v1/ig2/54RqB_cEOPzF_Xj9-FdI8pIegVBTKXk1KqQ7UYCmZ6CO7lzkigXLPoiQurkUnKJRXvN60EnbppdZ61nbnwiuVh6I.jpg?quality=95&as=1448x1086&from=bu&u=3cGCCyzcPcdydR6nNijaiupMvTquIwYh9wVg-sQITaM&cs=1448x0" alt="" fetchpriority="high" decoding="async">{{/if}}</div>
@@ -2165,7 +2212,7 @@ fers-reduced-motion:reduce){
       <a class="hero-proof-link" href="#about">Познакомиться с мастерской <span aria-hidden="true">↗</span></a>
     </aside>{{/if}}
   </div></div>
-  <div class="scroll-cue" aria-label="Листайте вниз"><span>{{#if hero.scroll_cue}}{{hero.scroll_cue}}{{else}}Листайте{{/if}}</span><i class="scroll-cue-arrow" aria-hidden="true">↓</i></div>
+  <div class="scroll-cue" aria-label="Прокрутите страницу вниз"><span>{{#if hero.scroll_cue}}{{hero.scroll_cue}}{{else}}Прокрутите вниз{{/if}}</span><i class="scroll-cue-arrow" aria-hidden="true">↓</i></div>
 </section>
 {{#if local_seo_current}}<section class="panel panel--center local-seo-panel"><div class="wrap"><div class="content"><div class="kicker">{{local_seo_current.name}}</div><h2>{{local_seo_current.title}}</h2><p class="sub">{{local_seo_current.description}}</p><p class="local-seo-copy">Кухни на заказ, корпусная мебель и решения по индивидуальным размерам для жителей {{local_seo_current.name}}. Свяжитесь с мастерской, чтобы обсудить задачу и договориться о замере.</p></div></div></section>{{/if}}
 
