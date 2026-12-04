@@ -218,5 +218,16 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("from site_template import PAGE", source)
         self.assertIn("from admin_templates import ADMIN_LOGIN_HTML, ADMIN_HTML", source)
 
+
+    def test_auxiliary_public_pages_share_the_editorial_palette(self):
+        source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
+        self.assertIn("body.client-portal{font-family:Manrope", source)
+        self.assertIn('"bg": "#F2EFE8"', source)
+        self.assertIn("rgba(85,155,152,.11)", source)
+        self.assertIn("transparent 42%),#F2EFE8;color:#2D302D", source)
+        self.assertIn("rgba(85,155,152,.09),transparent 42%),#F2EFE8;color:#2D302D", source)
+        self.assertNotIn("background:#0d0b08", source)
+        self.assertNotIn("#0c0a07;color:#f5efe3", source)
+
 if __name__ == "__main__":
     unittest.main()
