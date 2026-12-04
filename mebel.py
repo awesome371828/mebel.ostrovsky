@@ -1683,6 +1683,60 @@ footer .flogo,footer a{color:#e7e9e1!important}
  #menu a{font-size:10px!important}
 }
 
+
+/* 2026-12-04 background-photo restoration: keep every CMS section image visible */
+html,body{background:#242923!important;color:#f0eee7!important}
+body{background-image:linear-gradient(180deg,#242923 0%,#20251f 48%,#242923 100%)!important}
+.panel:not(.panel--hero),
+#about,#process,.local-seo-panel{
+ background:#242923!important;
+ color:#f0eee7!important;
+}
+.panel>.bg,
+.panel--dark>.bg,
+#about>.bg,#process>.bg,.local-seo-panel>.bg{
+ display:block!important;
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ opacity:1!important;
+ filter:saturate(.78) brightness(.72)!important;
+ background-size:cover!important;
+ background-position:center center!important;
+ background-repeat:no-repeat!important;
+ pointer-events:none!important;
+}
+.panel>.bg:after,
+.panel--dark>.bg:after,
+#about>.bg:after,#process>.bg:after,.local-seo-panel>.bg:after{
+ content:""!important;
+ position:absolute!important;
+ inset:0!important;
+ background:linear-gradient(90deg,rgba(18,22,18,.84) 0%,rgba(18,22,18,.66) 48%,rgba(18,22,18,.76) 100%),linear-gradient(180deg,rgba(18,22,18,.22),rgba(18,22,18,.48))!important;
+}
+.panel>.wrap,.panel>.content{position:relative!important;z-index:2!important}
+.panel:not(.panel--hero) .sec-head h2,
+.panel:not(.panel--hero) h2,
+.panel:not(.panel--hero) .about-body h2,
+.panel:not(.panel--hero) .contact-info h2{
+ color:#f0eee7!important;-webkit-text-fill-color:#f0eee7!important;
+}
+.panel:not(.panel--hero) .sec-head p,
+.panel:not(.panel--hero) .sub,
+.panel:not(.panel--hero) .section-note,
+.panel:not(.panel--hero) .about-body p,
+.panel:not(.panel--hero) .contact-info>p{
+ color:rgba(240,238,231,.78)!important;
+}
+.panel--dark .bg{opacity:1!important}
+.panel--dark .bg:after{
+ background:linear-gradient(90deg,rgba(18,22,18,.84),rgba(18,22,18,.66) 48%,rgba(18,22,18,.76)),linear-gradient(180deg,rgba(18,22,18,.22),rgba(18,22,18,.48))!important;
+}
+#about,#process,.local-seo-panel{background:#242923!important;color:#f0eee7!important}
+#about>.bg,#process>.bg,.local-seo-panel>.bg{opacity:1!important}
+#about .about-body h2,#process h2,.local-seo-panel h2{color:#f0eee7!important;-webkit-text-fill-color:#f0eee7!important}
+#about .about-body p,#process .sec-head p,.local-seo-panel .sub{color:rgba(240,238,231,.78)!important}
+
 </style>
 
 
