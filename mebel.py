@@ -2155,8 +2155,8 @@ body{background:linear-gradient(180deg,#394039 0%,#343a34 48%,#394039 100%)!impo
 .panel--hero .scroll-cue{left:50%!important;right:auto!important;bottom:30px!important;transform:translateX(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:max-content!important;text-align:center!important}
 .panel--hero .scroll-cue-arrow{animation:ostCue 1.8s ease-in-out infinite}
 @keyframes ostCue{0%,100%{transform:translateY(0);opacity:.72}50%{transform:translateY(5px);opacity:1}}
-.js .reveal{opacity:0!important;transform:translate3d(0,16px,0)!important;transition:opacity .58s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,transform}
-.js .reveal.in{opacity:1!important;transform:translate3d(0,0,0)!important;will-change:auto}
+html.js .reveal:not(.in),html.js .rv:not(.in){opacity:0!important;transform:translate3d(0,16px,0)!important;transition:opacity .58s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,transform}
+html.js .reveal.in,html.js .rv.in{opacity:1!important;transform:translate3d(0,0,0)!important;will-change:auto}
 .btn,.quiz-controls button,.car-nav,.lb-nav,.lb-close,.c-action,.quiz-messengers>a,.footer-contact-icons>a,#menu a,.header-messengers>a{transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease!important}
 @media(hover:hover) and (pointer:fine){.btn:hover,.quiz-controls button:hover,.car-nav:hover,.lb-nav:hover,.lb-close:hover,.c-action:hover,.quiz-messengers>a:hover,.footer-contact-icons>a:hover{transform:translateY(-2px)!important}.stat:hover,.svc:hover,.step:hover,.guar:hover,.city:hover,.about-card:hover,.rev-card:hover,.call-block:hover{transform:translateY(-3px)!important;border-color:rgba(168,189,176,.34)!important}.car-slide img{transition:transform .55s cubic-bezier(.2,.7,.2,1)!important}.car-slide:hover img{transform:scale(1.025)!important}}
 .quiz-step-label{display:flex!important;align-items:center!important;gap:13px!important;margin-bottom:22px!important}
