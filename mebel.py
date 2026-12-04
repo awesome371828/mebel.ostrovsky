@@ -1985,7 +1985,7 @@ footer a,.footer a{color:#e7ebe3!important}
  .sec-head{margin-bottom:26px!important}
  .stat{min-height:124px!important}
 }
-@media(pre
+@media(prefers-reduced-motion:reduce){.panel,.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block,.car-slide{transition:none!important}}
 /* FINAL PUBLIC PAGE OVERRIDES — real kitchen photography, unified copy typography and surfaces */
 :root{
  --ep-bg:#252a25!important;--ep-paper:#303830!important;--ep-ink:#f0eee7!important;
@@ -2090,9 +2090,6 @@ footer a,.footer a,footer .flogo{color:#e8ebe4!important}
 @media(max-width:860px){#menu{background:#292f29!important}#menu a{color:#f0eee7!important}}
 @media(max-width:600px){.panel:not(.panel--hero){padding-top:62px!important;padding-bottom:62px!important}.btn,.panel .btn,.site-lead-form .lead-submit,#quiz button:not(.quiz-select-option),.cookie-bar .btn{min-height:46px!important;padding:12px 16px!important;font-size:12px!important}}
 
-fers-reduced-motion:reduce){
- .panel,.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block,.car-slide{transition:none!important}
-}
 
 
 /* SITE-WIDE FINAL REPAIR: consistent photo sections, copy and typography */
@@ -2142,6 +2139,37 @@ footer a,.footer a{color:#e8ebe4!important}
 @media(max-width:860px){#menu{background:#292f29!important}#menu a{color:#f0eee7!important}}
 
 
+
+/* Refined, lighter photographic direction — no dark edge bands or heavy overlays. */
+:root{--site-deep:#343a34!important;--site-deep-2:#3b423b!important;--site-card:rgba(48,57,49,.78)!important;--site-ink:#f4f1e9!important;--site-muted:#d0d2c8!important;--site-accent:#a8bdb0!important}
+html,body{background:#343a34!important;color:#f4f1e9!important}
+body{background:linear-gradient(180deg,#394039 0%,#343a34 48%,#394039 100%)!important}
+.panel:not(.panel--hero),.panel:not(.panel--hero):nth-of-type(even),.panel:not(.panel--hero):nth-of-type(odd),#lead,#quiz,#contacts{background-color:#343a34!important}
+.panel::before,.panel::after{display:none!important}
+.panel:not(.panel--hero)>.bg,.panel--dark>.bg,#about>.bg,#works>.bg,#reviews>.bg,#services>.bg,#process>.bg,#guarantees>.bg,#cities>.bg,#consult>.bg,#contacts>.bg,#quiz>.bg{opacity:1!important;filter:saturate(.9) brightness(.96)!important;background-position:center!important}
+.panel:not(.panel--hero)>.bg:after,.panel--dark>.bg:after,.panel>.bg:after{background:linear-gradient(90deg,rgba(31,37,32,.48),rgba(31,37,32,.30) 50%,rgba(31,37,32,.48))!important}
+.panel:not(.panel--hero) h2,.panel:not(.panel--hero) h3,.panel:not(.panel--hero) .sec-head h2{color:#f4f1e9!important}
+.panel:not(.panel--hero) p,.panel:not(.panel--hero) .sub,.panel:not(.panel--hero) li{color:#d0d2c8!important}
+.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block,.project-quiz,#lead .lead-shell{background:rgba(43,51,44,.78)!important;border:1px solid rgba(238,239,229,.13)!important;border-radius:18px!important;box-shadow:0 12px 30px rgba(0,0,0,.12)!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+.panel--hero .hero-photo:after{background:linear-gradient(90deg,rgba(24,31,26,.58) 0%,rgba(24,31,26,.30) 56%,rgba(24,31,26,.10) 100%),linear-gradient(0deg,rgba(24,31,26,.22),transparent 44%)!important}
+.panel--hero .scroll-cue{left:50%!important;right:auto!important;bottom:30px!important;transform:translateX(-50%)!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;width:max-content!important;text-align:center!important}
+.panel--hero .scroll-cue-arrow{animation:ostCue 1.8s ease-in-out infinite}
+@keyframes ostCue{0%,100%{transform:translateY(0);opacity:.72}50%{transform:translateY(5px);opacity:1}}
+.js .reveal{opacity:0!important;transform:translate3d(0,16px,0)!important;transition:opacity .58s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,transform}
+.js .reveal.in{opacity:1!important;transform:translate3d(0,0,0)!important;will-change:auto}
+.btn,.quiz-controls button,.car-nav,.lb-nav,.lb-close,.c-action,.quiz-messengers>a,.footer-contact-icons>a,#menu a,.header-messengers>a{transition:transform .22s ease,background-color .22s ease,border-color .22s ease,color .22s ease,box-shadow .22s ease!important}
+@media(hover:hover) and (pointer:fine){.btn:hover,.quiz-controls button:hover,.car-nav:hover,.lb-nav:hover,.lb-close:hover,.c-action:hover,.quiz-messengers>a:hover,.footer-contact-icons>a:hover{transform:translateY(-2px)!important}.stat:hover,.svc:hover,.step:hover,.guar:hover,.city:hover,.about-card:hover,.rev-card:hover,.call-block:hover{transform:translateY(-3px)!important;border-color:rgba(168,189,176,.34)!important}.car-slide img{transition:transform .55s cubic-bezier(.2,.7,.2,1)!important}.car-slide:hover img{transform:scale(1.025)!important}}
+.quiz-step-label{display:flex!important;align-items:center!important;gap:13px!important;margin-bottom:22px!important}
+.quiz-step-label b{display:inline-flex!important;align-items:baseline!important;gap:4px!important;white-space:nowrap!important}
+.quiz-step-label b i{font-style:normal!important;font-size:10px!important;opacity:.62!important}
+.quiz-progress{overflow:hidden!important}
+.quiz-progress span{display:block!important;height:100%!important;transition:width .38s cubic-bezier(.2,.7,.2,1)!important}
+.quiz-step[hidden]{display:none!important}
+#quiz .quiz-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;margin-top:24px!important}
+#quiz #quizNext,#quiz #quizSubmit{min-width:190px!important}
+@media(max-width:760px){.panel--hero .scroll-cue{display:flex!important;bottom:20px!important}.panel--hero .wrap{padding-bottom:86px!important}}
+@media(max-width:480px){.panel--hero .scroll-cue{bottom:15px!important;font-size:9px!important}.panel--hero .wrap{padding-bottom:82px!important}#quiz .quiz-controls{display:grid!important;grid-template-columns:1fr 1.5fr!important}#quiz #quizNext,#quiz #quizSubmit{min-width:0!important}}
+@media(prefers-reduced-motion:reduce){.js .reveal{opacity:1!important;transform:none!important;transition:none!important}.panel--hero .scroll-cue-arrow{animation:none!important}*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 
 
