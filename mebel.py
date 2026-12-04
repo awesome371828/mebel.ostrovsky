@@ -2178,6 +2178,57 @@ html.js .reveal.in,html.js .rv.in{opacity:1!important;transform:translate3d(0,0,
 
 
 
+<style id="responsive-premium-polish">
+/* Responsive premium layer — keeps CMS content and form contract intact */
+:root{--site-gutter:clamp(18px,4.2vw,76px);--site-max:1440px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip}
+.wrap{width:min(100% - 2*var(--site-gutter),var(--site-max));max-width:var(--site-max);padding-left:0;padding-right:0}
+.panel{min-height:min(100svh,980px);padding-block:clamp(88px,10vw,148px)}
+.panel .bg{inset:-8% 0}
+.scroll-cue{left:50%!important;right:auto!important;bottom:clamp(20px,3.2vh,38px)!important;transform:translateX(-50%)!important;width:max-content;max-width:calc(100% - 32px);text-align:center!important;z-index:20}
+.scroll-cue .line{margin-inline:auto!important}
+.gold-divider{width:min(100% - 2*var(--site-gutter),var(--site-max));margin-inline:auto;display:flex;align-items:center;gap:14px;opacity:.72}
+.gold-divider i{height:1px;flex:1;background:linear-gradient(90deg,transparent,rgba(181,156,136,.55))}
+.gold-divider b{display:block;width:6px;height:6px;border:1px solid #b59c88;transform:rotate(45deg);background:#363432}
+#quiz{padding-block:clamp(76px,9vw,132px);background:#e9e3da!important;color:#363432!important}
+#quiz>.bg{opacity:.16;filter:saturate(.65)}
+#quiz .wrap{position:relative;z-index:2}
+#quiz .content{width:100%;max-width:980px;margin-inline:auto}
+#quiz .sec-head{max-width:720px;margin:0 auto clamp(28px,4vw,48px);text-align:center}
+#quiz .sec-head h2{font-size:clamp(34px,5vw,62px);line-height:1.04;margin:12px 0 16px;color:#363432}
+#quiz .sec-head p{max-width:620px;margin-inline:auto;color:#6e6962;line-height:1.75}
+#quiz .project-quiz{display:grid;gap:clamp(20px,3vw,34px);padding:clamp(22px,4.5vw,52px);background:linear-gradient(145deg,#f8f5ef,#e8e0d5);border:1px solid rgba(75,67,58,.15);border-radius:26px;box-shadow:0 28px 80px rgba(48,40,31,.13);color:#363432}
+#quiz .quiz-progress{height:4px;border-radius:20px;background:rgba(54,52,50,.12);overflow:hidden}
+#quiz .quiz-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#78958d,#54919c);transition:width .45s ease}
+#quiz .quiz-step{min-width:0;display:grid;gap:24px}
+#quiz .quiz-step[hidden]{display:none!important}
+#quiz .quiz-step-label{display:flex;align-items:center;gap:16px;padding-bottom:16px;border-bottom:1px solid rgba(54,52,50,.14)}
+#quiz .quiz-step-label>b{font:600 13px/1 Manrope,Arial,sans-serif;letter-spacing:.12em;color:#78958d}
+#quiz .quiz-step-label>b i{font-style:normal;color:#a49b90}
+#quiz .quiz-step-label>span{font-size:clamp(16px,2vw,20px);font-weight:600;color:#363432}
+#quiz .quiz-field{display:grid;gap:11px;min-width:0;margin:0;padding:0;border:0}
+#quiz .quiz-field>span,#quiz .quiz-field legend{font-size:12px;font-weight:650;letter-spacing:.035em;color:#625d56}
+#quiz .quiz-field select,#quiz .quiz-field input:not([type=radio]),#quiz .quiz-field textarea{width:100%;min-height:54px;padding:14px 17px;border:1px solid rgba(54,52,50,.2)!important;border-radius:13px!important;background:#fbfaf7!important;color:#363432!important;font:500 15px/1.4 inherit;box-shadow:0 3px 12px rgba(54,52,50,.035)!important}
+#quiz .quiz-field select{appearance:none;-webkit-appearance:none;padding-right:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2378958d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 17px center!important}
+#quiz .quiz-field select:focus,#quiz .quiz-field input:focus,#quiz .quiz-field textarea:focus{outline:0!important;border-color:#78958d!important;box-shadow:0 0 0 4px rgba(120,149,141,.14)!important}
+#quiz .quiz-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#quiz .quiz-options label{position:relative;display:flex;align-items:center;min-height:58px;padding:14px 16px;border:1px solid rgba(54,52,50,.16);border-radius:13px;background:rgba(255,255,255,.52);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+#quiz .quiz-options label:hover{transform:translateY(-2px);border-color:#78958d;background:#fff}
+#quiz .quiz-options input{position:absolute;opacity:0;pointer-events:none}
+#quiz .quiz-options label:has(input:checked){border-color:#78958d;background:#e4eeea;box-shadow:inset 0 0 0 1px #78958d}
+#quiz .quiz-options label:has(input:checked) span{color:#365b55}
+#quiz .quiz-options label span{font-size:14px;font-weight:600;color:#494640}
+#quiz .quiz-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#quiz button,#quiz .btn{min-height:52px;border-radius:999px}
+#quiz .quiz-step-label,#quiz .quiz-field,#quiz .quiz-options{min-width:0}
+@media(min-width:1600px){.wrap{width:min(100% - 144px,1560px);max-width:1560px}.panel{padding-block:clamp(130px,9vw,180px)}}
+@media(min-width:1920px){.wrap{width:min(100% - 180px,1680px);max-width:1680px}.panel{min-height:min(100svh,1080px)}}
+@media(max-width:900px){.panel{min-height:auto;padding-block:100px}.panel#hero{min-height:100svh;padding-block:110px 100px}.wrap{width:calc(100% - 40px)}}
+@media(max-width:600px){:root{--site-gutter:18px}.wrap{width:calc(100% - 36px)}.panel{padding-block:76px}.panel#hero{min-height:100svh;padding-block:100px 100px}.scroll-cue{font-size:9px;letter-spacing:3px;bottom:18px!important}.gold-divider{gap:9px}#quiz{padding-block:76px}#quiz .project-quiz{padding:21px 17px;border-radius:19px;gap:22px}#quiz .quiz-options{grid-template-columns:1fr;gap:8px}#quiz .quiz-options label{min-height:54px}#quiz .quiz-step{gap:19px}#quiz .quiz-step-label{gap:11px}#quiz .sec-head{margin-bottom:26px}#quiz .sec-head h2{font-size:clamp(32px,9vw,43px)}}
+@media(max-width:380px){.wrap{width:calc(100% - 30px)}#quiz .project-quiz{padding:18px 14px}#quiz .quiz-options label{padding:12px 13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
 </head>
 <body>
 
