@@ -453,8 +453,10 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
       {'slug':'azov','name':'Азов','title':'Кухни на заказ в Азове — Кухни Островский','description':'Кухни на заказ в Азове по индивидуальным размерам: проектирование, изготовление и монтаж.','keywords':'кухни на заказ Азов, кухни Азов, мебель на заказ Азов'}]},
 }
 
-PAGE = r"""<!DOCTYPE html>
-<html lang="ru" clafrom site_template import PAGE===================
+from site_template import PAGE
+
+
+# ============================================================
 #  ШАБЛОНИЗАТОР  {{path}}  {{{path|raw}}}  {{#each list}}  {{#if x}} {{else}}
 # ============================================================
 #  важно: {{{...}}} и {{...}} разбираются раздельно, иначе тег перед "}"
@@ -2593,7 +2595,12 @@ _SCHEMA_JSON = json.dumps(ADMIN_SCHEMA, ensure_ascii=False)
 # ============================================================
 #  АДМИНКА (HTML)
 # ============================================================
-ADMIN_LOGIN_HTML = """<!DOCTYPE html><html lanfrom admin_templates import ADMIN_LOGIN_HTML, ADMIN_HTML"ru, _SCHEMA_JSON).replace("__FALLBACK_DATA__", json.dumps(DEFAULT_DATA, ensure_ascii=False))
+from admin_templates import ADMIN_LOGIN_HTML, ADMIN_HTML
+
+
+
+
+ADMIN_HTML = ADMIN_HTML.replace("__SCHEMA__", _SCHEMA_JSON).replace("__FALLBACK_DATA__", json.dumps(DEFAULT_DATA, ensure_ascii=False))
 
 STATIC_EXT = {".html", ".htm", ".txt", ".xml", ".svg", ".png", ".jpg", ".jpeg", ".webp", ".gif", ".ico",
               ".css", ".js", ".json", ".webmanifest", ".woff", ".woff2", ".pdf", ".mp4"}
