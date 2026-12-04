@@ -182,6 +182,13 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("#quiz .quiz-select-native{position:absolute!important", self.page)
         self.assertNotIn('<label class="quiz-field"><span>{{quiz.city_label}}</span><select name="city"', self.page)
 
+
+    def test_quiz_stepper_initializes_and_reports_validation(self):
+        self.assertIn("form.dataset.quizReady='1';", self.page)
+        self.assertIn("Сначала выберите город.", self.page)
+        self.assertIn("status.classList.add('is-error')", self.page)
+        self.assertIn("e.preventDefault();move(1)", self.page)
+
     def test_page_script_tags_are_balanced(self):
         self.assertEqual(self.page.count("<script"), self.page.count("</script>"))
 
