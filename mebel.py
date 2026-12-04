@@ -1618,6 +1618,7 @@ section{scroll-margin-top:100px!important}
 .panel--dark>.bg{opacity:.045!important}
 .panel--dark>.bg:after{background:rgba(244,242,237,.82)!important}
 .panel--center .bg:after{background:rgba(244,242,237,.82)!important}
+#top.panel--hero{min-height:min(900px,100svh)!important;min-height:min(900px,100vh)!important;padding:clamp(120px,15vh,170px) 0 68px!important}
 .panel h2,.sec-head h2,.about-body h2{color:var(--os-ink)!important;-webkit-text-fill-color:var(--os-ink)!important;font-size:clamp(30px,4.2vw,54px)!important;font-weight:600!important;line-height:1.05!important}
 .sec-head{max-width:820px!important;margin:0 auto clamp(28px,4vw,52px)!important;text-align:left!important}
 .panel--center .sec-head{text-align:left!important}
