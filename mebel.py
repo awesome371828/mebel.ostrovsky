@@ -2261,6 +2261,85 @@ html{scroll-behavior:smooth}
 @media(max-width:600px){.header-messengers .telegram-link,.header-messengers .max-link{width:38px;height:38px}.header-messengers .telegram-mark{width:21px;height:21px}.panel--hero .scroll-cue{bottom:24px!important;font-size:9px!important;letter-spacing:.18em!important}}
 @media(prefers-reduced-motion:reduce){.panel--hero .scroll-cue span,.panel--hero .scroll-cue-arrow,.panel--hero .scroll-cue-arrow:after{animation:none!important}}
 .quiz-messengers .quiz-telegram img{width:18px;height:18px;object-fit:contain;display:block;border-radius:50%}.quiz-messengers .quiz-telegram{display:inline-flex;align-items:center;gap:8px}</style>
+<style id="ostrovsky-site-unified-turquoise-2026">
+:root{--ost-ink:#172326;--ost-ink-2:#202f32;--ost-teal:#65d2cf;--ost-teal-deep:#269da5;--ost-teal-pale:#b9efea;--ost-line:rgba(177,235,229,.2);--ost-ease:cubic-bezier(.16,1,.3,1)}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+section[id],.panel[id],#quiz,#contacts,#works,#reviews,#services,#process,#about,#cities{scroll-margin-top:94px}
+a,button,.btn,.c-action,.quiz-options label{ -webkit-tap-highlight-color:transparent}
+.btn,.header-call,.c-action,.quiz-controls button,#quizNext,#quizSubmit,.quiz-messengers>a{min-height:54px}
+.btn,.c-action,.quiz-controls button,#quizNext,#quizSubmit{font-size:14px!important;font-weight:650!important;letter-spacing:.015em}
+.btn{padding:16px 25px!important;border-radius:999px!important}
+.btn-solid,.btn-primary,#quizNext,#quizSubmit{background:linear-gradient(115deg,#a8eee7 0%,#58d0cb 48%,#319fa9 100%)!important;color:#10282b!important;border:1px solid rgba(208,255,249,.7)!important;box-shadow:0 12px 30px rgba(34,174,177,.2),inset 0 1px 0 rgba(255,255,255,.62)!important}
+.btn:hover,.c-action:hover,#quizNext:hover,#quizSubmit:hover{transform:translateY(-3px)!important;box-shadow:0 16px 34px rgba(34,174,177,.23)!important}
+.telegram-mark{width:24px;height:24px;object-fit:contain;display:inline-block;flex:0 0 auto;border-radius:50%;vertical-align:middle}
+.header-messengers .telegram-mark{width:25px;height:25px}
+.quiz-messengers .telegram-mark{width:23px;height:23px}
+.footer-contact-icons .telegram-mark{width:25px;height:25px}
+.c-ico .telegram-mark,.contact-actions .telegram-mark{width:25px;height:25px}
+.footer-telegram{display:inline-flex!important;align-items:center!important;gap:9px!important}
+.panel--hero .scroll-cue{left:50%!important;right:auto!important;bottom:clamp(22px,4vh,42px)!important;transform:translateX(-50%)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;width:max-content!important;max-width:90vw!important;color:rgba(255,255,255,.9)!important;font-size:11px!important;font-weight:700!important;letter-spacing:.22em!important;text-shadow:0 2px 14px rgba(0,0,0,.5)!important}
+.panel--hero .scroll-cue .line{height:42px!important;width:2px!important;border-radius:9px!important;background:linear-gradient(180deg,#b9fff6,rgba(101,210,207,.08))!important;transform-origin:top!important;animation:ostScrollLine 1.65s var(--ost-ease) infinite!important;position:relative}
+.panel--hero .scroll-cue .line:after{content:"";position:absolute;left:50%;bottom:0;width:8px;height:8px;border-right:2px solid #b9fff6;border-bottom:2px solid #b9fff6;transform:translateX(-50%) rotate(45deg);filter:drop-shadow(0 0 7px rgba(101,210,207,.75))}
+@keyframes ostScrollLine{0%{transform:scaleY(.28);opacity:.45}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(.28);opacity:.5}}
+/* Project questionnaire — dark, legible, and visually connected to the rest of the site. */
+#quiz.panel{background-color:#142326!important}
+#quiz .bg:after{background:linear-gradient(135deg,rgba(10,26,29,.82),rgba(17,45,48,.76) 55%,rgba(13,29,33,.88))!important}
+#quiz .sec-head h2,#quiz .sec-head p{color:#f5fbf8!important}
+#quiz .sec-head .kicker{color:#9ce7df!important}
+#quiz .project-quiz{position:relative!important;isolation:isolate!important;max-width:900px!important;margin:34px auto 0!important;padding:clamp(24px,4vw,48px)!important;border-radius:28px!important;background:linear-gradient(145deg,rgba(28,48,51,.97),rgba(19,34,37,.96) 58%,rgba(27,58,60,.94))!important;border:1px solid rgba(178,239,231,.24)!important;box-shadow:0 28px 90px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.08)!important;backdrop-filter:blur(20px)!important;color:#f5fbf8!important}
+#quiz .project-quiz:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;background:radial-gradient(ellipse at 100% 0%,rgba(83,203,198,.17),transparent 42%),radial-gradient(ellipse at 0% 100%,rgba(67,154,166,.12),transparent 48%)}
+#quiz .quiz-progress{height:6px!important;background:rgba(255,255,255,.12)!important;border-radius:99px!important;overflow:hidden!important;margin:0 0 30px!important}
+#quiz .quiz-progress span{background:linear-gradient(90deg,#baf4ec,#55cbc8,#2f9da8)!important;border-radius:99px!important}
+#quiz .quiz-step-label{display:flex!important;align-items:center!important;gap:15px!important;margin:0 0 26px!important}
+#quiz .quiz-step-label>b{display:inline-flex!important;align-items:baseline!important;gap:4px!important;padding:9px 13px!important;border-radius:12px!important;background:rgba(91,204,199,.14)!important;border:1px solid rgba(151,231,224,.28)!important;color:#aaf0e8!important;font-size:15px!important}
+#quiz .quiz-step-label>b i{font-style:normal!important;font-size:11px!important;opacity:.72}
+#quiz .quiz-step-label>span{font-size:clamp(18px,2.1vw,23px)!important;font-weight:700!important;color:#f6fcf9!important}
+#quiz .quiz-field{display:grid!important;gap:11px!important;margin:0 0 23px!important;min-width:0!important}
+#quiz .quiz-field>span,#quiz .quiz-field legend{color:#d8eeea!important;font-size:14px!important;font-weight:700!important;letter-spacing:.01em!important}
+#quiz .quiz-field input:not([type=radio]),#quiz .quiz-field textarea,#quiz .quiz-field select,#quiz .quiz-select-trigger{width:100%!important;min-height:60px!important;padding:16px 18px!important;border-radius:15px!important;background:rgba(7,19,22,.58)!important;border:1px solid rgba(183,235,229,.22)!important;color:#f7fcfa!important;font:500 16px/1.5 'Manrope','DM Sans',system-ui,sans-serif!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important}
+#quiz .quiz-field textarea{min-height:112px!important;resize:vertical!important}
+#quiz .quiz-field input::placeholder,#quiz .quiz-field textarea::placeholder{color:#9bb5b2!important;opacity:1!important}
+#quiz .quiz-field select{color-scheme:dark!important}
+#quiz .quiz-field select option{background:#1b3033!important;color:#f5fbf8!important}
+#quiz .quiz-field input:focus,#quiz .quiz-field textarea:focus,#quiz .quiz-field select:focus,#quiz .quiz-select-trigger:focus{outline:none!important;border-color:#76dcd4!important;box-shadow:0 0 0 4px rgba(89,204,198,.15)!important}
+#quiz .quiz-options{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px!important}
+#quiz .quiz-options label{display:flex!important;align-items:center!important;min-height:66px!important;padding:17px 19px!important;border-radius:16px!important;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.035))!important;border:1px solid rgba(183,235,229,.2)!important;transition:transform .28s var(--ost-ease),border-color .28s,background .28s,box-shadow .28s!important}
+#quiz .quiz-options label span{color:#edf8f5!important;font-size:15px!important;font-weight:650!important;line-height:1.35!important}
+#quiz .quiz-options label:hover{transform:translateY(-2px)!important;border-color:rgba(126,224,216,.65)!important;background:rgba(83,190,187,.12)!important}
+#quiz .quiz-options label:has(input:checked){background:linear-gradient(120deg,rgba(108,220,210,.22),rgba(52,151,162,.2))!important;border-color:#77d9d2!important;box-shadow:inset 0 0 0 1px rgba(119,217,210,.32),0 8px 24px rgba(30,151,158,.12)!important}
+#quiz .quiz-options label:has(input:checked) span{color:#c6fff5!important}
+#quiz .quiz-actions,#quiz .quiz-controls{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:14px!important;margin-top:26px!important}
+#quiz .quiz-controls button,#quiz .quiz-actions button,#quizNext,#quizSubmit{min-height:60px!important;padding:17px 26px!important;border-radius:999px!important;font-size:15px!important}
+#quiz .quiz-controls button:not(#quizNext):not(#quizSubmit),#quiz .quiz-actions button:not(#quizNext):not(#quizSubmit){background:rgba(255,255,255,.07)!important;color:#e8f4f1!important;border:1px solid rgba(183,235,229,.22)!important}
+#quiz .quiz-status{color:#b8f1e8!important;min-height:24px!important;margin-top:14px!important}
+#quiz .quiz-consent{color:#b4c9c5!important}
+#quiz .quiz-consent a{color:#a7eee6!important}
+#quiz .quiz-messengers{display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;gap:12px!important;margin:28px auto 0!important;color:#d4e6e2!important}
+#quiz .quiz-messengers>a{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:52px!important;padding:12px 19px!important;border-radius:999px!important;background:rgba(20,43,46,.86)!important;border:1px solid rgba(166,230,224,.24)!important;color:#f3fbf8!important;text-decoration:none!important;font-weight:650!important;transition:transform .25s var(--ost-ease),border-color .25s,background .25s!important}
+#quiz .quiz-messengers>a:hover{transform:translateY(-3px)!important;background:rgba(55,119,122,.35)!important;border-color:rgba(166,230,224,.55)!important}
+/* Contacts and the repeated content cards: richer depth without flattening background photography. */
+.contact-info,.call-block{border:1px solid rgba(174,235,229,.2)!important;border-radius:26px!important;background:linear-gradient(145deg,rgba(22,42,45,.88),rgba(16,31,34,.91))!important;box-shadow:0 24px 65px rgba(0,0,0,.22)!important;padding:clamp(22px,3vw,38px)!important}
+.contact-info h2,.contact-info p,.call-block .cb-lab,.call-block .cb-hint{color:#f0f8f5!important}
+.contact-info .kicker,.call-block .cb-lab{color:#9ce7df!important}
+.c-line{border-bottom:1px solid rgba(175,235,228,.14)!important;padding:17px 0!important}
+.c-ico{color:#8ce2da!important}
+.c-ico .telegram-mark{width:26px;height:26px}
+.c-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;padding:14px 20px!important;border-radius:999px!important;background:linear-gradient(145deg,rgba(93,201,194,.19),rgba(255,255,255,.045))!important;border:1px solid rgba(166,230,224,.28)!important;color:#effbf7!important;text-decoration:none!important}
+.c-action svg{width:23px!important;height:23px!important;fill:currentColor!important}
+.cb-num{color:#b7f4ec!important}
+footer{background:linear-gradient(145deg,#172629,#10191b 70%,#1d3335)!important;border-top:1px solid rgba(166,230,224,.18)!important;color:#d9e8e4!important}
+footer .flogo{color:#f2fbf8!important}
+footer .footer-contact-icons a{min-width:48px!important;min-height:48px!important;border-radius:999px!important;background:rgba(255,255,255,.055)!important;border:1px solid rgba(166,230,224,.18)!important;padding:10px 15px!important}
+footer .footer-contact-icons a:hover{background:rgba(80,189,184,.15)!important;border-color:rgba(166,230,224,.5)!important;transform:translateY(-2px)!important}
+footer a{color:#b7ece5!important}
+footer .footer-legal a,footer .developer-credit,footer .hosting-credit{color:#a7bab5!important}
+footer .footer-telegram .telegram-mark{width:24px;height:24px}
+.stat,.svc,.guar,.step,.about-card,.rev-card,.city{border-color:rgba(172,225,220,.18)!important;box-shadow:0 18px 48px rgba(0,0,0,.14)!important;transition:transform .42s var(--ost-ease),border-color .42s,box-shadow .42s!important}
+@media(hover:hover) and (pointer:fine){.stat:hover,.svc:hover,.guar:hover,.step:hover,.about-card:hover,.rev-card:hover,.city:hover{transform:translateY(-5px)!important;border-color:rgba(117,220,212,.5)!important;box-shadow:0 24px 58px rgba(0,0,0,.22),0 0 0 1px rgba(117,220,212,.08)!important}}
+@media(max-width:700px){#quiz .project-quiz{padding:22px 18px!important;border-radius:22px!important}#quiz .quiz-options{grid-template-columns:1fr!important}#quiz .quiz-options label{min-height:60px!important}#quiz .quiz-actions,#quiz .quiz-controls{align-items:stretch!important;flex-direction:column-reverse!important}#quiz .quiz-controls button,#quiz .quiz-actions button,#quizNext,#quizSubmit{width:100%!important;min-height:60px!important}.contact-info,.call-block{padding:22px!important;border-radius:21px!important}.contact-actions{display:grid!important;grid-template-columns:1fr!important}.c-action{width:100%!important}.panel--hero .scroll-cue{bottom:22px!important}}
+@media(max-width:390px){#quiz .project-quiz{padding:19px 14px!important}#quiz .quiz-step-label{gap:10px!important}#quiz .quiz-step-label>span{font-size:17px!important}.btn{min-height:56px!important;padding:15px 19px!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.panel--hero .scroll-cue .line,.panel--hero .scroll-cue .line:after{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -2283,7 +2362,7 @@ html{scroll-behavior:smooth}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg><span>+7 950 846-53-97</span>
     </a>
     <div class="header-messengers" aria-label="Мессенджеры мастерской">
-      <a class="telegram-link" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGHJc49S5uDqvOaYBu_zY5oekoUO3ijAlWllYPWGLDKg&amp;s=10" alt="" width="24" height="24" loading="lazy" decoding="async"></a>
+      <a class="telegram-link" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="24" height="24" loading="lazy" decoding="async"></a>
       <a class="max-link" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&s=10" alt="" width="20" height="20" loading="lazy" decoding="async"></a>
       
       
@@ -2430,7 +2509,7 @@ html{scroll-behavior:smooth}
     <div class="quiz-messengers" aria-label="Другие способы связи">
       <span>Удобнее напрямую?</span>
       <a href="tel:+79508465397" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg>Телефон</a>
-      <a class="quiz-telegram" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGHJc49S5uDqvOaYBu_zY5oekoUO3ijAlWllYPWGLDKg&amp;s=10" alt="" width="19" height="19" loading="lazy" decoding="async">Telegram</a>
+      <a class="quiz-telegram" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="19" height="19" loading="lazy" decoding="async">Telegram</a>
       <a href="{{brand.vk}}" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M3.5 7.2h3.2c.2 4.1 1.9 5.8 3.2 6.2V7.2h3v3.6c1.3-.1 2.7-1.7 3.2-3.6h3.1c-.3 2.2-2 4-3.1 4.8 1.1.6 3.1 2.1 3.8 4.8h-3.4c-.6-1.8-2.1-3.2-3.6-3.3v3.3h-.4C6.7 16.8 3.7 13.4 3.5 7.2z"/></svg>ВКонтакте</a>
        <a class="quiz-max" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&s=10" alt="" width="20" height="20" loading="lazy" decoding="async">MAX</a>
 
@@ -2605,7 +2684,7 @@ html{scroll-behavior:smooth}
     <a href="https://vk.com/mebel.ostrovsky" target="_blank" rel="noopener noreferrer" aria-label="Группа Кухни Островский во ВКонтакте" title="ВКонтакте"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.2h3.2c.2 4.1 1.9 5.8 3.2 6.2V7.2h3v3.6c1.3-.1 2.7-1.7 3.2-3.6h3.1c-.3 2.2-2 4-3.1 4.8 1.1.6 3.1 2.1 3.8 4.8h-3.4c-.6-1.8-2.1-3.2-3.6-3.3v3.3h-.4C6.7 16.8 3.7 13.4 3.5 7.2z"/></svg><span>ВКонтакте</span></a>
     
     <a class="footer-max" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX" title="MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&amp;s=10" alt="" width="20" height="20"><span>MAX</span></a>
-    <a href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 4.4-3.2 15.1c-.2 1.1-.9 1.4-1.8.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.3 13.4l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.4z"/></svg><span>Telegram</span></a>
+    <a class="footer-telegram" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram" title="Telegram"><img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async"><span>Telegram</span></a>
   </div>
   <p>{{footer.line}}</p>
   <p style="margin-top:8px">© <span id="year">{{year}}</span> {{footer.copyright}}</p>
@@ -3076,6 +3155,24 @@ const y=document.getElementById('year');if(y)y.textContent=new Date().getFullYea
 
 </script>
 {{{code.body}}}
+<script id="ostrovsky-smooth-navigation-2026">
+(function(){
+ if(window.__ostrovskySmoothNavigation)return;window.__ostrovskySmoothNavigation=true;
+ document.addEventListener('click',function(e){
+  var a=e.target&&e.target.closest?e.target.closest('a[href^="#"],[data-scroll-target]'):null;
+  if(!a)return;
+  var raw=a.getAttribute('data-scroll-target')||a.getAttribute('href');
+  if(!raw||raw==="#")return;
+  var id=raw.charAt(0)==="#"?raw.slice(1):raw;
+  var target=document.getElementById(decodeURIComponent(id));
+  if(!target)return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  e.preventDefault();
+  try{history.pushState(null,'','#'+encodeURIComponent(id))}catch(_){}
+  target.scrollIntoView({behavior:'smooth',block:'start'});
+ },{passive:false});
+})();
+</script>
 </body>
 </html>
 """
@@ -3414,7 +3511,9 @@ def _normalize_context(data):
                 if isinstance(it, dict):
                     label = str(it.get("label") or it.get("name") or "").strip().lower()
                     href = str(it.get("href") or "").strip().lower()
-                    if "max" in label or href.startswith(("https://max.ru", "http://max.ru")):
+                    if "telegram" in label or href.startswith(("https://t.me/", "http://t.me/")):
+                        it["icon_svg"] = '<img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnYrpwLTmU4XedNUe02vv2k5g0wXHmUPtUGZ6VnBvIng&amp;s=10" alt="" width="22" height="22" loading="lazy" decoding="async">'
+                    elif "max" in label or href.startswith(("https://max.ru", "http://max.ru")):
                         it["icon_svg"] = '<img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&s=10" alt="" width="20" height="20" loading="lazy" decoding="async">'
                     else:
                         it["icon_svg"] = _icon_markup(it.get("icon"))
@@ -5270,7 +5369,19 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(66,185,189,.15),transpare
 .card button:hover{filter:brightness(1.06);transform:translateY(-2px)}
 .err{background:rgba(180,65,65,.14)!important;border-color:rgba(230,110,110,.3)!important;color:#ffb1ad!important}
 </style>
-</head><body class="admin-login">
+<style id="ostrovsky-login-final-readable">
+:root{color-scheme:dark}
+html,body{min-height:100%;background:#142326!important;color:#f4fbf8!important}
+body.admin-login{display:flex!important;align-items:center!important;justify-content:center!important;padding:24px!important;background:radial-gradient(ellipse at 15% 10%,rgba(82,202,195,.19),transparent 42%),radial-gradient(ellipse at 90% 90%,rgba(46,145,157,.18),transparent 45%),linear-gradient(145deg,#172629,#10191c)!important;font-family:'Manrope','DM Sans',system-ui,sans-serif!important}
+.admin-login .card{width:min(100%,480px)!important;padding:clamp(26px,5vw,46px)!important;background:linear-gradient(145deg,rgba(34,61,64,.96),rgba(19,37,40,.98))!important;border:1px solid rgba(177,235,229,.23)!important;border-radius:26px!important;box-shadow:0 30px 90px rgba(0,0,0,.42)!important}
+.admin-login h1{color:#f5fbf8!important;font-family:'Manrope',system-ui,sans-serif!important}
+.admin-login p.sub,.admin-login .hint{color:#b9d0cb!important}
+.admin-login label{color:#9ce7df!important}
+.admin-login input{background:rgba(5,17,20,.62)!important;color:#f7fcfa!important;border:1px solid rgba(177,235,229,.22)!important;border-radius:13px!important}
+.admin-login input:focus{border-color:#72d9d1!important;box-shadow:0 0 0 4px rgba(85,197,194,.14)!important}
+.admin-login button{min-height:56px!important;background:linear-gradient(115deg,#a8eee7,#55c9c5 52%,#319da8)!important;color:#10282b!important;border-radius:999px!important;font-weight:750!important}
+.admin-login .err{background:rgba(180,65,65,.16)!important;color:#ffb9b3!important;border-color:rgba(230,110,110,.38)!important}
+</style></head><body class="admin-login">
 <form class="card" method="POST" action="/admin/login">
 <h1>Кухни Островский</h1><p class="sub">Панель управления сайтом</p>__ERROR__
 <label>Логин</label><input type="text" name="login" required autofocus autocomplete="username">
@@ -5570,7 +5681,29 @@ body.admin-shell:after{opacity:.18!important}
 .admin-shell option{background:#202829!important;color:#f6f5f0!important}
 @media(max-width:820px){.admin-shell header{padding:10px 12px!important}.admin-shell .layout{gap:10px!important}.admin-shell nav.side{background:rgba(255,255,255,.05)!important}}
 </style>
-</head><body class="admin-shell">
+<style id="ostrovsky-admin-final-consistent">
+:root{color-scheme:dark;--a-bg:#142326;--a-paper:rgba(255,255,255,.055);--a-line:rgba(177,235,229,.17);--a-ink:#f4fbf8;--a-muted:#b8cbc7;--a-turquoise:#65d2cf}
+html,body.admin-shell{background:#142326!important;color:#f4fbf8!important}
+body.admin-shell{background:radial-gradient(ellipse at 85% -10%,rgba(78,195,190,.15),transparent 48%),linear-gradient(145deg,#172629,#10191c)!important}
+.admin-shell header,.admin-shell nav.side{background:rgba(20,39,42,.94)!important;border-color:var(--a-line)!important}
+.admin-shell .field,.admin-shell .overview-card,.admin-shell .info,.admin-shell .item,.admin-shell .lead-card,.admin-shell .audit-row,.admin-shell .dash,.admin-shell .preview-frame,.admin-shell .diag-row,.admin-shell .card,.admin-shell .box,.admin-shell .panel,.admin-shell .widget,.admin-shell .stat,.admin-shell .tile,.admin-shell .modal-card,.admin-shell .table-wrap,.admin-shell .editor-card,.admin-shell .section-card,.admin-shell .lead-detail,.admin-shell .lead-row{background:linear-gradient(145deg,rgba(34,61,64,.94),rgba(20,39,42,.96))!important;color:#f4fbf8!important;border:1px solid var(--a-line)!important;box-shadow:0 16px 42px rgba(0,0,0,.2)!important}
+.admin-shell input,.admin-shell textarea,.admin-shell select,.admin-shell button:not(.btn),.admin-shell .lead-search,.admin-shell .lead-filter{background-color:#172c30!important;color:#f5fbf8!important;border-color:rgba(177,235,229,.24)!important}
+.admin-shell input::placeholder,.admin-shell textarea::placeholder{color:#9db6b2!important}
+.admin-shell input:focus,.admin-shell textarea:focus,.admin-shell select:focus{outline:none!important;border-color:#75d8d1!important;box-shadow:0 0 0 3px rgba(85,197,194,.14)!important}
+.admin-shell option{background:#172c30!important;color:#f5fbf8!important}
+.admin-shell label,.admin-shell .field>label{color:#a7e9e2!important}
+.admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell h4,.admin-shell strong{color:#f5fbf8!important}
+.admin-shell p,.admin-shell small,.admin-shell .muted,.admin-shell .hint{color:#b8cbc7!important}
+.admin-shell .btn,.admin-shell button{min-height:42px!important;border-radius:12px!important}
+.admin-shell .btn-gold,.admin-shell button[type=submit]{background:linear-gradient(115deg,#a8eee7,#55c9c5 52%,#319da8)!important;color:#10282b!important;border:1px solid rgba(205,255,249,.48)!important}
+.admin-shell table{color:#f4fbf8!important}
+.admin-shell th{color:#b9e8e2!important;background:rgba(83,191,187,.09)!important}
+.admin-shell td{background:rgba(255,255,255,.045)!important;color:#eff8f5!important;border-color:var(--a-line)!important}
+.admin-shell nav.side a{color:#dcebe7!important}
+.admin-shell nav.side a:hover,.admin-shell nav.side a.active{background:rgba(83,191,187,.15)!important;color:#a9eee6!important}
+.admin-shell .status,.admin-shell .badge{background:rgba(83,191,187,.14)!important;color:#a9eee6!important;border-color:rgba(83,191,187,.25)!important}
+@media(max-width:820px){.admin-shell header{gap:8px!important}.admin-shell .actions{gap:6px!important}.admin-shell .btn{min-height:40px!important;padding:9px 12px!important}}
+</style></head><body class="admin-shell">
 <header>
 <div class="brand"><span class="mark"></span>Кухни Островский<span>CMS</span><span class="status" id="status">Загрузка…</span><span class="status" id="revInfo" style="background:rgba(255,255,255,.05);color:#a2988a;border:1px solid rgba(255,255,255,.08)">rev —</span></div>
 <div class="actions">
