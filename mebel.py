@@ -1669,6 +1669,20 @@ footer .flogo,footer a{color:#e7e9e1!important}
 }
 @media(prefers-reduced-motion:reduce){.panel,.stat,.svc,.step,.guar,.city,.about-card,.rev-card,.call-block{transition:none!important}}
 
+
+/* Desktop header: reserve separate lanes for navigation, phone and messengers */
+@media(min-width:1251px){
+ #header .nav{position:relative!important}
+ #header .header-call{position:absolute!important;right:116px!important;top:50%!important;transform:translateY(-50%)!important}
+ #header .header-messengers{position:absolute!important;right:0!important;top:50%!important;transform:translateY(-50%)!important}
+ #menu{left:clamp(390px,28vw,540px)!important;right:clamp(300px,24vw,460px)!important}
+}
+@media(min-width:861px) and (max-width:1250px){
+ #header .header-call,#header .header-messengers{display:none!important}
+ #menu{left:250px!important;right:24px!important;gap:clamp(8px,1vw,14px)!important}
+ #menu a{font-size:10px!important}
+}
+
 </style>
 
 
