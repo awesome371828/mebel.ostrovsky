@@ -158,6 +158,7 @@ mark.hit{background:rgba(212,175,106,.25);color:#fff;border-radius:3px;padding:0
  .savebar{left:12px;right:12px;transform:none;max-width:none}
  .savebar.show{bottom:12px}
 }
+</style>
 <style id="ostAdminStructure2026">
 .noticePulse{position:relative;border-color:rgba(236,207,160,.38)!important;box-shadow:0 0 0 1px rgba(236,207,160,.05) inset,0 10px 35px -24px #000}
 .noticePulse:after{content:"";position:absolute;right:10px;top:10px;width:7px;height:7px;border-radius:50%;background:#e5bd70;box-shadow:0 0 0 0 rgba(229,189,112,.55);animation:adminAttention 1.8s infinite}
