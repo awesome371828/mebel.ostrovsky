@@ -2229,6 +2229,38 @@ body{overflow-x:clip}
 @media(max-width:380px){.wrap{width:calc(100% - 30px)}#quiz .project-quiz{padding:18px 14px}#quiz .quiz-options label{padding:12px 13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
+
+<style id="ostrovsky-turquoise-finish">
+:root{--accent-turquoise:#42b9bd;--accent-turquoise-deep:#278e98;--accent-turquoise-soft:#dff3f1;--accent-turquoise-wash:rgba(66,185,189,.12);--ep-accent:#42b9bd}
+html{scroll-behavior:smooth}
+.header-messengers .telegram-link{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(66,185,189,.32);background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(223,243,241,.82));box-shadow:0 7px 22px rgba(30,112,119,.12);transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s,border-color .35s}
+.header-messengers .telegram-link:hover{transform:translateY(-3px) scale(1.04);border-color:rgba(39,142,152,.55);box-shadow:0 12px 28px rgba(30,112,119,.2)}
+.header-messengers .telegram-mark{display:block;width:23px;height:23px;object-fit:contain;border-radius:50%}
+.header-messengers .max-link{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(223,243,241,.82));border:1px solid rgba(66,185,189,.24)}
+/* Бирюза — акцент, а не сплошная заливка: сохраняем тёплые поверхности и контраст. */
+.kicker,.sec-head .kicker,.about-body .kicker,.contact-info .kicker,.consult .kicker{color:#299ca5!important;-webkit-text-fill-color:#299ca5!important}
+.stat .num,.step .n{color:#299ca5!important;-webkit-text-fill-color:#299ca5!important}
+.features li::marker{color:#42b9bd}
+.car-dot.active{background:#42b9bd!important;box-shadow:0 0 0 4px rgba(66,185,189,.16)!important}
+.btn-solid,.panel .btn-solid{background:linear-gradient(115deg,#49c4c3,#319ca7)!important;border-color:#319ca7!important;box-shadow:0 10px 24px rgba(49,156,167,.2)!important}
+.btn-solid:hover,.panel .btn-solid:hover{background:linear-gradient(115deg,#36b5b7,#278e98)!important;border-color:#278e98!important}
+.stat,.svc,.guar,.step,.about-card,.rev-card,.city,.call-block,#lead .lead-shell{border-color:rgba(63,155,158,.17)!important}
+.stat:hover,.svc:hover,.guar:hover,.step:hover,.about-card:hover,.rev-card:hover,.city:hover,.call-block:hover{border-color:rgba(66,185,189,.42)!important;box-shadow:0 22px 52px rgba(54,52,50,.12),0 0 0 1px rgba(66,185,189,.08)!important}
+#quiz{background:linear-gradient(145deg,#f3f0e9 0%,#e8f2ef 52%,#f2eee7 100%)!important}
+#quiz .project-quiz{background:linear-gradient(145deg,#fffdf8 0%,#f1f7f4 58%,#e9f2ef 100%)!important;border-color:rgba(66,153,155,.2)!important;box-shadow:0 24px 70px rgba(48,76,71,.10)!important}
+#quiz .quiz-step-label[aria-current="step"],#quiz .quiz-progress-fill{background:linear-gradient(90deg,#49c4c3,#278e98)!important}
+#quiz .quiz-options label:has(input:checked){border-color:#42b9bd!important;background:linear-gradient(135deg,rgba(66,185,189,.13),rgba(255,255,255,.8))!important;box-shadow:0 0 0 3px rgba(66,185,189,.09)!important}
+#quiz input:focus,#quiz select:focus,#quiz textarea:focus{border-color:#42b9bd!important;box-shadow:0 0 0 3px rgba(66,185,189,.13)!important}
+.panel--hero .scroll-cue{left:50%!important;right:auto!important;bottom:clamp(22px,4vh,42px)!important;transform:translateX(-50%)!important;width:max-content!important;max-width:calc(100% - 32px)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:7px!important;text-align:center!important;pointer-events:none!important;color:rgba(255,255,255,.94)!important;font-size:10px!important;letter-spacing:.22em!important;text-shadow:0 2px 12px rgba(0,0,0,.4)!important}
+.panel--hero .scroll-cue span{display:block!important;animation:cueTextBreathe 2.2s ease-in-out infinite}
+.panel--hero .scroll-cue-arrow{display:block!important;position:relative!important;font-size:25px!important;line-height:1!important;color:#8ce4df!important;animation:cueDown 1.35s cubic-bezier(.45,0,.55,1) infinite!important;text-shadow:0 3px 14px rgba(36,164,166,.38)}
+.panel--hero .scroll-cue-arrow:after{content:"";position:absolute;left:50%;top:5px;width:27px;height:27px;border:1px solid rgba(140,228,223,.34);border-radius:50%;transform:translateX(-50%);animation:cueRipple 1.8s ease-out infinite}
+@keyframes cueDown{0%,100%{transform:translateY(-2px);opacity:.7}55%{transform:translateY(9px);opacity:1}}
+@keyframes cueRipple{0%{transform:translate(-50%,-3px) scale(.62);opacity:.75}100%{transform:translate(-50%,9px) scale(1.28);opacity:0}}
+@keyframes cueTextBreathe{0%,100%{opacity:.72}50%{opacity:1}}
+@media(max-width:600px){.header-messengers .telegram-link,.header-messengers .max-link{width:38px;height:38px}.header-messengers .telegram-mark{width:21px;height:21px}.panel--hero .scroll-cue{bottom:24px!important;font-size:9px!important;letter-spacing:.18em!important}}
+@media(prefers-reduced-motion:reduce){.panel--hero .scroll-cue span,.panel--hero .scroll-cue-arrow,.panel--hero .scroll-cue-arrow:after{animation:none!important}}
+</style>
 </head>
 <body>
 
@@ -2251,7 +2283,7 @@ body{overflow-x:clip}
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg><span>+7 950 846-53-97</span>
     </a>
     <div class="header-messengers" aria-label="Мессенджеры мастерской">
-      <a href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21.7 4.4-3.2 15.1c-.2 1.1-.9 1.4-1.8.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.3 13.4l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.4z"/></svg></a>
+      <a class="telegram-link" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img class="telegram-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGHJc49S5uDqvOaYBu_zY5oekoUO3ijAlWllYPWGLDKg&amp;s=10" alt="" width="24" height="24" loading="lazy" decoding="async"></a>
       <a class="max-link" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&s=10" alt="" width="20" height="20" loading="lazy" decoding="async"></a>
       
       
@@ -5224,6 +5256,20 @@ body{background:radial-gradient(ellipse at 50% 0%,rgba(215,189,139,.10),transpar
 </style>
 <style id="ostrovskyLoginEditorial2026">*{box-sizing:border-box}body{background:radial-gradient(ellipse at 50% 0%,rgba(216,194,155,.11),transparent 48%),#171816!important;color:#F7F5F0!important}.card{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:24px!important;box-shadow:0 24px 64px rgba(0,0,0,.36)!important;backdrop-filter:blur(22px)!important}.card h1{color:#F7F5F0!important}.card p.sub,.card .hint{color:#C9C4BA!important}.card label{color:#D8C29B!important}.card input{background:rgba(0,0,0,.22)!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:13px!important;color:#F7F5F0!important}.card input:focus{outline:none!important;border-color:#D8C29B!important;box-shadow:0 0 0 3px rgba(216,194,155,.12)!important}.card button{border-radius:999px!important;background:linear-gradient(135deg,#E8D8B8,#CDB58A)!important;color:#211D16!important;box-shadow:0 12px 28px rgba(0,0,0,.25)!important}</style>
 
+
+<style id="ostrovsky-login-dark-turquoise">
+:root{color-scheme:dark}
+html,body{min-height:100%;background:#171b1d!important;color:#f6f5f0!important}
+body{background:radial-gradient(ellipse at 50% 0%,rgba(66,185,189,.15),transparent 48%),radial-gradient(ellipse at 100% 100%,rgba(39,142,152,.10),transparent 42%),#171b1d!important}
+.card{background:linear-gradient(145deg,rgba(255,255,255,.085),rgba(255,255,255,.035))!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:25px!important;box-shadow:0 28px 80px rgba(0,0,0,.38)!important;backdrop-filter:blur(24px)!important}
+.card h1{color:#f8f7f2!important}.card p.sub,.card .hint{color:#c6ceca!important}
+.card label{color:#8edbd7!important}
+.card input{background:rgba(4,15,17,.42)!important;color:#f8f7f2!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:13px!important}
+.card input:focus{border-color:#62c9c7!important;box-shadow:0 0 0 3px rgba(66,185,189,.15)!important}
+.card button{background:linear-gradient(115deg,#57c8c4,#319ca7)!important;color:#082326!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:999px!important}
+.card button:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.err{background:rgba(180,65,65,.14)!important;border-color:rgba(230,110,110,.3)!important;color:#ffb1ad!important}
+</style>
 </head><body class="admin-login">
 <form class="card" method="POST" action="/admin/login">
 <h1>Кухни Островский</h1><p class="sub">Панель управления сайтом</p>__ERROR__
@@ -5496,6 +5542,34 @@ tr:hover td{background:#F8F6F1!important}
 </style>
 <style id="ostrovskyAdminEditorial2026">:root{--ae-line:rgba(255,255,255,.12);--ae-text:#F7F5F0;--ae-muted:#C9C4BA;--ae-ease:cubic-bezier(.16,1,.3,1)}.admin-shell{background:radial-gradient(900px 520px at 82% -10%,rgba(216,194,155,.10),transparent 60%),#171816!important;color:var(--ae-text)!important}.admin-shell nav.side{background:rgba(255,255,255,.035)!important;border:1px solid var(--ae-line)!important;border-radius:22px!important;backdrop-filter:blur(18px)!important}.admin-shell .field,.admin-shell .overview-card,.admin-shell .info,.admin-shell .item,.admin-shell .lead-card,.admin-shell .audit-row,.admin-shell .dash,.admin-shell .preview-frame,.admin-shell .diag-row{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.028))!important;border:1px solid var(--ae-line)!important;border-radius:20px!important;box-shadow:0 20px 40px rgba(0,0,0,.24)!important;backdrop-filter:blur(18px)!important;color:var(--ae-text)!important}.admin-shell .lead-card:hover,.admin-shell .overview-card:hover,.admin-shell .dash:hover{border-color:rgba(216,194,155,.34)!important;transform:translateY(-2px)}.admin-shell .page-head{border-color:var(--ae-line)!important}.admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell strong{color:#F7F5F0}.admin-shell p,.admin-shell small,.admin-shell label,.admin-shell .muted,.admin-shell .hint{color:var(--ae-muted)}.admin-shell input,.admin-shell select,.admin-shell textarea,.admin-shell .lead-search{background:rgba(0,0,0,.20)!important;color:#F7F5F0!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important}.admin-shell input:focus,.admin-shell select:focus,.admin-shell textarea:focus{outline:none!important;border-color:rgba(216,194,155,.7)!important;box-shadow:0 0 0 3px rgba(216,194,155,.10)!important}.admin-shell input::placeholder,.admin-shell textarea::placeholder{color:#A9A69E!important}.admin-shell .btn{border-radius:999px!important;transition:transform .35s var(--ae-ease)!important}.admin-shell .btn:hover{transform:translateY(-1px)}.admin-shell .btn-gold{background:linear-gradient(135deg,#E8D8B8,#CDB58A)!important;color:#211D16!important;border:1px solid rgba(232,216,184,.7)!important}.admin-shell nav.side a{border-radius:12px!important}.admin-shell table{border-collapse:separate!important;border-spacing:0 7px!important;color:#F7F5F0}.admin-shell th{color:#C9C4BA!important;font-weight:600}.admin-shell td{background:rgba(255,255,255,.035)!important;border-top:1px solid var(--ae-line)!important;border-bottom:1px solid var(--ae-line)!important}.admin-shell td:first-child{border-left:1px solid var(--ae-line)!important;border-radius:12px 0 0 12px}.admin-shell td:last-child{border-right:1px solid var(--ae-line)!important;border-radius:0 12px 12px 0}.admin-shell .status,.admin-shell .badge{border-radius:999px!important}@media(max-width:820px){.admin-shell nav.side{border-radius:18px!important}.admin-shell .field,.admin-shell .overview-card,.admin-shell .info,.admin-shell .item,.admin-shell .lead-card,.admin-shell .audit-row,.admin-shell .dash{border-radius:17px!important}}</style>
 
+
+<style id="ostrovsky-admin-dark-turquoise-final">
+:root{--a-bg:#171b1d;--a-paper:rgba(255,255,255,.055);--a-paper-2:rgba(255,255,255,.085);--a-line:rgba(255,255,255,.12);--a-ink:#f6f5f0;--a-muted:#c3cbc8;--a-turquoise:#55c5c2;--a-turquoise-deep:#329da5;color-scheme:dark}
+body.admin-shell{background:#171b1d!important;color:var(--a-ink)!important}
+body.admin-shell:before{background:radial-gradient(900px 560px at 85% -12%,rgba(66,185,189,.15),transparent 60%),radial-gradient(800px 520px at 0% 40%,rgba(39,142,152,.09),transparent 62%),linear-gradient(180deg,#1b2021,#15191a 68%,#171b1d)!important}
+body.admin-shell:after{opacity:.18!important}
+.admin-shell header{background:rgba(20,25,26,.88)!important;border-color:var(--a-line)!important}
+.admin-shell .brand{color:#a7e4df!important}
+.admin-shell .brand .mark{background:linear-gradient(140deg,#9ce4dc,#329da5)!important;box-shadow:0 6px 20px rgba(66,185,189,.22)!important}
+.admin-shell nav.side{background:rgba(255,255,255,.045)!important;border-color:var(--a-line)!important}
+.admin-shell .field,.admin-shell .overview-card,.admin-shell .info,.admin-shell .item,.admin-shell .lead-card,.admin-shell .audit-row,.admin-shell .dash,.admin-shell .preview-frame,.admin-shell .diag-row,.admin-shell .card,.admin-shell .box,.admin-shell .panel,.admin-shell .widget,.admin-shell .stat,.admin-shell .tile,.admin-shell .modal-card,.admin-shell .table-wrap,.admin-shell .editor-card,.admin-shell .section-card{background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.032))!important;color:var(--a-ink)!important;border:1px solid var(--a-line)!important;box-shadow:0 18px 48px rgba(0,0,0,.2)!important}
+.admin-shell .field>label,.admin-shell label{color:#a6e2dc!important}
+.admin-shell input,.admin-shell textarea,.admin-shell select,.admin-shell .lead-search,.admin-shell .lead-filter,.admin-shell .lead-note-edit input,.admin-shell .lead-manage select,.admin-shell .lead-manage input{background:rgba(5,15,17,.55)!important;color:#f6f5f0!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:12px!important;box-shadow:inset 0 1px 3px rgba(0,0,0,.18)!important}
+.admin-shell input::placeholder,.admin-shell textarea::placeholder{color:#9ba9a6!important}
+.admin-shell input:focus,.admin-shell textarea:focus,.admin-shell select:focus{border-color:rgba(85,197,194,.72)!important;box-shadow:0 0 0 3px rgba(66,185,189,.13)!important;outline:none!important}
+.admin-shell h1,.admin-shell h2,.admin-shell h3,.admin-shell h4,.admin-shell strong,.admin-shell .page-head h2{color:#f6f5f0!important}
+.admin-shell p,.admin-shell small,.admin-shell .muted,.admin-shell .hint{color:var(--a-muted)!important}
+.admin-shell .btn-gold{background:linear-gradient(115deg,#8de0d8,#45b8b7)!important;color:#102729!important;border-color:rgba(141,224,216,.7)!important}
+.admin-shell .btn:not(.btn-gold):not(.btn-red){background:rgba(255,255,255,.045)!important;color:#eef4f1!important;border-color:var(--a-line)!important}
+.admin-shell .btn:hover{border-color:rgba(85,197,194,.5)!important;background:rgba(66,185,189,.10)!important}
+.admin-shell .status,.admin-shell .badge{background:rgba(66,185,189,.12)!important;color:#a6e2dc!important;border-color:rgba(66,185,189,.22)!important}
+.admin-shell th{color:#c7d4d0!important}
+.admin-shell td{background:rgba(255,255,255,.035)!important;color:#edf2ef!important;border-color:var(--a-line)!important}
+.admin-shell a{transition:color .25s,border-color .25s,background .25s}
+.admin-shell nav.side a:hover,.admin-shell nav.side a.active{background:rgba(66,185,189,.12)!important;color:#a6e2dc!important}
+.admin-shell option{background:#202829!important;color:#f6f5f0!important}
+@media(max-width:820px){.admin-shell header{padding:10px 12px!important}.admin-shell .layout{gap:10px!important}.admin-shell nav.side{background:rgba(255,255,255,.05)!important}}
+</style>
 </head><body class="admin-shell">
 <header>
 <div class="brand"><span class="mark"></span>Кухни Островский<span>CMS</span><span class="status" id="status">Загрузка…</span><span class="status" id="revInfo" style="background:rgba(255,255,255,.05);color:#a2988a;border:1px solid rgba(255,255,255,.08)">rev —</span></div>
