@@ -2260,7 +2260,7 @@ html{scroll-behavior:smooth}
 @keyframes cueTextBreathe{0%,100%{opacity:.72}50%{opacity:1}}
 @media(max-width:600px){.header-messengers .telegram-link,.header-messengers .max-link{width:38px;height:38px}.header-messengers .telegram-mark{width:21px;height:21px}.panel--hero .scroll-cue{bottom:24px!important;font-size:9px!important;letter-spacing:.18em!important}}
 @media(prefers-reduced-motion:reduce){.panel--hero .scroll-cue span,.panel--hero .scroll-cue-arrow,.panel--hero .scroll-cue-arrow:after{animation:none!important}}
-</style>
+.quiz-messengers .quiz-telegram img{width:18px;height:18px;object-fit:contain;display:block;border-radius:50%}.quiz-messengers .quiz-telegram{display:inline-flex;align-items:center;gap:8px}</style>
 </head>
 <body>
 
@@ -2430,7 +2430,7 @@ html{scroll-behavior:smooth}
     <div class="quiz-messengers" aria-label="Другие способы связи">
       <span>Удобнее напрямую?</span>
       <a href="tel:+79508465397" aria-label="Позвонить"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.4 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.6 1z"/></svg>Телефон</a>
-      <a href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="m21.7 4.4-3.2 15.1c-.2 1.1-.9 1.4-1.8.9l-4.8-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.4-4.9 8.9-8c.4-.3-.1-.5-.6-.2L6.3 13.4l-4.7-1.5c-1-.3-1-1 .2-1.5L20.2 3c.9-.3 1.7.2 1.5 1.4z"/></svg>Telegram</a>
+      <a class="quiz-telegram" href="{{brand.telegram}}" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGHJc49S5uDqvOaYBu_zY5oekoUO3ijAlWllYPWGLDKg&amp;s=10" alt="" width="19" height="19" loading="lazy" decoding="async">Telegram</a>
       <a href="{{brand.vk}}" target="_blank" rel="noopener noreferrer" aria-label="ВКонтакте"><svg viewBox="0 0 24 24"><path d="M3.5 7.2h3.2c.2 4.1 1.9 5.8 3.2 6.2V7.2h3v3.6c1.3-.1 2.7-1.7 3.2-3.6h3.1c-.3 2.2-2 4-3.1 4.8 1.1.6 3.1 2.1 3.8 4.8h-3.4c-.6-1.8-2.1-3.2-3.6-3.3v3.3h-.4C6.7 16.8 3.7 13.4 3.5 7.2z"/></svg>ВКонтакте</a>
        <a class="quiz-max" href="{{#if brand.max}}{{brand.max}}{{else}}https://max.ru/{{/if}}" target="_blank" rel="noopener noreferrer" aria-label="Написать в MAX"><img class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&s=10" alt="" width="20" height="20" loading="lazy" decoding="async">MAX</a>
 
