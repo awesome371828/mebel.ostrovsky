@@ -2324,7 +2324,7 @@ html{scroll-behavior:smooth}
       <a class="hero-proof-link" href="#about">Познакомиться с мастерской <span aria-hidden="true">↗</span></a>
     </aside>{{/if}}
   </div></div>
-  <div class="scroll-cue" aria-label="Прокрутите страницу вниз"><span>{{#if hero.scroll_cue}}{{hero.scroll_cue}}{{else}}Прокрутите вниз{{/if}}</span><i class="scroll-cue-arrow" aria-hidden="true">↓</i></div>
+  <div class="scroll-cue" aria-label="Прокрутите страницу вниз"><span>ЛИСТАЙТЕ ВНИЗ</span><i class="scroll-cue-arrow" aria-hidden="true">↓</i></div>
 </section>
 {{#if local_seo_current}}<section class="panel panel--center local-seo-panel"><div class="wrap"><div class="content"><div class="kicker">{{local_seo_current.name}}</div><h2>{{local_seo_current.title}}</h2><p class="sub">{{local_seo_current.description}}</p><p class="local-seo-copy">Кухни на заказ, корпусная мебель и решения по индивидуальным размерам для жителей {{local_seo_current.name}}. Свяжитесь с мастерской, чтобы обсудить задачу и договориться о замере.</p></div></div></section>{{/if}}
 
