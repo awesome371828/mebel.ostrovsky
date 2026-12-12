@@ -1,10 +1,12 @@
 import pathlib
 import unittest
 
-from admin_templates import ADMIN_HTML, ADMIN_LOGIN_HTML
 import xml.etree.ElementTree as ET
 
 import mebel
+
+ADMIN_HTML = mebel.ADMIN_HTML
+ADMIN_LOGIN_HTML = mebel.ADMIN_LOGIN_HTML
 
 
 class SiteRegressionTests(unittest.TestCase):
@@ -213,10 +215,13 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotIn('ostrovskyLoginEditorial2026', ADMIN_LOGIN_HTML)
 
 
-    def test_backend_loads_split_template_modules(self):
+    def test_backend_keeps_all_templates_inside_mebel_module(self):
         source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
-        self.assertIn("from site_template import PAGE", source)
-        self.assertIn("from admin_templates import ADMIN_LOGIN_HTML, ADMIN_HTML", source)
+        self.assertIn("PAGE = ", source)
+        self.assertIn("ADMIN_LOGIN_HTML = ", source)
+        self.assertIn("ADMIN_HTML = ", source)
+        self.assertNotIn("from site_template import", source)
+        self.assertNotIn("from admin_templates import", source)
 
 
     def test_auxiliary_public_pages_share_the_editorial_palette(self):
