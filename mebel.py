@@ -2044,12 +2044,12 @@ def build_404(data):
         "text": _escape(p.get("text") or "Возможно, ссылка устарела или адрес введён с ошибкой."),
         "button": _escape(p.get("button") or "На главную"),
         "brand": _escape(brand.get("name") or "Кухни Островский"),
-        "bg": "#F2EFE8",
-        "text_color": "#2D302D",
-        "muted": "#706F68",
-        "gold": "#559B98",
-        "gold_soft": "#8AB9B5",
-        "gold_deep": "#367C79",
+        "bg": "#252a25",
+        "text_color": "#f0eee7",
+        "muted": "#b8beb4",
+        "gold": "#91aaa0",
+        "gold_soft": "#a8c1b5",
+        "gold_deep": "#6f9285",
         "contacts": "<br>".join(rows),
     }
 
