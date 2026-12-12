@@ -234,5 +234,21 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertNotIn("background:#0d0b08", source)
         self.assertNotIn("#0c0a07;color:#f5efe3", source)
 
+
+    def test_public_visual_system_keeps_dark_canvas_and_readable_quiz(self):
+        self.assertIn("ostrovsky-refined-20261212", self.page)
+        self.assertIn("html,body{background:#252a25!important;color:#f0eee7!important}", self.page)
+        self.assertNotIn("--site-bg:#f3f0e9!important", self.page)
+        self.assertIn("#quiz .quiz-options label span{display:flex!important", self.page)
+        self.assertIn("background:#303830!important;color:#e9eee7!important", self.page)
+        self.assertIn("#quiz .quiz-select-option{background:#303830!important;color:#f0eee7!important", self.page)
+
+    def test_legal_pages_use_dark_site_palette(self):
+        for path in ("/privacy", "/personal-data-consent", "/ip"):
+            page = mebel._legal_page(path, mebel.DEFAULT_DATA)
+            self.assertIn("background:#252a25", page)
+            self.assertIn("background:#303830", page)
+            self.assertIn("border-radius:50%", page)
+
 if __name__ == "__main__":
     unittest.main()
