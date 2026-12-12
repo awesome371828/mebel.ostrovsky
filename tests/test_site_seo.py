@@ -195,13 +195,15 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertEqual(self.page.count("<script"), self.page.count("</script>"))
 
     def test_one_final_public_design_layer_remains(self):
-        self.assertIn('id="ostrovsky-unified-design-system-2026"', self.page)
-        self.assertNotIn('id="ostrovsky-turquoise-finish"', self.page)
-        self.assertNotIn('id="ostrovsky-site-unified-turquoise-2026"', self.page)
-        self.assertNotIn('id="ostrovsky-editorial-unified-final"', self.page)
-        self.assertIn('.panel.panel--dark:not(.panel--hero){background-color:var(--site-bg)', self.page)
-        self.assertIn('opacity:.34!important', self.page)
-        self.assertNotIn('background-color:#303835', self.page)
+        self.assertIn('id="ostrovsky-editorial-system-20261212"', self.page)
+        self.assertIn('id="ostrovsky-photo-coverage-20261212"', self.page)
+        self.assertNotIn('id="ostrovsky-unified-design-system-2026"', self.page)
+        self.assertNotIn('id="ostrovsky-integrated-theme-20261212"', self.page)
+        self.assertIn("main .panel>.bg{position:absolute!important", self.page)
+        self.assertIn("background-size:cover!important", self.page)
+        self.assertIn("border-radius:7px!important", self.page)
+        self.assertIn(".quiz-honeypot{display:none!important", self.page)
+
 
     def test_admin_templates_use_one_coherent_dark_skin(self):
         self.assertIn('id="ostrovskyAdminUnified2026"', ADMIN_HTML)
@@ -227,21 +229,21 @@ class SiteRegressionTests(unittest.TestCase):
     def test_auxiliary_public_pages_share_the_editorial_palette(self):
         source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
         self.assertIn("body.client-portal{font-family:Manrope", source)
-        self.assertIn('"bg": "#F2EFE8"', source)
-        self.assertIn("rgba(85,155,152,.11)", source)
-        self.assertIn("transparent 42%),#F2EFE8;color:#2D302D", source)
-        self.assertIn("rgba(85,155,152,.09),transparent 42%),#F2EFE8;color:#2D302D", source)
-        self.assertNotIn("background:#0d0b08", source)
-        self.assertNotIn("#0c0a07;color:#f5efe3", source)
+        self.assertIn("background:#252a25;color:#f0eee7", source)
+        self.assertIn("background:#303830;color:#f0eee7", source)
+        self.assertNotIn("transparent 42%),#F2EFE8;color:#2D302D", source)
+        self.assertNotIn("background:#FAF8F3", source)
+        self.assertNotIn("background:#F3F0E9;color:#706F68", source)
 
 
     def test_public_visual_system_keeps_dark_canvas_and_readable_quiz(self):
-        self.assertIn("ostrovsky-refined-20261212", self.page)
-        self.assertIn("html,body{background:#252a25!important;color:#f0eee7!important}", self.page)
-        self.assertNotIn("--site-bg:#f3f0e9!important", self.page)
-        self.assertIn("#quiz .quiz-options label span{display:flex!important", self.page)
-        self.assertIn("background:#303830!important;color:#e9eee7!important", self.page)
-        self.assertIn("#quiz .quiz-select-option{background:#303830!important;color:#f0eee7!important", self.page)
+        self.assertIn("ostrovsky-editorial-system-20261212", self.page)
+        self.assertIn("html{scroll-behavior:smooth", self.page)
+        self.assertIn("html,body{background:var(--site-bg)!important;color:var(--site-ink)!important}", self.page)
+        self.assertIn("#quiz .quiz-options label span{min-height:52px!important", self.page)
+        self.assertIn("background:#252e28!important;color:#f2f0e9!important", self.page)
+        self.assertIn(".quiz-honeypot{display:none!important", self.page)
+
 
     def test_legal_pages_use_dark_site_palette(self):
         for path in ("/privacy", "/personal-data-consent", "/ip"):
