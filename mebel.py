@@ -2826,7 +2826,7 @@ def _visitor_log_visit(visitor_id, path, referrer):
         except Exception: pass
 
 def _styled(html):
-    link = '<link rel="stylesheet" href="/atelier.css?v=20261214">'
+    link = '<link rel="stylesheet" href="/atelier.css?v=20261215">'
     if '</head>' in html:
         return html.replace('</head>', link + '</head>', 1)
     return html.replace('<body', link + '<body', 1)
