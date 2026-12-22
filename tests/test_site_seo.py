@@ -215,12 +215,23 @@ class SiteRegressionTests(unittest.TestCase):
 
     def test_auxiliary_public_pages_share_the_editorial_palette(self):
         portal = mebel.build_client_portal({"id": "test"})
-        self.assertIn("body.client-portal{background:#f3f2ef;color:#24252b", portal)
-        self.assertIn(".client-portal .cta a{background:#365772;color:white", portal)
+        self.assertIn("body.client-portal{background:#f9fafb;color:#24252b", portal)
+        self.assertIn(".client-portal .cta a{background:#282833;color:white", portal)
         self.assertNotIn("#123d38", self.admin_css)
 
+    def test_responsive_studio_and_motion(self):
+        self.assertNotIn('id="ostrovskyAdminUnified2026"', ADMIN_HTML)
+        self.assertIn("service-detail", self.site)
+        self.assertNotIn("#process.step.n{position:absolute", self.css)
+        self.assertNotIn("#services.svc:nth-child", self.css)
+        for page in [self.site, mebel._styled(mebel.build_404(mebel.DEFAULT_DATA)),
+                     mebel._styled(mebel._legal_page("/personal-data-consent", mebel.DEFAULT_DATA))]:
+            self.assertEqual(page.count(mebel._MOTION_SCRIPT), 1)
+        self.assertIn("reduced.matches", mebel._MOTION_SCRIPT)
+        self.assertIn("prefers-reduced-motion", self.admin_css)
+
     def test_light_canvas_and_readable_quiz(self):
-        self.assertIn("--paper:#faf9f7", self.css)
+        self.assertIn("--paper:#f9fafb", self.css)
         self.assertNotIn("#113c38", self.css)
         self.assertIn("#quiz.quiz-step:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)", self.css)
         self.assertIn("#quiz.quiz-options{grid-template-columns:1fr!important", self.css)
@@ -239,7 +250,7 @@ class SiteRegressionTests(unittest.TestCase):
             page = mebel._styled(mebel._legal_page(path, mebel.DEFAULT_DATA))
             self.assertIn('class="legal-page"', page)
             self.assertEqual(page.count(self.theme), 1)
-        self.assertIn("main.legal-page{background:#f3f1ee!important", self.css)
+        self.assertIn("main.legal-page{background:#f9fafb!important", self.css)
         self.assertIn(".legal-page.legal-card{background:white!important", self.css)
 
 if __name__ == "__main__":
