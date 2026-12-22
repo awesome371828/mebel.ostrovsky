@@ -2959,7 +2959,7 @@ def _visitor_log_visit(visitor_id, path, referrer):
 # ---------------------------------------------------------------- оформление
 # Новый дизайн живёт в отдельных файлах. Старые слои стилей с болотной и
 # коричневой палитрой удаляются из шаблонов при старте, чтобы не спорить с ними.
-THEME_VERSION = "20261223b"
+THEME_VERSION = "studio-01"
 
 _SITE_STYLE_IDS = (
     "beautyCSS",
@@ -3063,6 +3063,10 @@ def _linkify_max(html):
 
 def _styled(html):
     html = _linkify_max(html)
+    nav = ('<nav class="studio-nav" aria-label="Основные разделы">'
+           '<a href="#works">Проекты</a><a href="#about">Мастерская</a>'
+           '<a href="#services">Услуги</a><a href="#contacts">Контакты</a></nav>')
+    html = html.replace('<button class="burger"', nav + '<button class="burger"', 1)
     link = '<link rel="stylesheet" href="/atelier.css?v=' + THEME_VERSION + '">'
     html = re.sub(r'(<div class="hero-photo"[^>]*>)\s*<img[^>]*>', r'\1', html, count=1)
     hero_css = ('<style id="hero-bg">#top .hero-photo{'
@@ -3144,6 +3148,13 @@ text-decoration:underline;text-underline-offset:3px}
 .cta p{margin:0 0 12px;font-size:13px;color:#6d7178}
 .cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;
 border-radius:999px;background:#14151a;color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
+body.client-portal{background:#e8efeb;color:#142e2c;padding:clamp(16px,5vw,64px)}
+.client-portal .card{width:min(100%,620px);border:0;border-radius:20px;box-shadow:0 20px 70px #193e3514}
+.client-portal .mark,.client-portal .cta a{background:#096762;color:white}
+.client-portal .note,.client-portal .chip{background:#eef5f1;color:#154e48;border:none}
+.client-portal .row span,.client-portal .note span{color:#526560}
+.client-portal h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em}
+.client-portal .row{grid-template-columns:1fr minmax(0,1.5fr)}
 </style></head>
 <body class="client-portal">
 <div class="card">
