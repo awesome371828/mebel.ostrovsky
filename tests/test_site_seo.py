@@ -1,4 +1,5 @@
 import pathlib
+import re
 import unittest
 
 import xml.etree.ElementTree as ET
@@ -13,6 +14,11 @@ class SiteRegressionTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.page = mebel.PAGE
+        cls.site = mebel._styled(mebel.render(cls.page, mebel._normalize_context(mebel.DEFAULT_DATA)))
+        root = pathlib.Path(mebel.__file__).parent
+        cls.css = re.sub(r"\s+", "", (root / "atelier.css").read_text(encoding="utf-8"))
+        cls.admin_css = (root / "admin.css").read_text(encoding="utf-8")
+        cls.theme = '/atelier.css?v=' + mebel.THEME_VERSION
         cls.source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
 
     def test_robots_and_sitemap(self):
@@ -35,7 +41,7 @@ class SiteRegressionTests(unittest.TestCase):
 
     def test_navigation_and_public_sections(self):
         for fragment in (
-            'href="#about">Руководитель</a>',
+            'href="#about">О мастерской</a>',
             'href="#works">Работы</a>',
             'href="#reviews">Отзывы</a>',
             'href="#services">Услуги</a>',
@@ -53,32 +59,24 @@ class SiteRegressionTests(unittest.TestCase):
     def test_embedded_theme_has_no_dangling_stylesheet_dependencies(self):
         for stylesheet in ("site-theme.css", "site-premium.css", "site-redesign.css"):
             self.assertNotIn('href="/' + stylesheet, self.page)
-        self.assertIn("<style>", self.page)
+        self.assertIn(self.theme, self.site)
         self.assertIn('id="designVars"', self.page)
         self.assertIn('id="cmsExtras"', self.page)
-        self.assertIn('id="beautyCSS"', self.page)
+        self.assertNotIn('id="beautyCSS"', self.site)
 
     def test_contact_icons_have_fixed_dimensions(self):
-        for rule in (
-            '#header .header-call svg{',
-            '#header .header-messengers>a svg{',
-            '.quiz-messengers>a svg{',
-            'footer .footer-contact-icons>a svg{',
-            '#contacts .c-ico svg{',
-            '#contacts .c-action svg{',
-        ):
-            self.assertIn(rule, self.page)
-        self.assertIn("max-width:18px!important", self.page)
-        self.assertIn("max-height:18px!important", self.page)
-        self.assertIn("footer .footer-contact-icons{display:flex!important", self.page)
-        self.assertIn("#contacts .c-ico{display:flex!important", self.page)
+        for kind in ("contact-phone-icon", "contact-vk-icon", "max-mark"):
+            self.assertIn(f'class="studio-icon {kind}" width="18" height="18"', self.site)
+        for selector in ("#contacts.c-icosvg", "#contacts.c-actionsvg", "footer.footer-contact-iconssvg", ".quiz-messengerssvg"):
+            self.assertIn(selector, self.css)
+        self.assertNotIn("old.replaceWith(img)", self.site)
 
-    def test_max_is_one_small_image_per_control(self):
-        self.assertIn('class="max-mark" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMjcyn3EjLZQPbqynA3RI8DJKygMgRWxAB_a3Jzl1mlA&amp;s=10"', self.page)
-        self.assertNotIn('class="max-mark"><svg', self.page)
-        self.assertIn('aria-label="Написать в MAX"', self.page)
-        self.assertIn("quiz-max", self.page)
-        self.assertIn("footer-max", self.page)
+    def test_max_is_one_small_icon_per_control(self):
+        self.assertNotIn('<img class="max-mark"', self.site)
+        for name in ("quiz-max", "footer-max", "max-link"):
+            control = self.site.split('class="' + name + '"', 1)[1].split('</a>', 1)[0]
+            self.assertIn('aria-label="Написать в MAX"', control)
+            self.assertEqual(control.count('class="studio-icon max-mark"'), 1)
 
     def test_real_hero_photo_and_content_sections_remain(self):
         self.assertIn('class="hero-photo"', self.page)
@@ -92,47 +90,41 @@ class SiteRegressionTests(unittest.TestCase):
 
 
     def test_public_page_cannot_hide_sections_when_animation_js_fails(self):
-        self.assertIn("html.js .reveal,html.js .rv", self.page)
-        self.assertIn("opacity:1!important;visibility:visible!important", self.page)
-        self.assertIn(".panel{content-visibility:visible!important", self.page)
+        self.assertIn(".reveal{opacity:1!important;transform:none!important", self.css)
+        self.assertNotIn(".rv{opacity:0", self.css)
+        self.assertNotIn("content-visibility:hidden", self.css)
 
-    def test_all_inline_svg_have_a_global_size_guard(self):
-        self.assertIn("html body svg{max-width:34px!important;max-height:34px!important}", self.page)
-        self.assertIn("html body a svg{", self.page)
-        self.assertIn("max-width:20px!important;max-height:20px!important", self.page)
-        self.assertIn("html body .svc svg{width:34px!important;height:34px!important", self.page)
-        self.assertIn("html body .footer-contact-icons svg", self.page)
-        self.assertIn("html body .quiz-messengers svg", self.page)
+    def test_inline_svg_have_size_guards(self):
+        self.assertIn(".panelsvg:not(.studio-icon){width:23px;height:23px", self.css)
+        self.assertIn(".guar-grid.guar.icosvg,#services.svc>svg{display:block;width:26px!important;height:26px!important", self.css)
+        self.assertIn('class="guar-grid"', self.site)
+        self.assertNotIn(".guar>*{", self.css)
 
     def test_hero_photo_is_a_full_bleed_background_not_a_content_element(self):
-        self.assertIn('#top .hero-photo{position:absolute!important;inset:0!important', self.page)
-        self.assertIn('#top .hero-photo img{display:block!important;width:100%!important;height:100%!important', self.page)
-        self.assertIn('object-fit:cover!important', self.page)
+        self.assertIn("#top.hero-photo{position:absolute;top:0;bottom:0;right:0;left:0", self.css)
+        self.assertIn(mebel.HERO_BG_URL, self.site)
+        self.assertIn("background-size:cover", self.site)
+        self.assertNotRegex(self.site, r'class="hero-photo"[^>]*>\s*<img')
+        self.assertIn("protectPhoto(hero", self.site)
 
-
-    def test_hero_proof_is_a_responsive_card_not_a_plain_text_stack(self):
-        for fragment in (
-            "#top .hero-proof{display:block!important",
-            "#top .hero-proof-grid{display:grid!important",
-            "grid-template-columns:repeat(2,minmax(0,1fr))!important",
-            "#top .hero-proof-item strong{display:block!important",
-        ):
-            self.assertIn(fragment, self.page)
+    def test_hero_proof_is_responsive(self):
+        self.assertIn("#top.hero-proof-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))", self.css)
+        self.assertIn("#top.hero-layout{grid-template-columns:100%", self.css)
+        self.assertIn('class="hero-proof-item"', self.site)
 
     def test_header_contact_controls_do_not_overlap_the_navigation(self):
-        self.assertIn("#header .header-call,#header .header-messengers{display:none!important}", self.page)
-        self.assertIn("#header .burger{margin-left:auto!important}", self.page)
+        self.assertIn('class="studio-nav"', self.site)
+        self.assertIn("@media(max-width:1080px){.studio-nav{display:none}", self.css)
+        self.assertIn("#header.burger{display:inline-flex", self.css)
+        self.assertIn("#header.header-callspan{display:none", self.css)
 
     def test_project_quiz_has_branded_controls_and_custom_city_dropdown(self):
-        for fragment in (
-            ".quiz-select-trigger", ".quiz-select-options", ".quiz-select-option",
-            "#quiz .quiz-options label span", "#quiz .quiz-controls button",
-            "#quiz .quiz-consent", "setAttribute('role','listbox')",
-            "aria-haspopup','listbox'", "select.dispatchEvent(new Event('change'",
-        ):
+        for selector in (".quiz-select-trigger", ".quiz-select-options", ".quiz-select-option",
+                         "#quiz.quiz-optionsspan", "#quiz.quiz-controlsbutton", "#quiz.quiz-consent"):
+            self.assertIn(selector, self.css)
+        for fragment in ("setAttribute('role','listbox')", "aria-haspopup','listbox'",
+                         "select.dispatchEvent(new Event('change'", "quiz-select-native", "(trigger||field).focus()"):
             self.assertIn(fragment, self.page)
-        self.assertIn("quiz-select-native", self.page)
-        self.assertIn("custom||f).focus()", self.page)
 
     def test_local_business_schema_and_search_engine_verification_remain(self):
         self.assertIn('"@type": ["LocalBusiness", "HomeAndConstructionBusiness"]', self.page)
@@ -161,18 +153,18 @@ class SiteRegressionTests(unittest.TestCase):
         for path in ("/ip", "/privacy", "/personal-data-consent"):
             page = mebel._legal_page(path, mebel.DEFAULT_DATA)
             self.assertIn('class="legal-card"', page)
-            self.assertIn("ostrovskyEditorialPremium2026", page)
-        self.assertIn("ostrovskyEditorialPremium2026", mebel.build_404(mebel.DEFAULT_DATA))
+            self.assertIn(self.theme, mebel._styled(page))
+        self.assertIn(self.theme, mebel._styled(mebel.build_404(mebel.DEFAULT_DATA)))
 
     def test_public_copy_and_customer_reviews_are_preserved(self):
         ctx = mebel._normalize_context(mebel.DEFAULT_DATA)
-        self.assertEqual(ctx["hero"]["title_before"], "Кухни и мебель ")
-        self.assertEqual(ctx["hero"]["title_em"], "под ваши задачи")
-        self.assertIn("от замера до установки", ctx["hero"]["sub"])
-        self.assertEqual(ctx["about"]["kicker"], "О мастерской")
-        self.assertEqual(ctx["works"]["title"], "Мебель в реальных интерьерах")
-        self.assertEqual(ctx["contacts"]["title"], "Давайте обсудим вашу мебель")
-        self.assertEqual(ctx["quiz"]["submit_label"], "Отправить заявку")
+        for section, key in (("hero", "title_before"), ("hero", "title_em"), ("hero", "sub"),
+                             ("about", "kicker"), ("works", "title"), ("contacts", "title"), ("quiz", "submit_label")):
+            value = mebel.DEFAULT_DATA[section][key]
+            self.assertTrue(value.strip())
+            self.assertEqual(ctx[section][key], value)
+            self.assertIn(value.strip(), self.site)
+        self.assertIn("от первого замера до установки", ctx["hero"]["sub"])
         first = mebel.DEFAULT_DATA["reviews"]["items"][0]
         self.assertEqual(ctx["reviews"]["items"][0]["name"], first["name"])
         self.assertEqual(ctx["reviews"]["items"][0]["text"], first["text"])
@@ -181,7 +173,7 @@ class SiteRegressionTests(unittest.TestCase):
     def test_quiz_city_select_is_single_accessible_control(self):
         self.assertIn('<div class="quiz-field"><label for="quizCity">', self.page)
         self.assertIn("select.setAttribute('aria-hidden','true');select.tabIndex=-1;", self.page)
-        self.assertIn("#quiz .quiz-select-native{position:absolute!important", self.page)
+        self.assertIn("#quiz.quiz-select-native{position:absolute!important", self.css)
         self.assertNotIn('<label class="quiz-field"><span>{{quiz.city_label}}</span><select name="city"', self.page)
 
 
@@ -195,27 +187,22 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertEqual(self.page.count("<script"), self.page.count("</script>"))
 
     def test_one_final_public_design_layer_remains(self):
-        self.assertIn('id="ostrovsky-editorial-system-20261212"', self.page)
-        self.assertIn('id="ostrovsky-photo-coverage-20261212"', self.page)
-        self.assertNotIn('id="ostrovsky-unified-design-system-2026"', self.page)
-        self.assertNotIn('id="ostrovsky-integrated-theme-20261212"', self.page)
-        self.assertIn("main .panel>.bg{position:absolute!important", self.page)
-        self.assertIn("background-size:cover!important", self.page)
-        self.assertIn("border-radius:7px!important", self.page)
-        self.assertIn(".quiz-honeypot{display:none!important", self.page)
+        self.assertEqual(self.site.count(self.theme), 1)
+        for obsolete in ("ostrovsky-editorial-system-20261212", "ostrovsky-unified-design-system-2026", "ostrovsky-integrated-theme-20261212"):
+            self.assertNotIn('id="' + obsolete + '"', self.site)
+        self.assertIn('id="ostrovsky-photo-coverage-20261212"', self.site)
+        self.assertIn("#quiz.quiz-honeypot{position:absolute!important;left:-9999px", self.css)
 
-
-    def test_admin_templates_use_one_coherent_dark_skin(self):
-        self.assertIn('id="ostrovskyAdminUnified2026"', ADMIN_HTML)
-        self.assertNotIn('id="ostrovskyAdminGlass2026"', ADMIN_HTML)
-        self.assertNotIn('id="ostrovskyAdminEditorial2026"', ADMIN_HTML)
+    def test_admin_templates_share_one_stylesheet(self):
+        for html in (ADMIN_HTML, ADMIN_LOGIN_HTML):
+            self.assertEqual(html.count('/admin.css?v=' + mebel.THEME_VERSION), 1)
+            self.assertEqual(html.count('<style'), html.count('</style>'))
+            self.assertGreater(html.index('/admin.css'), html.rindex('</style>'))
+            self.assertNotIn('ostAdminUpgrade', html)
+            self.assertNotIn('ostrovskyAdminGlass2026', html)
         self.assertIn('id="ostAdminStructure2026"', ADMIN_HTML)
-        self.assertEqual(ADMIN_HTML.count('<style'), ADMIN_HTML.count('</style>'))
-        self.assertLess(ADMIN_HTML.index('</style>'), ADMIN_HTML.index('<style id="ostAdminStructure2026">'))
-        self.assertNotIn('ostAdminUpgrade', ADMIN_HTML)
-        self.assertIn('id="ostrovskyLoginUnified2026"', ADMIN_LOGIN_HTML)
-        self.assertNotIn('ostrovskyLoginEditorial2026', ADMIN_LOGIN_HTML)
-
+        self.assertIn('.modal:not(.open)', self.admin_css)
+        self.assertIn('.savebar:not(.show)', self.admin_css)
 
     def test_backend_keeps_all_templates_inside_mebel_module(self):
         source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
@@ -227,30 +214,33 @@ class SiteRegressionTests(unittest.TestCase):
 
 
     def test_auxiliary_public_pages_share_the_editorial_palette(self):
-        source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
-        self.assertIn("body.client-portal{font-family:Manrope", source)
-        self.assertIn("background:#252a25;color:#f0eee7", source)
-        self.assertIn("background:#303830;color:#f0eee7", source)
-        self.assertNotIn("transparent 42%),#F2EFE8;color:#2D302D", source)
-        self.assertNotIn("background:#FAF8F3", source)
-        self.assertNotIn("background:#F3F0E9;color:#706F68", source)
+        portal = mebel.build_client_portal({"id": "test"})
+        self.assertIn("body.client-portal{background:#f3f2ef;color:#24252b", portal)
+        self.assertIn(".client-portal .cta a{background:#365772;color:white", portal)
+        self.assertNotIn("#123d38", self.admin_css)
 
+    def test_light_canvas_and_readable_quiz(self):
+        self.assertIn("--paper:#faf9f7", self.css)
+        self.assertNotIn("#113c38", self.css)
+        self.assertIn("#quiz.quiz-step:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr)", self.css)
+        self.assertIn("#quiz.quiz-options{grid-template-columns:1fr!important", self.css)
+        self.assertEqual(self.site.count('class="quiz-photo"'), 1)
+        self.assertEqual(self.site.count('data-quiz-step="'), 3)
 
-    def test_public_visual_system_keeps_dark_canvas_and_readable_quiz(self):
-        self.assertIn("ostrovsky-editorial-system-20261212", self.page)
-        self.assertIn("html{scroll-behavior:smooth", self.page)
-        self.assertIn("html,body{background:var(--site-bg)!important;color:var(--site-ink)!important}", self.page)
-        self.assertIn("#quiz .quiz-options label span{min-height:52px!important", self.page)
-        self.assertIn("background:#252e28!important;color:#f2f0e9!important", self.page)
-        self.assertIn(".quiz-honeypot{display:none!important", self.page)
+    def test_carousel_buttons_are_outside_text(self):
+        self.assertIn("#reviews.car-track{grid-column:1/-1;grid-row:1", self.css)
+        self.assertIn("#reviews.carousel.car-nav{position:static;transform:none;display:flex;grid-row:2", self.css)
+        self.assertIn("Читать полностью", self.site)
+        self.assertIn("aria-expanded", self.site)
+        self.assertIn("items[1].offsetLeft-items[0].offsetLeft", self.site)
 
-
-    def test_legal_pages_use_dark_site_palette(self):
+    def test_legal_pages_use_light_site_palette(self):
         for path in ("/privacy", "/personal-data-consent", "/ip"):
-            page = mebel._legal_page(path, mebel.DEFAULT_DATA)
-            self.assertIn("background:#252a25", page)
-            self.assertIn("background:#303830", page)
-            self.assertIn("border-radius:50%", page)
+            page = mebel._styled(mebel._legal_page(path, mebel.DEFAULT_DATA))
+            self.assertIn('class="legal-page"', page)
+            self.assertEqual(page.count(self.theme), 1)
+        self.assertIn("main.legal-page{background:#f3f1ee!important", self.css)
+        self.assertIn(".legal-page.legal-card{background:white!important", self.css)
 
 if __name__ == "__main__":
     unittest.main()
