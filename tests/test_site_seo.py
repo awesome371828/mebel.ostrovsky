@@ -141,6 +141,16 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("https://vk.ru/mebel.ostrovsky", self.page)
         self.assertIn("https://max.ru/", self.page)
 
+    def test_mobile_menu_above_backdrop_and_cookie_banner(self):
+        menu = self.site.split('<ul class="menu" id="menu">', 1)[1].split('</ul>', 1)[0]
+        self.assertIn('aria-label="Закрыть меню"', menu)
+        self.assertIn('aria-controls="menu" aria-expanded="false"', self.site)
+        self.assertIn("ul#menu,#menu{z-index:610", self.css)
+        self.assertIn(".scrim{position:fixed;z-index:600", self.css)
+        self.assertIn("html.drawer-active", self.css)
+        self.assertNotIn("siteRailScript", self.site)
+        self.assertNotIn("window.addEventListener('scroll',onScroll", self.site)
+
     def test_channels_and_intro(self):
         for marker in ('id="header"', 'id="menu"', 'id="consult"', 'class="content cta"', 'class="contact-actions"', 'class="footer-contact-icons"', 'class="quiz-messengers"'):
             block = self.site.split(marker,1)[1].split('</section>',1)[0].split('</header>',1)[0].split('</ul>',1)[0]
