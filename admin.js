@@ -308,3 +308,70 @@
     }
   });
 })();
+
+/* Navigation is rebuilt by the editor after each tab change. */
+(function () {
+  const side = document.getElementById('side');
+  const header = document.querySelector('body.admin-shell > header');
+  if (!side || !header) return;
+  const mobile = matchMedia('(max-width: 980px)');
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.id = 'cmsMenu';
+  toggle.textContent = 'Разделы';
+  toggle.setAttribute('aria-controls', 'side');
+  header.prepend(toggle);
+  const icons = {
+    overview:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+    leads:'M3 5h18v14H3z M3 6l9 7 9-7',
+    audit:'M4 12a8 8 0 1 1 2 6 M4 6v6h6 M12 7v5l3 2',
+    people:'M5 21v-2a7 5 0 0 1 14 0v2 M12 3a4 4 0 1 0 .01 0',
+    employees:'M3 6h18v14H3z M8 6V3h8v3 M3 12h18 M12 11v3',
+    seo:'M10 3a7 7 0 1 0 .01 0 M15 15l6 6',
+    code:'M7 6l-5 6 5 6 M17 6l5 6-5 6 M14 3l-4 18',
+    design:'M3 20l1-5L16 3l5 5L9 20z M13 6l5 5',
+    works:'M3 4h18v16H3z M3 16l5-5 5 5 3-3 5 5 M15 8h1',
+    hero:'M2 11l10-8 10 8 M5 10v11h14V10 M10 21v-7h4v7',
+    reviews:'M3 4h18v13H9l-6 4z M7 9h10 M7 13h6',
+    stats:'M4 20v-6 M12 20V4 M20 20V9',
+    other:'M4 5h16M4 12h12M4 19h8'
+  };
+  function decorate() {
+    side.querySelectorAll('.nav-group').forEach(group => {
+      group.hidden = !group.nextElementSibling || group.nextElementSibling.classList.contains('nav-group');
+    });
+    const fold = side.querySelector('#sideCollapse');
+    if (fold) fold.setAttribute('aria-label','Свернуть или развернуть меню');
+    side.querySelectorAll('a[data-tab]').forEach(link => {
+      link.tabIndex = 0;
+      link.setAttribute('role','button');
+      link.title = link.querySelector('.cap').textContent;
+      if (link.classList.contains('active')) link.setAttribute('aria-current','page');
+      const path = icons[link.dataset.tab] || icons.other;
+      link.querySelector('.nav-ico').innerHTML = '<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+    });
+  }
+  function menu(open) {
+    document.body.classList.toggle('cms-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.textContent = open ? 'Закрыть' : 'Разделы';
+    if (open) side.querySelector('.active')?.scrollIntoView({block:'nearest'});
+  }
+  new MutationObserver(decorate).observe(side,{childList:true});
+  decorate();
+  menu(false);
+  toggle.onclick = () => menu(!document.body.classList.contains('cms-open'));
+  document.addEventListener('keydown', e => {
+    if (e.key==='Escape' && document.body.classList.contains('cms-open')) {menu(false);toggle.focus();}
+    const tab=e.target.closest('#side a[data-tab]');
+    if (tab && (e.key==='Enter'||e.key===' ')) {e.preventDefault();tab.click();}
+  });
+  document.addEventListener('click', e => {
+    if (!mobile.matches || toggle.contains(e.target)) return;
+    if (e.target.closest('#side a[data-tab]') || !side.contains(e.target)) menu(false);
+  },true);
+  mobile.addEventListener('change',()=>menu(false));
+  const sizeHeader=()=>document.documentElement.style.setProperty('--cms-head',header.offsetHeight+'px');
+  if(window.ResizeObserver)new ResizeObserver(sizeHeader).observe(header);
+  sizeHeader();
+})();
