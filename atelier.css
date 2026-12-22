@@ -581,24 +581,24 @@ ul#menu .sheet-handle { display: none !important; }
 #header .logo .brand-txt .name {color:#282a30 !important;font-size:17px !important}
 #top.panel {
   background:#747684 !important;min-height:100vh !important;min-height:100svh !important;
-  padding:clamp(195px,38vh,510px) 0 clamp(20px,4vh,58px) !important;
+  padding:clamp(118px,25vh,310px) 0 clamp(48px,13vh,170px) !important;
   align-items:flex-end !important;border:0;
 }
 #top .hero-photo {position:absolute;top:0;bottom:0;right:0;left:0;pointer-events:none;background-color:#747684 !important;background-position:center 50% !important}
 #top .hero-photo::after {content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(22,18,16,.22))}
-#top .hero-wrap {max-width:1184px;position:relative}
+#top .hero-wrap {max-width:1008px;position:relative}
 #top .hero-layout {
  display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);
- gap:clamp(26px,4vw,70px);align-items:stretch;
- padding:clamp(32px,3.3vw,54px);border:1px solid #ffffff36;border-radius:32px;
+ gap:clamp(24px,3vw,48px);align-items:stretch;
+ padding:clamp(26px,2.4vw,38px);border:1px solid #ffffff36;border-radius:32px;
  color:white;background:rgba(28,29,37,.81);box-shadow:0 12px 64px #16100d21;
 }
 @supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
- #top .hero-layout {background:linear-gradient(110deg,rgba(25,26,34,.74),rgba(31,32,41,.60));backdrop-filter:blur(27px);-webkit-backdrop-filter:blur(27px)}
+ #top .hero-layout {background:linear-gradient(110deg,rgba(25,26,34,.74),rgba(31,32,41,.60));backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 }
 #top h1,#top h1 em,#top .eyebrow,#top .sub,#top .hero-proof * {color:white !important;-webkit-text-fill-color:currentColor !important}
 #top .eyebrow {font-size:10px !important;letter-spacing:.14em !important;margin-bottom:14px !important}
-#top h1#heroTitle {font:600 clamp(34px,3.25vw,50px)/1.07 var(--sans);letter-spacing:-.043em;margin:0 0 16px;text-wrap:balance;overflow-wrap:anywhere}
+#top h1#heroTitle {font:600 clamp(32px,3vw,42px)/1.07 var(--sans);letter-spacing:-.043em;margin:0 0 16px;text-wrap:balance;overflow-wrap:anywhere}
 #top h1 em {font-style:normal;opacity:.88}
 #top .sub {font-size:15px !important;line-height:1.55;margin:0 !important;max-width:56ch}
 #top .btn-row {display:flex;flex-wrap:wrap;justify-content:flex-start;gap:10px;margin-top:26px}
@@ -621,7 +621,7 @@ ul#menu .sheet-handle { display: none !important; }
  #top .hero-proof-link {display:none}
 }
 @media(max-width:600px){
- #top.panel {padding:245px 0 12px !important}
+ #top.panel {padding:clamp(116px,22vh,200px) 0 6vh !important}
  #top .hero-wrap {padding:0 10px !important}
  #top .hero-layout {padding:22px 18px;border-radius:22px}
  #top h1#heroTitle {font-size:clamp(26px,7vw,37px)}
@@ -2166,7 +2166,7 @@ body .panel:not(#top) {padding:clamp(46px,5.2vw,86px) 0 !important;border:0}
 #about ul.features li::before {content:"";width:6px;height:6px;flex:none;border-radius:50%;background:#595280;margin-right:14px}
 #about .about-ip-link {color:var(--brand) !important}
 #consult.panel {background:#eef0f6 !important}
-#consult .consult {display:grid;grid-template-columns:1fr 1fr;gap:10px 6%;align-items:center}
+#consult .consult {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 6%;align-items:center}
 #consult .kicker {grid-column:1/-1;margin:0 !important}
 #consult h2 {margin:0}
 #consult .phone {font:600 clamp(25px,3vw,44px)/1.2 var(--sans);letter-spacing:-.04em;color:var(--brand) !important}
@@ -2398,7 +2398,7 @@ main.legal-page {background:#f9fafb !important;padding:clamp(18px,4vw,68px) 5vw 
 #services .content,#process .content {display:grid;grid-template-columns:minmax(0, .88fr) minmax(0,1.12fr);align-items:start;gap:clamp(34px,6vw,96px)}
 #services .content .sec-head,#process .content .sec-head {text-align:left;margin:0;max-width:100%;width:100%}
 #services .sec-head p {margin-left:0}
-#services .service-detail {display:block;width:100%;height:clamp(320px,32vw,475px);object-fit:cover;border-radius:4px 64px 4px 4px;margin-top:30px}
+#services .service-detail,#process .process-detail {display:block;width:100%;height:clamp(320px,32vw,475px);object-fit:cover;border-radius:4px 64px 4px 4px;margin-top:30px}
 #services .content .svc-grid,#process .content .steps {grid-template-columns:minmax(0,1fr)!important;gap:0;margin:0}
 #services .svc-grid .svc,#process .steps .step {
  display:grid;grid-template-columns:34px minmax(0,1fr);gap:5px 16px;align-items:start;text-align:left;
@@ -2413,18 +2413,13 @@ main.legal-page {background:#f9fafb !important;padding:clamp(18px,4vw,68px) 5vw 
 #process .steps .step:last-child {padding-bottom:0}
 #consult.panel {background:linear-gradient(120deg,#f1f3f9,#e2e3f6)!important;padding:clamp(36px,4vw,64px) 0!important}
 #consult .phone {font-weight:500;white-space:nowrap;font-size:clamp(20px,3vw,44px)}
-#consult .phone::after {content:"";display:inline-block;width:.27em;height:.27em;margin:0 0 .26em .32em;border:solid #686196;border-width:2px 2px 0 0}
+
 #contacts .call-block {background:linear-gradient(135deg,#e6e5f7,#f1f4f9);border-radius:4px 48px 4px 4px}
 .panel .guar-grid .guar,#cities .city-grid .city {background:none;border:0;border-radius:0;box-shadow:none;padding:16px 12px 8px 0;border-top:1px solid #d9dce4}
 .guar-grid .guar .ico {background:none;color:#595280;justify-content:start}
-body .panel.call-strip {background:#292935!important;padding:38px 0!important}
-body .panel.call-strip .content :is(h2,p) {color:white!important}
-body .panel.call-strip .btn {background:#e5e3fc!important;color:#252432!important}
-#quiz .quiz-next,#quiz .quiz-submit,.panel .btn-solid {border-radius:12px}
-#top .btn-row .hero-calc::after {content:"";width:7px;height:7px;margin-left:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
 @media(max-width:850px) {
  #services .content,#process .content {grid-template-columns:minmax(0,1fr);gap:26px}
- #services .service-detail {height:clamp(190px,52vw,340px);margin-top:20px}
+ #services .service-detail,#process .process-detail {height:clamp(190px,52vw,340px);margin-top:20px}
  #services .svc-grid .svc,#process .steps .step {column-gap:10px}
  #consult .phone {font-size:clamp(21px,6.6vw,36px)}
 }
@@ -2462,3 +2457,69 @@ body.error-page {background:#f9fafb!important;color:#25262b!important;text-align
 .error-page .card :is(p,.contacts) {color:#50515a}
 .error-page .card .contacts a {color:#494374}
 .error-page .card .btn {background:#282833;color:white!important}
+
+/* Короткая заставка первого посещения */
+#ostSiteLoader:not([hidden]) {
+ position:fixed;inset:0;z-index:99999;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:14px;
+ background:radial-gradient(ellipse at 68% 32%,#e9ebf5,#fafbfc 66%);color:#242633;
+ animation:studio-out .32s ease .52s forwards;
+}
+#ostSiteLoader img {width:58px;height:58px;object-fit:cover;border-radius:16px;box-shadow:0 6px 24px #24263312}
+.ostLoaderName {font:650 clamp(18px,4vw,27px)/1.3 var(--sans);letter-spacing:-.04em}
+.ostLoaderName::after {content:"";display:block;margin-top:8px;height:2px;background:#817ba4;transform-origin:left;animation:draw-line .52s ease-out both}
+@keyframes draw-line {from{transform:scaleX(0)}}
+@keyframes studio-out {to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#ostSiteLoader:not([hidden]){display:none}}
+#header .studio-vk span {display:none}
+#header .header-messengers svg,.studio-links svg {width:18px;height:18px;flex:none;stroke:currentColor;fill:none}
+#header .header-messengers a:hover {background:#efeff7}
+#top .hero-proof {align-self:center;gap:22px}
+#top .hero-proof-grid {gap:16px}
+#top .hero-proof-item {padding-top:9px}
+#top .hero-proof-item strong {font-size:clamp(19px,2vw,24px)}
+#top .btn-row .btn {min-height:48px}
+@media(min-width:851px) {
+ #top .hero-layout {align-items:center;border-radius:26px}
+ #top .hero-proof-link {align-self:flex-start}
+}
+@media(max-height:650px) {#top.panel {padding:104px 0 28px!important}}
+#process .process-detail {border-radius:4px 4px 56px 4px;max-height:410px;object-position:center 55%}
+.studio-links {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+body .studio-links a,ul#menu li .studio-links a {
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ padding:12px 19px;min-height:46px;border:1px solid #25273526;border-radius:14px;
+ font:600 14px/1.35 var(--sans);color:#272937!important;background:#ffffffdb;transition:background .2s,border-color .2s;
+}
+body .studio-links a:hover,ul#menu li .studio-links a:hover {border-color:#686585;background:#f4f3fc}
+#consult .studio-links {grid-column:1;grid-row:3}
+#consult .phone {grid-column:2;grid-row:2;justify-self:start}
+#consult p {grid-row:3}
+#consult .consult {row-gap:16px}
+#consult .consult h2 {margin:0}
+#consult .studio-vk svg,#contacts .c-vk svg,.call-strip .studio-vk svg {color:#3557a4}
+#consult .studio-max svg,.call-strip .studio-max svg {color:#67589c}
+#contacts .c-action {min-height:46px;border-radius:14px}
+body .panel.call-strip:not(#top) {background:var(--paper)!important;padding:12px 0!important}
+.call-strip .content.cta {
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:14px clamp(24px,4vw,68px);
+ align-items:center;text-align:left;border-block:1px solid #dfe1e9;padding:30px 0;
+}
+.call-strip .cta h2 {align-self:end;color:var(--ink)!important}
+.call-strip .cta p {margin:0;color:#50515a!important;max-width:52ch}
+.call-strip .cta .studio-links {align-self:start;margin-top:8px}
+.call-strip .cta .btn {margin:0;color:white!important;background:var(--ink)!important}
+.call-strip .cta .btn:hover {background:#514e68!important}
+.call-strip .call-detail {grid-row:1/4;grid-column:1;width:100%;height:100%;min-height:224px;max-height:320px;object-fit:cover;border-radius:24px 4px 4px 24px}
+.call-strip .cta:not(:has(.call-detail)) {grid-template-columns:1fr}
+@media(max-width:850px){
+ #consult .content.consult {grid-template-columns:minmax(0,1fr)}
+ #consult .consult .phone,#consult .consult p,#consult .consult .studio-links {grid-column:1;grid-row:auto;margin:0}
+ #consult .consult .studio-links {grid-row:5}
+ .call-strip .content.cta {grid-template-columns:1fr}
+ .call-strip .call-detail {grid-row:1;height:clamp(150px,44vw,290px);min-height:0;border-radius:16px}
+}
+@media(max-width:560px){
+ .call-strip .studio-links a {flex:1}
+ .call-strip .studio-links .btn {flex-basis:100%}
+ #top .hero-proof-grid {gap:10px}
+}
