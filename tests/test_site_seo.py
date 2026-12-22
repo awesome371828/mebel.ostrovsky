@@ -138,8 +138,17 @@ class SiteRegressionTests(unittest.TestCase):
         self.assertIn("/personal-data-consent", self.page)
         self.assertIn("/privacy", self.page)
         self.assertIn('href="tel:+79508465397"', self.page)
-        self.assertIn("https://vk.com/mebel.ostrovsky", self.page)
+        self.assertIn("https://vk.ru/mebel.ostrovsky", self.page)
         self.assertIn("https://max.ru/", self.page)
+
+    def test_channels_and_intro(self):
+        for marker in ('id="header"', 'id="menu"', 'id="consult"', 'class="content cta"', 'class="contact-actions"', 'class="footer-contact-icons"', 'class="quiz-messengers"'):
+            block = self.site.split(marker,1)[1].split('</section>',1)[0].split('</header>',1)[0].split('</ul>',1)[0]
+            for url in (mebel.VK_URL, mebel.MAX_URL):
+                self.assertIn('href="' + url + '"', block, marker)
+        for enabled in (True,False):
+            intro = mebel._inject_site_ui('<body></body>', {'animations':{'loader':enabled}})
+            self.assertEqual('id="ostSiteLoader"' in intro, enabled)
 
     def test_about_and_process_use_shared_panel_theme(self):
         self.assertIn('<section class="panel panel--dark" id="about">', self.page)
