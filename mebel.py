@@ -2966,7 +2966,18 @@ def _visitor_log_visit(visitor_id, path, referrer):
 # ---------------------------------------------------------------- оформление
 # Новый дизайн живёт в отдельных файлах. Старые слои стилей с болотной и
 # коричневой палитрой удаляются из шаблонов при старте, чтобы не спорить с ними.
-THEME_VERSION = "studio-04"
+def _theme_version():
+    digest = hashlib.sha256()
+    for asset in ("atelier.css", "admin.css", "admin.js"):
+        try:
+            with open(os.path.join(ROOT, asset), "rb") as stream:
+                digest.update(stream.read())
+        except OSError:
+            return "studio-05"
+    return digest.hexdigest()[:12]
+
+
+THEME_VERSION = _theme_version()
 
 _SITE_STYLE_IDS = (
     "beautyCSS",
@@ -4093,7 +4104,8 @@ class Handler(BaseHTTPRequestHandler):
                 blob = f.read()
         except Exception:
             return False
-        self._send(200, blob, MIME.get(ext, "application/octet-stream"), "public, max-age=86400", gzip_ok=False)
+        cache = "no-cache" if ext in (".css", ".js") else "public, max-age=86400"
+        self._send(200, blob, MIME.get(ext, "application/octet-stream"), cache, gzip_ok=False)
         return True
 
     def _status_payload(self):
