@@ -2959,7 +2959,7 @@ def _visitor_log_visit(visitor_id, path, referrer):
 # ---------------------------------------------------------------- оформление
 # Новый дизайн живёт в отдельных файлах. Старые слои стилей с болотной и
 # коричневой палитрой удаляются из шаблонов при старте, чтобы не спорить с ними.
-THEME_VERSION = "porcelain-02"
+THEME_VERSION = "linea-03"
 
 _SITE_STYLE_IDS = (
     "beautyCSS",
@@ -2972,7 +2972,7 @@ _SITE_STYLE_IDS = (
 )
 _SITE_LEGACY_TOKENS = ("#a8a29a", "#8f8a82", "#829d91", "#1f2024", "#18181b", "#18181b")
 
-_ADMIN_STYLE_IDS = ("ostrovsky-admin-refined-20261212",)
+_ADMIN_STYLE_IDS = ("ostrovsky-admin-refined-20261212", "ostrovskyAdminUnified2026")
 _ADMIN_LEGACY_TOKENS = ("#a8a29a", "#8f8a82", "#83b9ad", "#5c9388", "#1f2024")
 
 _STYLE_BLOCK_RE = re.compile(r"<style\b([^>]*)>(.*?)</style>", re.S)
@@ -2996,6 +2996,7 @@ def _drop_style_blocks(html, ids=(), tokens=()):
 
 
 PAGE = _drop_style_blocks(PAGE, ids=_SITE_STYLE_IDS, tokens=_SITE_LEGACY_TOKENS)
+PAGE = PAGE.replace("behavior:'smooth'", "behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'")
 ADMIN_HTML = _drop_style_blocks(ADMIN_HTML, ids=_ADMIN_STYLE_IDS, tokens=_ADMIN_LEGACY_TOKENS)
 ADMIN_LOGIN_HTML = _drop_style_blocks(
     ADMIN_LOGIN_HTML, ids=_ADMIN_STYLE_IDS, tokens=_ADMIN_LEGACY_TOKENS)
@@ -3087,6 +3088,17 @@ _STUDIO_SCRIPT = """<script>
   const hero=document.querySelector('.hero-photo');
   const cover=document.querySelector('.quiz-photo');
   const projects=Array.from(document.querySelectorAll('#carTrack img'));
+  const services=document.querySelector('#services .sec-head');
+  if(services && projects.length){
+    const detail=new Image();
+    detail.className='service-detail';
+    detail.alt='';
+    detail.loading='lazy';
+    detail.decoding='async';
+    detail.onerror=()=>detail.remove();
+    detail.src=projects[Math.min(2,projects.length-1)].src;
+    services.appendChild(detail);
+  }
   function protectPhoto(node,src,offset){
     if(!node||!projects.length)return;
     const probe=new Image();
@@ -3168,7 +3180,29 @@ _STUDIO_SCRIPT = """<script>
 </script>"""
 
 
+_MOTION_SCRIPT = """<script>
+(function(){
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  if(reduced.matches || (window.__OST_ANIM && window.__OST_ANIM.enabled===false)
+    || !window.IntersectionObserver || !Element.prototype.animate)return;
+  const observer=new IntersectionObserver(entries=>{
+    let order=0;
+    for(const entry of entries){
+      if(!entry.isIntersecting)continue;
+      const el=entry.target;
+      observer.unobserve(el);
+      if(reduced.matches)continue;
+      el.animate([{opacity:.42,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],
+        {duration:480,delay:Math.min(order++,4)*42,easing:'cubic-bezier(.2,.72,.24,1)',fill:'backwards'});
+    }
+  },{rootMargin:'0px 0px -3% 0px'});
+  document.querySelectorAll('.hero-layout,.panel h2,.panel h3,.panel .n,.city-name,.service-detail,.about-card .avatar,.quiz-photo,.car-slide img,.rev-head,.call-block,.stat-num,footer .flogo,.legal-section,.legal-profile,.legal-card h1,.error-page .card,main h1:not(#heroTitle)').forEach(el=>observer.observe(el));
+})();
+</script>"""
+
+
 def _styled(html):
+    html = html.replace('</body>', _MOTION_SCRIPT + '</body>', 1)
     html = _linkify_max(html)
     if 'id="heroTitle"' in html:
         html = _studio_details(html)
@@ -3181,7 +3215,7 @@ def _styled(html):
     hero_css = ('<style id="hero-bg">#top .hero-photo{'
                 'background-image:url("' + HERO_BG_URL.replace('"', '%22') + '") !important;'
                 'background-size:cover;background-position:62% 52%;background-repeat:no-repeat;'
-                'background-color:#f2f0ec}</style>')
+                'background-color:#eef0f6}</style>')
     if '</head>' in html:
         return html.replace('</head>', link + hero_css + '</head>', 1)
     return html.replace('<body', link + hero_css + '<body', 1)
@@ -3257,13 +3291,18 @@ text-decoration:underline;text-underline-offset:3px}
 .cta p{margin:0 0 12px;font-size:13px;color:#6d7178}
 .cta a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;
 border-radius:999px;background:#14151a;color:#fff;font-size:13.5px;font-weight:700;text-decoration:none}
-body.client-portal{background:#f3f2ef;color:#24252b;padding:clamp(16px,5vw,64px)}
+body.client-portal{background:#f9fafb;color:#24252b;padding:clamp(16px,5vw,64px)}
 .client-portal .card{width:min(100%,620px);border:0;border-radius:20px;box-shadow:0 20px 70px #24252b14}
-.client-portal .mark,.client-portal .cta a{background:#365772;color:white}
-.client-portal .note,.client-portal .chip{background:#f1f3f6;color:#365772;border:none}
+.client-portal .mark,.client-portal .cta a{background:#282833;color:white}
+.client-portal .note,.client-portal .chip{background:#f1f3f6;color:#282833;border:none}
 .client-portal .row span,.client-portal .note span{color:#575b63}
 .client-portal h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.04em}
-.client-portal .row{grid-template-columns:1fr minmax(0,1.5fr)}
+.client-portal .row{grid-template-columns:1fr minmax(0,1.5fr);overflow-wrap:anywhere}
+@media(max-width:500px){.client-portal .row{grid-template-columns:1fr;gap:4px}.client-portal .card{padding:20px}}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes enterPortal{from{opacity:.5;transform:translateY(10px)}}
+ .client-portal .card{animation:enterPortal .4s ease-out}
+}
 </style></head>
 <body class="client-portal">
 <div class="card">
