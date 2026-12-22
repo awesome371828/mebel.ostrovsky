@@ -2460,7 +2460,7 @@ body.error-page {background:#f9fafb!important;color:#25262b!important;text-align
 
 /* Короткая заставка первого посещения */
 #ostSiteLoader:not([hidden]) {
- position:fixed;inset:0;z-index:99999;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:14px;
+ position:fixed;top:0;right:0;bottom:0;left:0;z-index:99999;pointer-events:none;display:flex;align-items:center;justify-content:center;gap:14px;
  background:radial-gradient(ellipse at 68% 32%,#e9ebf5,#fafbfc 66%);color:#242633;
  animation:studio-out .32s ease .52s forwards;
 }
