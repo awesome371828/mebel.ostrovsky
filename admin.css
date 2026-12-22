@@ -873,3 +873,96 @@ body.admin-shell .modal.open {position:fixed;inset:0;z-index:1100;display:grid;p
 body.admin-shell .modal.open .modal-card {max-height:90vh;overflow:auto;width:min(960px,94vw)}
 body.admin-shell .savebar.show {position:sticky;bottom:0;z-index:100;display:flex}
 body.admin-shell .toast.show {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1200;padding:14px 20px;max-width:92vw;border-radius:10px}
+
+/* Cabinet */
+:root {--a-bg:#f5f6f9;--a-ink:#202127;--a-muted:#565968;--a-line:#e1e3eb;--a-accent:#272833;--a-radius:14px;--a-shadow:none}
+body.admin-shell,body.admin-login {margin:0!important;min-height:100vh;letter-spacing:normal}
+body.admin-shell *,body.admin-login * {box-sizing:border-box}
+body.admin-shell [hidden] {display:none!important}
+body.admin-shell > header {background:#fff!important;padding:12px 24px!important;justify-content:space-between;gap:12px}
+body.admin-shell .brand {min-width:0;flex-wrap:wrap}
+body.admin-shell .brand .mark {display:block!important;width:17px;height:20px;background:linear-gradient(90deg,#282934 45%,transparent 45% 55%,#888ba1 55%)!important;border-radius:3px}
+body.admin-shell .brand #status,body.admin-shell .brand #revInfo {font-size:11px!important;color:#505365!important;background:#f1f2f7!important;line-height:1.4;border:0!important;letter-spacing:.03em}
+body.admin-shell .brand #status.bad {color:#991c29!important;background:#ffedef!important}
+body.admin-shell .btn,body.admin-shell #cmsMenu,body.admin-login .card button {min-height:40px!important;padding:10px 15px!important;border-radius:10px!important;box-shadow:none!important;font:600 13px/1.3 var(--a-font)!important;cursor:pointer}
+body.admin-shell #saveBtn,body.admin-shell #barSave,body.admin-shell #ovOpen,body.admin-shell .btn.btn-gold,body.admin-login .card button {background:#24252d!important;border-color:#24252d!important;color:white!important}
+body.admin-shell #cmsMenu {display:none;background:#24252d;color:white;border:0}
+body.admin-shell .layout {display:grid!important;grid-template-columns:252px minmax(0,1fr)!important;max-width:none!important;margin:0!important;padding:0!important;gap:0!important;align-items:start}
+body.admin-shell #side.side {display:block!important;position:sticky!important;top:var(--cms-head,66px)!important;width:100%!important;height:calc(100vh - var(--cms-head,66px))!important;height:calc(100dvh - var(--cms-head,66px))!important;overflow:auto!important;padding:14px 12px 46px!important;background:#fff!important;border:0!important;border-right:1px solid var(--a-line)!important;border-radius:0!important;scrollbar-width:thin}
+body.admin-shell #side .side-head {display:flex;align-items:center;justify-content:space-between;padding:0 6px 12px;color:#686a77!important}
+body.admin-shell #side .side-head b {color:#646777!important;font-size:11px;letter-spacing:.12em}
+body.admin-shell #side .side-collapse {display:grid!important;place-items:center;width:34px!important;height:34px!important;padding:0!important;background:#f2f3f6!important;color:#343641!important;border:0!important}
+body.admin-shell #side .side-search {display:block;position:relative;padding:0!important;margin:0 0 20px}
+body.admin-shell #side .side-search .ic {display:none!important}
+body.admin-shell #side #search {width:100%;height:42px;border-radius:10px!important;padding:0 12px!important;font:500 13px var(--a-font)!important;background:#f5f6f9!important;color:#22232b!important;border:1px solid var(--a-line)!important}
+body.admin-shell #side .nav-group {padding:20px 12px 7px!important;color:#696c7d!important;text-transform:uppercase;font:700 10px/1.5 var(--a-font)!important;letter-spacing:.11em}
+body.admin-shell #side a[data-tab] {display:flex!important;align-items:center;gap:0!important;width:100%!important;padding:10px 12px!important;min-height:40px!important;border:0!important;margin:1px 0!important;box-shadow:none!important;background:transparent!important;color:#414350!important;cursor:pointer;border-radius:10px!important;font:550 13.5px/1.35 var(--a-font)!important}
+body.admin-shell #side a[data-tab] span {color:inherit!important}
+body.admin-shell #side a[data-tab]:hover {background:#f4f4f8!important}
+body.admin-shell #side a[data-tab].active {color:#353060!important;background:#eae9fa!important;font-weight:700!important}
+#side .nav-ico {display:grid;place-items:center;width:18px;flex:none}
+body.admin-shell #side a[data-tab] .cap {margin-left:11px!important}
+body.admin-shell #side a #leadBadge {background:#352f62!important;color:#fff!important;margin-left:auto;border:0!important;min-width:22px;text-align:center}
+body.admin-shell #main {width:100%;max-width:1500px;margin:0 auto;padding:clamp(22px,3vw,54px) clamp(18px,3.8vw,64px) 110px!important;overflow-x:auto}
+body.admin-shell #main .page-head {margin:0 0 28px!important;align-items:center;gap:12px}
+body.admin-shell #main .page-head h2 {font:700 clamp(28px,3vw,44px)/1.16 var(--a-font)!important;letter-spacing:-.045em!important;margin:8px 0!important}
+body.admin-shell #main .hint,body.admin-shell #main .muted,body.admin-shell #main .eyebrow-admin {color:#595d6c!important;line-height:1.55}
+body.admin-shell #main .overview-grid {display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;margin-bottom:24px}
+body.admin-shell #main .overview-card {position:relative;display:flex;flex-direction:column;justify-content:center;min-width:0;border:1px solid #e1e2e9!important;background:white!important;color:#21232e!important;border-radius:18px!important;box-shadow:none!important;padding:clamp(18px,2vw,32px)!important;overflow-wrap:anywhere}
+body.admin-shell #main .overview-card::before {content:none!important}
+body.admin-shell #main .overview-card:nth-child(1) {background:#252732!important;border-color:#252732!important;color:#fff!important}
+body.admin-shell #main .overview-card:nth-child(2) {background:#e8e7f9!important;border-color:#dedcf5!important;color:#322c56!important}
+body.admin-shell #main .overview-card span,body.admin-shell #main .overview-card small {font:550 13px/1.45 var(--a-font)!important;color:inherit!important;opacity:.82!important;letter-spacing:0!important;text-transform:none!important;margin:0}
+body.admin-shell #main .overview-card b {font:650 clamp(20px,2vw,31px)/1.24 var(--a-font)!important;color:inherit!important;letter-spacing:-.038em!important;margin:20px 0 6px}
+body.admin-shell #main .info,body.admin-shell #main .field,body.admin-shell #main .item,body.admin-shell #main .audit-row,body.admin-shell #main .lead-card {background:white!important;color:#30313b!important;border:1px solid var(--a-line)!important;box-shadow:none!important;border-radius:14px!important;min-width:0;overflow-wrap:anywhere}
+body.admin-shell #main #ovOut {margin-top:24px!important;padding:20px!important;text-align:left!important;line-height:1.6}
+body.admin-shell #main .actions {display:flex;gap:8px;flex-wrap:wrap}
+body.admin-shell #main input,body.admin-shell #main textarea,body.admin-shell #main select {max-width:100%;min-width:0;color:#242531!important;background:#fafafd!important;border-color:#cdd0da!important}
+body.admin-shell #main table {color:var(--a-ink)!important}
+body.admin-shell #main th {background:#eceef4!important;color:var(--a-ink)!important}
+body.admin-shell #main .lead-card.unread {border-left:4px solid #6257aa!important}
+body.admin-login {background:linear-gradient(130deg,#f6f7fa,#e7e8f4)!important}
+body.admin-login .card {box-shadow:0 25px 85px #24253a12!important}
+@media(min-width:981px){
+ html.side-collapsed body.admin-shell .layout {grid-template-columns:74px minmax(0,1fr)!important}
+ html.side-collapsed body.admin-shell #side .side-search,html.side-collapsed body.admin-shell #side .cap,html.side-collapsed body.admin-shell #side .nav-group,html.side-collapsed body.admin-shell #side .side-head b,html.side-collapsed #leadBadge {display:none!important}
+ html.side-collapsed body.admin-shell #side a {justify-content:center}
+}
+@media(max-width:980px){
+ body.admin-shell .layout {grid-template-columns:minmax(0,1fr)!important}
+ body.admin-shell #cmsMenu {display:block}
+ body.admin-shell #side.side {display:none!important}
+ body.admin-shell.cms-open #side.side {display:block!important;position:fixed!important;z-index:55;left:0;width:min(330px,90vw)!important;box-shadow:10px 20px 60px #17182733!important}
+ body.admin-shell #side .side-head {display:none!important}
+ body.admin-shell #side .side-search input,body.admin-shell #side a .cap {display:block!important}
+ body.admin-shell #side a[data-tab] {min-height:44px!important;justify-content:flex-start!important}
+ body.admin-shell #main .overview-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body.admin-shell .brand #revInfo,body.admin-shell .brand>span:first-of-type,body.admin-shell .brand>span:nth-of-type(2) {display:none!important}
+ body.admin-shell #main .grid,body.admin-shell #main .cols,body.admin-shell #main .row,body.admin-shell #main .lead-grid {grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:740px){
+ body.admin-shell>header {display:grid!important;grid-template-columns:auto minmax(0,1fr);padding:10px 12px!important;gap:8px}
+ body.admin-shell .brand {justify-content:flex-end;font-size:14px!important}
+ body.admin-shell header .actions {grid-column:1/-1;width:100%;margin:0!important;justify-content:space-between;gap:4px!important}
+ body.admin-shell header .actions .btn {padding:8px!important;font-size:12px!important;min-height:38px!important}
+ body.admin-shell .brand #status {display:none!important}
+ body.admin-shell #main {padding:24px 14px 106px!important}
+ body.admin-shell #main .overview-grid {gap:9px!important}
+ body.admin-shell #main .overview-card {padding:16px 12px!important;border-radius:12px!important}
+ body.admin-shell #main .overview-card b {font-size:18px!important;margin:12px 0 4px}
+ body.admin-shell #main .overview-card small {font-size:12px!important}
+ body.admin-shell #main .actions .btn {flex:auto}
+ body.admin-shell #main .dashboard {grid-template-columns:1fr!important}
+}
+@media(max-width:400px){
+ body.admin-shell #main .overview-grid {grid-template-columns:minmax(0,1fr)!important}
+ body.admin-shell header .actions .btn {font-size:11px!important;padding:6px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes cms-in {from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+ body.admin-shell #main>.page-head,body.admin-shell #main>.overview-grid,body.admin-shell #main>.dashboard,body.admin-shell #main>.field,body.admin-shell #main>.item,body.admin-shell #main .modal-card,body.admin-shell .modal.open .modal-card,body.admin-shell .savebar.show,body.admin-login .card,body.admin-shell.cms-open #side {animation:cms-in .32s ease-out both}
+ body.admin-shell #main .overview-card {animation:cms-in .38s ease-out both}
+ body.admin-shell #main .overview-card:nth-child(2n){animation-delay:.045s}
+ body.admin-shell #main .overview-card:nth-child(3n){animation-delay:.09s}
+}
+@media(prefers-reduced-motion:reduce){body.admin-shell *,body.admin-login *{animation:none!important;transition:none!important}}
