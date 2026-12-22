@@ -834,3 +834,42 @@ body.admin-login .err {
 body.admin-shell .lead-raw-toggle::-webkit-details-marker { display: none; }
 body.admin-shell details[open] > .lead-raw-toggle { border-color: var(--a-ink); color: var(--a-ink) !important; }
 body.admin-shell .lead-card details { display: grid; gap: 8px; }
+
+/* Рабочее пространство */
+:root {
+ --a-bg:#edf2f0; --a-ink:#152e2b; --a-accent:#076b64;
+ --a-muted:#52635f; --a-muted-2:#60736e; --a-line:#d8e2de;
+ --a-surface-2:#f6f9f8; --a-radius:12px; --a-radius-s:8px;
+ --a-ok:#07675d; --a-ok-soft:#daf1e9; --a-shadow:0 6px 22px #14392e0a;
+}
+body.admin-shell > header {background:white !important;border-bottom:1px solid var(--a-line) !important;box-shadow:none !important}
+body.admin-shell .side {background:#143a36 !important;border:0 !important;padding:14px !important}
+body.admin-shell .side :is(button,a,span,h4,.group-title) {color:#dcf0eb !important}
+body.admin-shell .side :is(button,a) {background:transparent !important;border:0 !important;text-align:left}
+body.admin-shell .side :is(button,a):hover {background:#25504a !important}
+body.admin-shell .side :is(button,a):is(.active,[aria-current=page]) {background:var(--a-accent) !important;color:white !important;box-shadow:inset 3px 0 #91dfc6 !important}
+body.admin-shell .page-head h2 {font-size:clamp(23px,2.4vw,36px) !important;letter-spacing:-.04em}
+body.admin-shell .dash {border:1px solid var(--a-line) !important;box-shadow:none !important;background:white !important}
+body.admin-shell .dash b {color:var(--a-accent) !important;font-variant-numeric:tabular-nums}
+body.admin-shell .lead-card.unread {border-left:4px solid var(--a-accent) !important;background:#f7fffc !important}
+body.admin-shell .lead-phone {color:var(--a-accent) !important}
+body.admin-shell :is(.btn-primary,.bt.primary),body.admin-login button {background:var(--a-accent) !important;border-color:var(--a-accent) !important;color:white !important}
+body.admin-shell :is(.btn-primary,.bt.primary):hover,body.admin-login button:hover {background:#12443e !important}
+body:is(.admin-shell,.admin-login) :focus-visible {outline:3px solid #45ab9e !important;outline-offset:2px}
+body.admin-login {background:#123d38 !important;min-height:100svh;box-sizing:border-box}
+body.admin-login .card {background:white !important;border:0 !important;border-radius:18px !important;width:min(420px,100%);box-sizing:border-box;padding:clamp(24px,5vw,44px) !important;margin:0}
+body.admin-login .card h1 {letter-spacing:-.045em;font-size:30px !important}
+body.admin-login :is(input,button){min-height:48px;box-sizing:border-box;border-radius:8px !important}
+@media(max-width:700px){
+ body.admin-shell .side {padding:8px !important}
+ body.admin-shell :is(input,textarea,select),body.admin-login input {font-size:16px !important}
+ body.admin-shell .lead-head {flex-wrap:wrap}
+}
+body.admin-login .card label,body.admin-login .card .hint {color:#465f59 !important;line-height:1.5}
+body.admin-login .card label {text-align:left;font-weight:600}
+body.admin-login .card button,body.admin-shell #saveBtn,body.admin-shell #barSave {background:#076b64 !important;color:white !important;border-color:transparent !important}
+body.admin-shell .modal:not(.open),body.admin-shell .savebar:not(.show),body.admin-shell .toast:not(.show) {display:none !important}
+body.admin-shell .modal.open {position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:2vw;overflow:auto}
+body.admin-shell .modal.open .modal-card {max-height:90vh;overflow:auto;width:min(960px,94vw)}
+body.admin-shell .savebar.show {position:sticky;bottom:0;z-index:100;display:flex}
+body.admin-shell .toast.show {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:1200;padding:14px 20px;max-width:92vw;border-radius:10px}
