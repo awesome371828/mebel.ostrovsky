@@ -31,6 +31,62 @@ def inventory():
         return [(str(bucket), str(name), bool(public))
                 for bucket,name,public in cur.fetchall()]
 
+
+def source_inventory(base,key):
+    """Enumerate source storage, including nested paths and private buckets.
+
+    A target pg_dump can omit rows after a partial restore. Cross-check source
+    inventory before copying so such omissions cannot be silently ignored.
+    """
+    if not key:
+        raise RuntimeError("Source inventory requires SUPABASE_MIGRATION_SERVICE_KEY")
+    def request(path,payload=None):
+        headers={"Authorization":"Bearer "+key,"apikey":key,
+                 "Accept":"application/json"}
+        data=None
+        if payload is not None:
+            data=json.dumps(payload).encode("utf-8")
+            headers["Content-Type"]="application/json"
+        req=urllib.request.Request(base.rstrip("/")+path,data=data,headers=headers,
+                                   method="POST" if data is not None else "GET")
+        with urllib.request.urlopen(req,timeout=25) as response:
+            result=json.load(response)
+        return result
+
+    buckets=request("/storage/v1/bucket")
+    if not isinstance(buckets,list):
+        raise RuntimeError("Source bucket listing unavailable")
+    objects=set()
+    for bucket in buckets:
+        if not isinstance(bucket,dict) or not bucket.get("id"):
+            continue
+        bid=str(bucket["id"])
+        public=bool(bucket.get("public"))
+        def visit(prefix,depth=0):
+            if depth>16:
+                raise RuntimeError("Storage directory depth limit")
+            offset=0
+            while True:
+                result=request("/storage/v1/object/list/"+urllib.parse.quote(bid,safe=""),
+                    {"prefix":prefix,"limit":1000,"offset":offset,
+                     "sortBy":{"column":"name","order":"asc"}})
+                if not isinstance(result,list):
+                    raise RuntimeError("Source object listing unavailable")
+                for item in result:
+                    if not isinstance(item,dict) or not item.get("name"):
+                        continue
+                    raw=str(item["name"])
+                    name=raw if not prefix or raw.startswith(prefix+"/") else prefix+"/"+raw
+                    if item.get("id"):
+                        objects.add((bid,name,public))
+                    else:
+                        visit(name,depth+1)
+                if len(result)<1000:
+                    break
+                offset+=len(result)
+        visit("")
+    return objects
+
 def get_source(base,bucket,name,is_public,key):
     if not is_public and not key:
         raise RuntimeError("Private Storage objects require SUPABASE_MIGRATION_SERVICE_KEY")
@@ -82,6 +138,10 @@ def run(copy=False,verify=False,rewrite=False):
     if not base.startswith("https://") or urllib.parse.urlparse(base).hostname is None:
         raise RuntimeError("SUPABASE_MIGRATION_URL must be a valid HTTPS source URL")
     source=inventory()
+    if copy:
+        remote=source_inventory(base,key)
+        if set(source)!=remote:
+            raise RuntimeError("Source and imported object inventories differ; aborting")
     if not source:
         raise RuntimeError("Imported storage metadata is empty; migration cannot be verified")
     report={"objects":len(source),"public":sum(bool(p) for _,_,p in source),
