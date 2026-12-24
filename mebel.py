@@ -4025,7 +4025,7 @@ class Handler(BaseHTTPRequestHandler):
             files = req.get("attachments")
             if isinstance(files, list):
                 extra["attachments"] = [
-                    str(url)[:500] for url in files[:10] if str(url).startswith("http")
+                    str(url)[:500] for url in files[:10] if str(url).startswith(("https://", "/media/site-images/"))
                 ]
             extra["personal_data_consent"] = req.get("personal_data_consent") is True
             extra["personal_data_consent_at"] = datetime.now(timezone.utc).isoformat() if extra["personal_data_consent"] else ""
