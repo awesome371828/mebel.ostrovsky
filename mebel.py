@@ -1771,7 +1771,7 @@ def load_fresh():
             # Supabase временно не отвечал во время сохранения из админки).
             db_rev = _meta_of(db_data)["rev"]
             embedded_rev = _meta_of(embedded)["rev"]
-            data = embedded if embedded_rev > db_rev else db_data
+            data = db_data if USE_POSTGRES else (embedded if embedded_rev > db_rev else db_data)
             print("[load] из БД: {} разделов · rev db={} github={}".format(len(raw), db_rev, embedded_rev), flush=True)
         _data_cache = data
         _cache_ts = time.time()
@@ -2038,6 +2038,20 @@ _page_cache = {"mtime": -1.0, "html": ""}
 _page_lock = threading.Lock()
 
 
+def _rewrite_imported_asset_urls(html):
+    """Serve historical public CMS media from verified PostgreSQL assets."""
+    if not USE_POSTGRES:
+        return html
+    prefix = SUPABASE_URL + "/storage/v1/object/public/"
+    pattern = re.compile(re.escape(prefix) + r"([a-zA-Z0-9._~%-]+)/([a-zA-Z0-9._~%/-]+)")
+    def convert(match):
+        return postgres_store.asset_url(
+            urllib.parse.unquote(match.group(1)),
+            urllib.parse.unquote(match.group(2)),
+        )
+    return pattern.sub(convert, html)
+
+
 def _page_template():
     """Страница сайта лежит в этом файле (PAGE). Если рядом положить page.html
     с шаблонными метками ({{hero.…}}), он будет использован вместо встроенного —
@@ -2114,7 +2128,7 @@ def render_city_page(slug):
       block='<section class="panel local-seo-detail"><div class="wrap"><div class="content"><h2>Мебель под ваше помещение</h2><p>'+_escape(copy)+'</p><p><a class="btn btn-solid" href="#quiz">Рассчитать проект</a></p></div></div></section>'
       if '</main>' in html: html=html.replace('</main>',block+'</main>',1)
       elif '</body>' in html: html=html.replace('</body>',block+'</body>',1)
-    return _inject_site_ui(html,data)
+    return _rewrite_imported_asset_urls(_inject_site_ui(html,data))
 
 def _maintenance_page(status):
     title=_escape(str(status.get("title") or "Мы скоро вернёмся"))
@@ -2171,6 +2185,7 @@ def render_site():
     html = _inject_site_ui(html, data)
     html = _notice_inject(html, data.get("site_notice") or {})
     html = _purge_telegram_html(html)
+    html = _rewrite_imported_asset_urls(html)
     with _render_lock:
         _render_cache["sig"] = sig
         _render_cache["html"] = html
@@ -3908,7 +3923,7 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, build_sitemap(load_data()), "application/xml; charset=utf-8", "public, max-age=3600")
             return
         if path == "/manifest.webmanifest":
-            self._send(200, build_manifest(load_data()), "application/manifest+json; charset=utf-8", "public, max-age=86400")
+            self._send(200, _rewrite_imported_asset_urls(build_manifest(load_data())), "application/manifest+json; charset=utf-8", "public, max-age=86400")
             return
         if path in ("/favicon.ico", "/favicon.svg", "/favicon-16x16.png", "/favicon-32x32.png",
                     "/apple-touch-icon.png", "/favicon-192x192.png"):
