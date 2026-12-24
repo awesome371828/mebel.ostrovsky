@@ -184,7 +184,7 @@ DEFAULT_DATA = {'seo': {'favicon_url': 'https://hliafkrpvmntpctmqwfu.supabase.co
           'scroll_cue': 'ПРОКРУТИТЕ ВНИЗ'},
  'stats': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/works/w02.jpg',
            'items': [{'prefix': '', 'num': '10', 'suffix': '+', 'decimal': '', 'label': 'лет опыта'},
-                     {'prefix': '', 'num': '5', 'suffix': '', 'decimal': '1', 'label': 'средняя оценка клиентов'},
+                     {'prefix': '', 'num': '5', 'suffix': '', 'decimal': '0', 'label': 'средняя оценка клиентов'},
                      {'prefix': '', 'num': '9', 'suffix': '/10', 'decimal': '', 'label': 'клиентов по рекомендации'},
                      {'prefix': '', 'num': '100', 'suffix': '%', 'decimal': '', 'label': 'полный цикл под ключ'}]},
  'about': {'bg': 'https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/bg/about.jpg',
