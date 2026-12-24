@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""One-shot Supabase Storage -> PostgreSQL migration.
+
+Source Storage is read-only. Default is dry-run. Does not delete source objects.
+Credentials are read from environment and never printed.
+Run from the application host while the source project is still available.
+"""
+import argparse
+import hashlib
+import json
+import mimetypes
+import os
+import sys
+import urllib.parse
+import urllib.request
+from urllib.error import URLError
+from psycopg.types.json import Jsonb
+import postgres_store as pg
+
+def inventory():
+    """Imported storage metadata (NOT file bytes). Includes private buckets."""
+    with pg._db() as cur:
+        cur.execute("""
+          SELECT o.bucket_id, o.name, b.public
+          FROM storage.objects o JOIN storage.buckets b ON b.id=o.bucket_id
+          WHERE o.name IS NOT NULL AND o.name <> ''
+          ORDER BY o.bucket_id, o.name
+        """)
+        return [(str(bucket), str(name), bool(public))
+                for bucket,name,public in cur.fetchall()]
+
+def get_source(base,bucket,name,is_public,key):
+    if not is_public and not key:
+        raise RuntimeError("Private Storage objects require SUPABASE_MIGRATION_SERVICE_KEY")
+    path=urllib.parse.quote(bucket,safe="")+"/"+urllib.parse.quote(name,safe="/")
+    endpoint="public" if is_public else "authenticated"
+    url=base.rstrip("/")+"/storage/v1/object/"+endpoint+"/"+path
+    headers={"Accept":"*/*"}
+    if key:
+        headers["Authorization"]="Bearer "+key
+        headers["apikey"]=key
+    req=urllib.request.Request(url,headers=headers)
+    with urllib.request.urlopen(req,timeout=25) as response:
+        mime=response.headers.get("Content-Type","application/octet-stream").split(";")[0]
+        body=response.read(pg.MAX_BLOB+1)
+    if not body or len(body)>pg.MAX_BLOB:
+        raise RuntimeError("Invalid asset size")
+    return body,mime
+
+def rewrite_urls(obj,source_base,available):
+    """Replace only verified Storage URL prefixes, preserving other content."""
+    if isinstance(obj,dict):
+        return {k:rewrite_urls(v,source_base,available) for k,v in obj.items()}
+    if isinstance(obj,list):
+        return [rewrite_urls(v,source_base,available) for v in obj]
+    if not isinstance(obj,str):
+        return obj
+    public_prefix=source_base.rstrip("/")+"/storage/v1/object/public/"
+    if public_prefix not in obj:
+        return obj
+    # Find candidate URLs in HTML text as well as ordinary URL values.
+    import re
+    def transform(match):
+        full=match.group(0)
+        suffix=full[len(public_prefix):]
+        if "/" not in suffix:
+            raise RuntimeError("Malformed asset URL in CMS")
+        bucket, name=suffix.split("/",1)
+        name=urllib.parse.unquote(name)
+        key=(urllib.parse.unquote(bucket),name)
+        if key not in available:
+            raise RuntimeError("Referenced source asset was not copied and verified")
+        return pg.asset_url(*key)
+    pattern=re.escape(public_prefix)+r"[A-Za-z0-9._~%/-]+"
+    return re.sub(pattern,transform,obj)
+
+def run(copy=False,verify=False,rewrite=False):
+    base=os.getenv("SUPABASE_MIGRATION_URL","").strip().rstrip("/")
+    key=os.getenv("SUPABASE_MIGRATION_SERVICE_KEY","").strip()
+    if not base.startswith("https://") or urllib.parse.urlparse(base).hostname is None:
+        raise RuntimeError("SUPABASE_MIGRATION_URL must be a valid HTTPS source URL")
+    source=inventory()
+    if not source:
+        raise RuntimeError("Imported storage metadata is empty; migration cannot be verified")
+    report={"objects":len(source),"public":sum(bool(p) for _,_,p in source),
+            "private":sum(not p for _,_,p in source),"copied":0,"verified":0,
+            "rewritten":False,"failures":[]}
+    if not copy:
+        return report
+    pg.prepare()
+    available=set()
+    for bucket,name,public in source:
+        try:
+            body,mime=get_source(base,bucket,name,public,key)
+            digest=hashlib.sha256(body).hexdigest()
+            existing=pg.get_asset(bucket,name)
+            if existing is None or hashlib.sha256(existing[0]).hexdigest()!=digest:
+                if pg.put_asset(bucket,name,body,mime) is None:
+                    raise RuntimeError("PostgreSQL write failed")
+                report["copied"]+=1
+            if verify:
+                saved=pg.get_asset(bucket,name)
+                if saved is None or hashlib.sha256(saved[0]).hexdigest()!=digest:
+                    raise RuntimeError("SHA256 verification failed")
+                report["verified"]+=1
+            available.add((bucket,name))
+            if not public and name.endswith(".json") and "/" not in name and not name.startswith("rev-"):
+                # Import the current private state, but do not clobber newer data.
+                if pg.read_private(name) is None:
+                    obj=json.loads(body.decode("utf-8"))
+                    if not pg.write_private(name,obj):
+                        raise RuntimeError("Private state save failed")
+        except Exception as exc:
+            # Do not log paths/headers/exception messages, which could contain secrets.
+            report["failures"].append({"index":len(available)+len(report["failures"])+1,
+                                       "error_type":type(exc).__name__})
+    if report["failures"]:
+        raise RuntimeError("Storage copy/verification incomplete: {} failures out of {}"
+                           .format(len(report["failures"]),len(source)))
+    if rewrite:
+        if not verify or len(available)!=len(source):
+            raise RuntimeError("URL rewrite requires a complete verified copy")
+        original=pg.check_imported_content()
+        changed=rewrite_urls(original,base,available)
+        with pg._db() as cur:
+            cur.execute("UPDATE public.site_content SET data=%s WHERE id=1 AND data=%s",
+                        (Jsonb(changed),Jsonb(original)))
+            if cur.rowcount!=1:
+                raise RuntimeError("CMS changed during migration; retry without overwriting")
+        report["rewritten"]=True
+    return report
+
+def main():
+    parser=argparse.ArgumentParser(description="Copy and verify Supabase media in PostgreSQL")
+    parser.add_argument("--copy",action="store_true",help="Copy all Storage objects into PostgreSQL")
+    parser.add_argument("--verify",action="store_true",help="Read back and compare SHA256")
+    parser.add_argument("--rewrite",action="store_true",help="Rewrite CMS URLs only after verification")
+    args=parser.parse_args()
+    if args.rewrite and (not args.copy or not args.verify):
+        parser.error("--rewrite requires --copy --verify")
+    try:
+        report=run(copy=args.copy,verify=args.verify,rewrite=args.rewrite)
+        print(json.dumps(report,ensure_ascii=False))
+        return 0
+    except Exception as exc:
+        print(json.dumps({"ok":False,"error_type":type(exc).__name__,
+                         "message":"Migration not completed; source data was not deleted"},
+                         ensure_ascii=False))
+        return 1
+
+if __name__=="__main__":
+    sys.exit(main())
