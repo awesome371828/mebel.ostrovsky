@@ -163,4 +163,9 @@ def assert_cutover_ready():
     stamp=json.loads(row[0]) if isinstance(row[0],str) else row[0]
     if not isinstance(stamp,dict) or stamp.get("count",0)<1:
         raise RuntimeError("Invalid media verification marker")
+    with _db() as cur:
+        cur.execute("SELECT COUNT(*) FROM public.ostrovsky_assets")
+        current_count=cur.fetchone()[0]
+    if current_count < stamp["count"]:
+        raise RuntimeError("Verified media objects are missing; refusing cutover")
     return data
