@@ -21,6 +21,22 @@ class SiteRegressionTests(unittest.TestCase):
         cls.theme = '/atelier.css?v=' + mebel.THEME_VERSION
         cls.source = pathlib.Path(mebel.__file__).read_text(encoding="utf-8")
 
+    def test_public_rating_and_contact_links_ignore_stale_cms_values(self):
+        old = mebel._json_clone(mebel.DEFAULT_DATA)
+        rating = next(item for item in old["stats"]["items"] if item["label"] == "средняя оценка клиентов")
+        rating["decimal"] = "1"  # simulate a stale remote CMS snapshot
+        old["brand"]["max"] = "https://max.ru/old-destination"
+        for item in old["contacts"]["buttons"]:
+            if "MAX" in str(item.get("label", "")):
+                item["href"] = "https://max.ru/old-destination"
+        ctx = mebel._normalize_context(old)
+        html = mebel.render(self.page, ctx)
+        self.assertIn("<strong>5.0</strong><span>средняя оценка клиентов</span>", html)
+        self.assertNotIn("<strong>5.1</strong><span>средняя оценка клиентов</span>", html)
+        self.assertEqual(ctx["brand"]["max"], mebel.MAX_URL)
+        self.assertIn('href="' + mebel.MAX_URL + '"', html)
+        self.assertIn('href="https://t.me/flidges"', html)
+
     def test_robots_and_sitemap(self):
         robots = mebel.build_robots(mebel.DEFAULT_DATA)
         self.assertIn("Sitemap: https://www.кухниостровский.рф/sitemap.xml", robots)
