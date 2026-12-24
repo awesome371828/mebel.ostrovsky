@@ -28,6 +28,7 @@ import hmac
 import html as _html
 import io
 import json
+import postgres_store
 import os
 import re
 import secrets
@@ -1014,37 +1015,14 @@ def _sb_headers():
     return {"apikey": key, "Authorization": "Bearer " + key}
 
 
-def _fetch_from_supabase(timeout=3):
-    """Возвращает (data|None, ok). ok=False — сеть/ошибка, кэш не трогаем."""
-    if not SUPABASE_URL:
-        return None, False
-    url = "{}/rest/v1/{}?id=eq.{}&select=data".format(SUPABASE_URL, DATA_TABLE, DATA_ROW_ID)
-    keys = [k for k in (SUPABASE_SERVICE, SUPABASE_ANON) if k]
-    for i, key in enumerate(keys):
-        st, js, body = _http("GET", url, headers={"apikey": key, "Authorization": "Bearer " + key}, timeout=timeout)
-        if st == 200 and isinstance(js, list):
-            if js and isinstance(js[0].get("data"), dict) and js[0]["data"]:
-                return js[0]["data"], True
-            return None, True
-        print("[sb] read({}): HTTP {} {}".format("service" if i == 0 else "anon", st, (body or b"")[:200]), flush=True)
-    return None, False
+def _fetch_from_postgres(timeout=3):
+    """Read imported public.site_content from the Relax Dev DATABASE_URL."""
+    return postgres_store.fetch_content(DATA_TABLE, DATA_ROW_ID)
 
 
-def _save_to_supabase(data):
-    if not SUPABASE_URL:
-        return False
-    key = SUPABASE_SERVICE or SUPABASE_ANON
-    if not key:
-        return False
-    url = "{}/rest/v1/{}".format(SUPABASE_URL, DATA_TABLE)
-    headers = {"apikey": key, "Authorization": "Bearer " + key,
-               "Prefer": "resolution=merge-duplicates,return=minimal"}
-    st, js, body = _http("POST", url, payload=[{"id": DATA_ROW_ID, "data": data}], headers=headers, timeout=7)
-    if 200 <= st < 300:
-        print("[save] OK: записано в Supabase ({} КБ)".format(len(json.dumps(data, ensure_ascii=False)) // 1024), flush=True)
-        return True
-    print("[save] FAIL: HTTP {} {}".format(st, (body or b"")[:300]), flush=True)
-    return False
+def _save_to_postgres(data):
+    """Upsert CMS JSON directly in the imported PostgreSQL database."""
+    return postgres_store.save_content(data, DATA_TABLE, DATA_ROW_ID)
 
 
 BACKUP_BUCKET = os.environ.get("SUPABASE_BACKUP_BUCKET", "site-backups")
@@ -1053,141 +1031,69 @@ _bucket_lock = threading.Lock()
 
 
 def _bucket_ensure(name=None, public=True):
+    """New objects and private backups are stored as bytes in PostgreSQL."""
     name = name or BUCKET
-    with _bucket_lock:
-        if _bucket_state["ok"].get(name):
-            return _bucket_state["ok"].get(name, False)
-        _bucket_state["checked"][name] = True
-        if not SUPABASE_URL:
-            _bucket_state["ok"][name] = False
-            _bucket_state["reason"][name] = "Не задан SUPABASE_URL"
-            return False
-        if not SUPABASE_SERVICE:
-            _bucket_state["ok"][name] = False
-            _bucket_state["reason"][name] = "Не задан SUPABASE_SERVICE_KEY: для управления Storage нужен service role key"
-            return False
-        base = SUPABASE_URL + "/storage/v1/bucket"
-        st, js, body = _http("GET", base + "/" + urllib.parse.quote(name, safe=""), headers=_sb_headers(), timeout=5)
-        if st == 200:
-            if name == BACKUP_BUCKET and (not isinstance(js, dict) or js.get('public') is not False):
-                return False
-            _bucket_state["ok"][name] = True
-            _bucket_state["reason"][name] = "Бакет доступен"
-            return True
-        if st not in (404,):
-            _bucket_state["reason"][name] = "Проверка бакета: HTTP {} — {}".format(st or "сетевая ошибка", (body or b"")[:180].decode("utf-8", "replace"))
-        st2, js2, body2 = _http("POST", base, payload={"id": name, "name": name, "public": bool(public)},
-                             headers=_sb_headers(), timeout=5)
-        _bucket_state["ok"][name] = st2 in (200, 201, 409)
-        if _bucket_state["ok"][name]:
-            _bucket_state["reason"][name] = "Бакет создан или уже существует"
-        else:
-            _bucket_state["reason"][name] = "Не удалось получить/создать бакет: HTTP {} — {}".format(st2 or "сетевая ошибка", (body2 or b"")[:220].decode("utf-8", "replace"))
-        print("[storage] бакет {}: HTTP {} {}".format(name, st2, (body2 or b"")[:200]), flush=True)
-        return _bucket_state["ok"][name]
+    ok = bool(os.environ.get("DATABASE_URL", "").strip())
+    _bucket_state["checked"][name] = True
+    _bucket_state["ok"][name] = ok
+    _bucket_state["reason"][name] = "PostgreSQL" if ok else "DATABASE_URL не задан"
+    return ok
 
 
 def _storage_put(bucket, name, blob, mime="application/json", upsert=True):
-    if not _bucket_ensure(bucket, public=False):
-        return None
-    url = "{}/storage/v1/object/{}/{}".format(SUPABASE_URL, bucket, name)
-    headers = _sb_headers()
-    headers.update({"Content-Type": mime, "x-upsert": "true" if upsert else "false"})
-    st, js, body = _http("POST", url, headers=headers, raw_body=blob, timeout=45)
-    if 200 <= st < 300:
-        return name
-    print("[storage] put {}: HTTP {} {}".format(name, st, (body or b"")[:200]), flush=True)
-    return None
+    return name if postgres_store.put_object(bucket, name, blob, mime, upsert) else None
 
 
 def _storage_get(bucket, name, timeout=30):
-    url = "{}/storage/v1/object/{}/{}".format(SUPABASE_URL, bucket, name)
-    st, js, body = _http("GET", url, headers=_sb_headers(), timeout=timeout)
-    return body if st == 200 else None
+    obj = postgres_store.get_object(bucket, name)
+    return obj[0] if obj else None
 
 
 def _storage_list_bucket(bucket, limit=200):
-    if not _bucket_ensure(bucket, public=False):
-        return []
-    url = "{}/storage/v1/object/list/{}".format(SUPABASE_URL, bucket)
-    payload = {"prefix": "", "limit": limit, "offset": 0, "sortBy": {"column": "name", "order": "desc"}}
-    st, js, body = _http("POST", url, payload=payload, headers=_sb_headers(), timeout=20)
-    if st == 200 and isinstance(js, list):
-        return [it for it in js if isinstance(it, dict) and it.get("id") and it.get("name")]
-    return []
+    return postgres_store.list_objects(bucket, limit)
 
 
 def _storage_delete(bucket, names):
-    if not names:
-        return False
-    url = "{}/storage/v1/object/{}".format(SUPABASE_URL, bucket)
-    st, js, body = _http("DELETE", url, payload={"prefixes": list(names)}, headers=_sb_headers(), timeout=20)
-    return 200 <= st < 300
+    return postgres_store.delete_objects(bucket, names)
 
 
 def _storage_public_url(name):
-    return "{}/storage/v1/object/public/{}/{}".format(SUPABASE_URL, BUCKET, name)
+    return postgres_store.public_url(BUCKET, name)
 
 
 def _lead_upload_fast(filename, blob, mime):
-    """Быстрая загрузка вложения заявки. При недоступном Supabase не держит форму 45 секунд: сохраняет локальный резерв."""
-    ext=os.path.splitext(filename or "")[1].lower()
-    if ext not in (".jpg",".jpeg",".png",".webp",".gif",".pdf"):
-        ext={"image/png":".png","image/webp":".webp","image/gif":".gif","application/pdf":".pdf"}.get(mime,".jpg")
-    safe=re.sub(r"[^a-zA-Z0-9._-]","-",os.path.basename(filename or "file"))[-70:]
-    name="{}-{}-{}".format(date.today().isoformat(),uuid.uuid4().hex[:10],safe)
-    # Сначала пробуем Supabase напрямую с коротким таймаутом.
-    if SUPABASE_URL and (SUPABASE_SERVICE or SUPABASE_ANON):
-        try:
-            url="{}/storage/v1/object/{}/{}".format(SUPABASE_URL,BUCKET,name)
-            h=_sb_headers();h.update({"Content-Type":mime,"x-upsert":"true","Cache-Control":"max-age=31536000"})
-            st,js,body=_http("POST",url,headers=h,raw_body=blob,timeout=4)
-            if 200<=st<300:return _storage_public_url(name)
-        except Exception as e:print("[lead-storage] fast upload: {}".format(e),flush=True)
-    # Резерв: локально, чтобы заявка не терялась из-за временного падения Storage.
+    """Persist lead attachments in PostgreSQL; use local fallback on DB failure."""
+    ext = os.path.splitext(filename or "")[1].lower()
+    if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".pdf"):
+        ext = {"image/png": ".png", "image/webp": ".webp", "image/gif": ".gif",
+               "application/pdf": ".pdf"}.get(mime, ".jpg")
+    safe = re.sub(r"[^a-zA-Z0-9._-]", "-", os.path.basename(filename or "file"))[-70:]
+    name = "{}-{}-{}".format(date.today().isoformat(), uuid.uuid4().hex[:10], safe)
+    if _storage_put(BUCKET, name, blob, mime):
+        return _storage_public_url(name)
     try:
-        root=os.path.join(ROOT,"lead_media");os.makedirs(root,exist_ok=True)
-        path=os.path.join(root,name)
-        with open(path,"wb") as f:f.write(blob)
-        return "/lead-media/"+urllib.parse.quote(name)
-    except Exception as e:
-        print("[lead-storage] local fallback: {}".format(e),flush=True)
+        root = os.path.join(ROOT, "lead_media")
+        os.makedirs(root, exist_ok=True)
+        with open(os.path.join(root, name), "wb") as stream:
+            stream.write(blob)
+        return "/lead-media/" + urllib.parse.quote(name)
+    except Exception as exc:
+        print("[lead-storage] local fallback failed: " + type(exc).__name__, flush=True)
         return None
 
 
 def _storage_upload(filename, blob, mime):
-    if not _bucket_ensure():
-        return None
     ext = os.path.splitext(filename or "")[1].lower()
     if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif", ".ico"):
-        ext = {"image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/svg+xml": ".svg"}.get(mime, ".jpg")
+        ext = {"image/png": ".png", "image/webp": ".webp",
+               "image/gif": ".gif", "image/svg+xml": ".svg"}.get(mime, ".jpg")
     name = "{}-{}{}".format(date.today().isoformat(), secrets.token_hex(6), ext)
-    url = "{}/storage/v1/object/{}/{}".format(SUPABASE_URL, BUCKET, name)
-    headers = _sb_headers()
-    headers.update({"Content-Type": mime, "x-upsert": "true", "Cache-Control": "max-age=31536000"})
-    st, js, body = _http("POST", url, headers=headers, raw_body=blob, timeout=45)
-    if 200 <= st < 300:
-        return _storage_public_url(name)
-    print("[storage] upload: HTTP {} {}".format(st, (body or b"")[:200]), flush=True)
-    return None
+    return _storage_public_url(name) if _storage_put(BUCKET, name, blob, mime) else None
 
 
 def _storage_list(limit=120):
-    if not _bucket_ensure():
-        return []
-    url = "{}/storage/v1/object/list/{}".format(SUPABASE_URL, BUCKET)
-    payload = {"prefix": "", "limit": limit, "offset": 0, "sortBy": {"column": "created_at", "order": "desc"}}
-    st, js, body = _http("POST", url, payload=payload, headers=_sb_headers(), timeout=20)
-    if st == 200 and isinstance(js, list):
-        out = []
-        for it in js:
-            if not isinstance(it, dict):
-                continue
-            nm = it.get("name")
-            if nm and it.get("id"):          # пропускаем папки
-                out.append({"name": nm, "url": _storage_public_url(nm)})
-        return out
-    return []
+    return [{"name": obj["name"], "url": _storage_public_url(obj["name"])}
+            for obj in _storage_list_bucket(BUCKET, limit)]
 
 
 # ============================================================
@@ -1236,9 +1142,7 @@ def _private_write_local(filename, obj):
 
 
 def _private_read_cloud(filename):
-    """Читает копию из приватного бакета Supabase; None при любой проблеме."""
-    if not SUPABASE_SERVICE:
-        return None
+    """Reads private JSON backups from PostgreSQL objects."""
     try:
         blob = _storage_get(BACKUP_BUCKET, filename)
         if not blob:
@@ -1309,13 +1213,12 @@ def _private_json_put(filename, obj):
     with _private_cloud_lock:
         if _private_write_local(filename, obj):
             stored = True
-        if SUPABASE_SERVICE:
-            try:
-                blob = json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8")
-                if _storage_put(BACKUP_BUCKET, filename, blob):
-                    stored = True
-            except Exception as exc:
-                print("[private-json] cloud write {}: {}".format(filename, exc), flush=True)
+        try:
+            blob = json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8")
+            if _storage_put(BACKUP_BUCKET, filename, blob):
+                stored = True
+        except Exception as exc:
+            print("[private-json] PostgreSQL write {}: {}".format(filename, type(exc).__name__), flush=True)
         with _private_cache_lock:
             _private_cache[filename] = _json_clone(obj)
     return stored
@@ -1674,7 +1577,7 @@ def _login_note(ip, ok):
 def load_fresh():
     """Читает БД синхронно. Если БД недоступна — последний кэш или дефолты."""
     global _data_cache, _cache_ts
-    raw, ok = _fetch_from_supabase()
+    raw, ok = _fetch_from_postgres()
     _db_state["read"] = ok
     with _data_lock:
         if not ok:
@@ -1746,7 +1649,7 @@ def load_data():
 
 def save_data(data):
     global _data_cache, _cache_ts
-    ok = _save_to_supabase(data)
+    ok = _save_to_postgres(data)
     _db_state["write"] = ok
     if ok:
         with _data_lock:
@@ -1866,14 +1769,14 @@ def _save_locked(data, client_rev, force, who):
     new = _json_clone(data)
     new.pop("_meta", None)
     new["_meta"] = {"rev": cur_rev + 1, "at": time.strftime("%Y-%m-%dT%H:%M:%S"), "by": who[:60]}
-    ok = _save_to_supabase(new)
+    ok = _save_to_postgres(new)
     _db_state["write"] = ok
     if not ok:
-        return {"ok": False, "error": "Supabase временно недоступен", "rev": cur_rev}
+        return {"ok": False, "error": "PostgreSQL временно недоступен", "rev": cur_rev}
     _audit("Сохранение контента", who, "rev {} → {}".format(cur_rev, cur_rev + 1))
     github_queued = _github_sync_snapshot_async(new)
     verified = False
-    check, ok_read = _fetch_from_supabase(timeout=4)
+    check, ok_read = _fetch_from_postgres(timeout=4)
     if ok_read and isinstance(check, dict) and _meta_of(check)["rev"] >= cur_rev + 1:
         stored = _merge_deep(DEFAULT_DATA, _migrate(check))
         verified = (_meta_of(check)["rev"] == cur_rev + 1)
@@ -3613,6 +3516,24 @@ class Handler(BaseHTTPRequestHandler):
             self.end_headers()
             return
 
+        if path.startswith("/media/"):
+            parts = path.split("/", 3)
+            if len(parts) != 4:
+                self._send(404, "not found")
+                return
+            bucket = urllib.parse.unquote(parts[2])
+            name = urllib.parse.unquote(parts[3])
+            # Public media only: private backups and application JSON are never
+            # exposed via the unauthenticated media route.
+            if bucket != BUCKET or not name or ".." in name.split("/") or "\\\\" in name:
+                self._send(404, "not found")
+                return
+            obj = postgres_store.get_object(bucket, name)
+            if not obj:
+                self._send(404, "not found")
+                return
+            self._send(200, obj[0], obj[1], "public, max-age=86400", gzip_ok=False)
+            return
         if path == "/img":
             self._route_img()
             return
@@ -3769,7 +3690,7 @@ class Handler(BaseHTTPRequestHandler):
                 checks.append({"name":"Заявки","ok":False,"detail":str(e)})
             try:
                 db_started=time.perf_counter()
-                db_data,db_ok=_fetch_from_supabase(timeout=3)
+                db_data,db_ok=_fetch_from_postgres(timeout=3)
                 db_ms=round((time.perf_counter()-db_started)*1000)
                 checks.append({"name":"Supabase · чтение и задержка","ok":bool(db_ok),"detail":("ответ за {} мс".format(db_ms) if db_ok else "не удалось прочитать таблицу site_content за {} мс; проверьте ключи, RLS и доступность БД".format(db_ms))})
             except Exception as e:
