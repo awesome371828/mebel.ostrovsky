@@ -26,6 +26,18 @@ class PostgresBackendRuntimeTests(unittest.TestCase):
             local.assert_not_called()
             write.assert_called_once()
 
+    def test_private_list_never_merges_stale_local_data(self):
+        with patch.object(mebel,"USE_POSTGRES",True), \
+             patch.object(postgres_store,"read_private",return_value=[{"id":"db"}]), \
+             patch.object(mebel,"_private_read_local",return_value=[{"id":"stale"}]):
+            self.assertEqual(mebel._private_json_get("leads.json",[]),[{"id":"db"}])
+
+    def test_private_read_error_does_not_appear_as_empty_data(self):
+        with patch.object(mebel,"USE_POSTGRES",True), \
+             patch.object(postgres_store,"read_private",side_effect=RuntimeError("read failed")):
+            with self.assertRaises(RuntimeError):
+                mebel._private_json_get("leads.json",[])
+
     def test_private_read_prefers_postgres(self):
         with patch.object(mebel,"USE_POSTGRES",True), \
              patch.object(postgres_store,"read_private",return_value=[{"id":"123"}]) as read:

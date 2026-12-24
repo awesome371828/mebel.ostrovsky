@@ -1337,11 +1337,13 @@ def _merge_records(*sources):
 
 
 def _private_json_get(filename, default):
-    """Отдаёт приватные данные из локальной копии, кэша и облака.
-
-    Облако, диск и память объединяются, поэтому ранее полученные заявки
-    не пропадают ни после рестарта, ни при недоступном Supabase.
-    """
+    """Return private state from the selected durable backend."""
+    if USE_POSTGRES:
+        # Never mix stale, container-local leads with the authoritative DB.
+        record = postgres_store.read_private(filename)
+        if record is None:
+            return _json_clone(default)
+        return _json_clone(record)
     local = _private_read_local(filename)
     with _private_cache_lock:
         cached = _json_clone(_private_cache.get(filename))

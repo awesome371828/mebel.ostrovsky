@@ -127,7 +127,8 @@ def read_private(name):
         return (json.loads(row[0]) if isinstance(row[0],str) else row[0]) if row else None
     except Exception:
         log.exception("PostgreSQL private read failed")
-        return None
+        # A failed DB read must not be interpreted as an empty lead list.
+        raise
 
 def write_private(name,data):
     from psycopg.types.json import Jsonb
