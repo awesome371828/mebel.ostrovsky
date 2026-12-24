@@ -57,6 +57,9 @@ SITE_BACKEND = os.getenv("SITE_BACKEND", "supabase").strip().lower()
 if SITE_BACKEND not in ("supabase", "postgres"):
     raise RuntimeError("SITE_BACKEND must be supabase or postgres")
 USE_POSTGRES = SITE_BACKEND == "postgres"
+if USE_POSTGRES:
+    # Deliberately refuse to boot into a half-migrated site.
+    postgres_store.assert_cutover_ready()
 _PG_PREPARED = False
 _PG_PREPARE_LOCK = threading.Lock()
 

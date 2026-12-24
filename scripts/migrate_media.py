@@ -130,6 +130,11 @@ def run(copy=False,verify=False,rewrite=False):
             if cur.rowcount!=1:
                 raise RuntimeError("CMS changed during migration; retry without overwriting")
         report["rewritten"]=True
+        # Verification marker is only written after all source objects were
+        # downloaded, saved, re-read and checksummed successfully.
+        index=hashlib.sha256("\n".join(sorted(
+            bucket+"/"+name for bucket,name in available)).encode("utf-8")).hexdigest()
+        pg.mark_assets_ready(len(available),index)
     return report
 
 def main():

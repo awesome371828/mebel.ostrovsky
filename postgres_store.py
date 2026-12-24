@@ -28,6 +28,9 @@ def prepare():
         cur.execute("""CREATE TABLE IF NOT EXISTS public.ostrovsky_private (
             name text PRIMARY KEY, data jsonb NOT NULL,
             updated_at timestamptz NOT NULL DEFAULT now())""")
+        cur.execute("""CREATE TABLE IF NOT EXISTS public.ostrovsky_migration_state (
+            key text PRIMARY KEY, value jsonb NOT NULL,
+            updated_at timestamptz NOT NULL DEFAULT now())""")
 
 def check_imported_content():
     with _db() as cur:
@@ -138,3 +141,25 @@ def write_private(name,data):
     except Exception:
         log.exception("PostgreSQL private save failed")
         return False
+
+
+def mark_assets_ready(count,sha):
+    from psycopg.types.json import Jsonb
+    with _db() as cur:
+        cur.execute("""INSERT INTO public.ostrovsky_migration_state(key,value)
+          VALUES('verified_assets',%s)
+          ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value,updated_at=now()""",
+          (Jsonb({"count":int(count),"sha256":str(sha)}),))
+
+def assert_cutover_ready():
+    """Never use imported DB before media and private objects are verified."""
+    data=check_imported_content()
+    with _db() as cur:
+        cur.execute("SELECT value FROM public.ostrovsky_migration_state WHERE key='verified_assets'")
+        row=cur.fetchone()
+    if not row:
+        raise RuntimeError("Storage migration not verified; refusing PostgreSQL cutover")
+    stamp=json.loads(row[0]) if isinstance(row[0],str) else row[0]
+    if not isinstance(stamp,dict) or stamp.get("count",0)<1:
+        raise RuntimeError("Invalid media verification marker")
+    return data

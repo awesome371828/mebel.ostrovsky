@@ -10,6 +10,8 @@ until verification. No passwords belong in code.
 1. Back up the entire Supabase database and both public and private Storage.
 2. Review all 14 restore warnings in Relax Dev.
 3. Run python scripts/verify_postgres_import.py from the deployed host.
+   PostgreSQL cutover will intentionally refuse to start until all objects
+   have been verified and a migration marker is recorded.
 4. Copy and verify all assets using scripts/migrate_media.py before enabling
    PostgreSQL-only rendering. The source must still be online for this step.
 5. Check published pages, CMS edits, leads, employees, backups and attachments.
