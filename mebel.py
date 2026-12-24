@@ -38,6 +38,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+import postgres_store
 from datetime import date, datetime, timezone
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -52,6 +53,24 @@ DOMAIN = "https://www.кухниостровский.рф"  # единый ка�
 VK_URL = "https://vk.ru/mebel.ostrovsky"
 MAX_URL = "https://max.ru/u/f9LHodD0cOLkOe-0ry1E-iPN0dQsDrEfuWMpHG9UhcGpqwtMAgC0KlOlVmM"
 ROOT = os.path.dirname(os.path.abspath(__file__))
+SITE_BACKEND = os.getenv("SITE_BACKEND", "supabase").strip().lower()
+if SITE_BACKEND not in ("supabase", "postgres"):
+    raise RuntimeError("SITE_BACKEND must be supabase or postgres")
+USE_POSTGRES = SITE_BACKEND == "postgres"
+if USE_POSTGRES:
+    # Deliberately refuse to boot into a half-migrated site.
+    postgres_store.assert_cutover_ready()
+_PG_PREPARED = False
+_PG_PREPARE_LOCK = threading.Lock()
+
+def _pg_prepare():
+    global _PG_PREPARED
+    if not _PG_PREPARED:
+        with _PG_PREPARE_LOCK:
+            if not _PG_PREPARED:
+                postgres_store.prepare()
+                _PG_PREPARED = True
+
 
 SUPABASE_URL = (os.environ.get("SUPABASE_URL") or "https://hliafkrpvmntpctmqwfu.supabase.co").rstrip("/")
 SUPABASE_ANON = os.environ.get("SUPABASE_ANON_KEY", "").strip()
@@ -1015,7 +1034,9 @@ def _sb_headers():
 
 
 def _fetch_from_supabase(timeout=3):
-    """Возвращает (data|None, ok). ok=False — сеть/ошибка, кэш не трогаем."""
+    """Read selected backend without exposing credentials."""
+    if USE_POSTGRES:
+        return postgres_store.fetch_content(timeout)
     if not SUPABASE_URL:
         return None, False
     url = "{}/rest/v1/{}?id=eq.{}&select=data".format(SUPABASE_URL, DATA_TABLE, DATA_ROW_ID)
@@ -1031,6 +1052,8 @@ def _fetch_from_supabase(timeout=3):
 
 
 def _save_to_supabase(data):
+    if USE_POSTGRES:
+        return postgres_store.write_content(data)
     if not SUPABASE_URL:
         return False
     key = SUPABASE_SERVICE or SUPABASE_ANON
@@ -1054,6 +1077,18 @@ _bucket_lock = threading.Lock()
 
 def _bucket_ensure(name=None, public=True):
     name = name or BUCKET
+    if USE_POSTGRES:
+        try:
+            _pg_prepare()
+            _bucket_state["checked"][name] = True
+            _bucket_state["ok"][name] = True
+            _bucket_state["reason"][name] = "PostgreSQL"
+            return True
+        except Exception:
+            _bucket_state["checked"][name] = True
+            _bucket_state["ok"][name] = False
+            _bucket_state["reason"][name] = "PostgreSQL недоступен"
+            return False
     with _bucket_lock:
         if _bucket_state["ok"].get(name):
             return _bucket_state["ok"].get(name, False)
@@ -1088,6 +1123,8 @@ def _bucket_ensure(name=None, public=True):
 
 
 def _storage_put(bucket, name, blob, mime="application/json", upsert=True):
+    if USE_POSTGRES:
+        return postgres_store.put_asset(bucket, name, blob, mime, overwrite=upsert) if _bucket_ensure(bucket, public=False) else None
     if not _bucket_ensure(bucket, public=False):
         return None
     url = "{}/storage/v1/object/{}/{}".format(SUPABASE_URL, bucket, name)
@@ -1101,12 +1138,17 @@ def _storage_put(bucket, name, blob, mime="application/json", upsert=True):
 
 
 def _storage_get(bucket, name, timeout=30):
+    if USE_POSTGRES:
+        record = postgres_store.get_asset(bucket, name)
+        return record[0] if record else None
     url = "{}/storage/v1/object/{}/{}".format(SUPABASE_URL, bucket, name)
     st, js, body = _http("GET", url, headers=_sb_headers(), timeout=timeout)
     return body if st == 200 else None
 
 
 def _storage_list_bucket(bucket, limit=200):
+    if USE_POSTGRES:
+        return [{"id": item["name"], "name": item["name"]} for item in postgres_store.list_assets(bucket, limit)]
     if not _bucket_ensure(bucket, public=False):
         return []
     url = "{}/storage/v1/object/list/{}".format(SUPABASE_URL, bucket)
@@ -1118,6 +1160,8 @@ def _storage_list_bucket(bucket, limit=200):
 
 
 def _storage_delete(bucket, names):
+    if USE_POSTGRES:
+        return postgres_store.remove_assets(bucket, names)
     if not names:
         return False
     url = "{}/storage/v1/object/{}".format(SUPABASE_URL, bucket)
@@ -1126,11 +1170,19 @@ def _storage_delete(bucket, names):
 
 
 def _storage_public_url(name):
+    if USE_POSTGRES:
+        return postgres_store.asset_url(BUCKET, name)
     return "{}/storage/v1/object/public/{}/{}".format(SUPABASE_URL, BUCKET, name)
 
 
 def _lead_upload_fast(filename, blob, mime):
-    """Быстрая загрузка вложения заявки. При недоступном Supabase не держит форму 45 секунд: сохраняет локальный резерв."""
+    """Persist lead media in selected storage backend."""
+    if USE_POSTGRES:
+        if not _bucket_ensure():
+            return None
+        name = "lead-" + uuid.uuid4().hex + "-" + re.sub(r"[^a-zA-Z0-9._-]", "-", os.path.basename(filename or "file"))[-70:]
+        saved = postgres_store.put_asset(BUCKET, name, blob, mime)
+        return postgres_store.asset_url(BUCKET, name) if saved else None
     ext=os.path.splitext(filename or "")[1].lower()
     if ext not in (".jpg",".jpeg",".png",".webp",".gif",".pdf"):
         ext={"image/png":".png","image/webp":".webp","image/gif":".gif","application/pdf":".pdf"}.get(mime,".jpg")
@@ -1156,6 +1208,15 @@ def _lead_upload_fast(filename, blob, mime):
 
 
 def _storage_upload(filename, blob, mime):
+    if USE_POSTGRES:
+        if not _bucket_ensure():
+            return None
+        ext = os.path.splitext(filename or "")[1].lower()
+        if ext not in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".avif", ".ico"):
+            ext = {"image/png": ".png", "image/webp": ".webp", "image/gif": ".gif", "image/svg+xml": ".svg"}.get(mime, ".jpg")
+        name = date.today().isoformat() + "-" + secrets.token_hex(6) + ext
+        saved = postgres_store.put_asset(BUCKET, name, blob, mime)
+        return postgres_store.asset_url(BUCKET, name) if saved else None
     if not _bucket_ensure():
         return None
     ext = os.path.splitext(filename or "")[1].lower()
@@ -1173,6 +1234,8 @@ def _storage_upload(filename, blob, mime):
 
 
 def _storage_list(limit=120):
+    if USE_POSTGRES:
+        return postgres_store.list_assets(BUCKET, limit)
     if not _bucket_ensure():
         return []
     url = "{}/storage/v1/object/list/{}".format(SUPABASE_URL, BUCKET)
@@ -1236,7 +1299,9 @@ def _private_write_local(filename, obj):
 
 
 def _private_read_cloud(filename):
-    """Читает копию из приватного бакета Supabase; None при любой проблеме."""
+    """Read private JSON from selected backend."""
+    if USE_POSTGRES:
+        return postgres_store.read_private(filename)
     if not SUPABASE_SERVICE:
         return None
     try:
@@ -1272,11 +1337,13 @@ def _merge_records(*sources):
 
 
 def _private_json_get(filename, default):
-    """Отдаёт приватные данные из локальной копии, кэша и облака.
-
-    Облако, диск и память объединяются, поэтому ранее полученные заявки
-    не пропадают ни после рестарта, ни при недоступном Supabase.
-    """
+    """Return private state from the selected durable backend."""
+    if USE_POSTGRES:
+        # Never mix stale, container-local leads with the authoritative DB.
+        record = postgres_store.read_private(filename)
+        if record is None:
+            return _json_clone(default)
+        return _json_clone(record)
     local = _private_read_local(filename)
     with _private_cache_lock:
         cached = _json_clone(_private_cache.get(filename))
@@ -1307,6 +1374,14 @@ def _private_json_put(filename, obj):
     """
     stored = False
     with _private_cloud_lock:
+        if USE_POSTGRES:
+            # PostgreSQL must commit; a local ephemeral file is only a mirror.
+            stored = postgres_store.write_private(filename, obj)
+            if stored:
+                _private_write_local(filename, obj)
+                with _private_cache_lock:
+                    _private_cache[filename] = _json_clone(obj)
+            return stored
         if _private_write_local(filename, obj):
             stored = True
         if SUPABASE_SERVICE:
@@ -1698,7 +1773,7 @@ def load_fresh():
             # Supabase временно не отвечал во время сохранения из админки).
             db_rev = _meta_of(db_data)["rev"]
             embedded_rev = _meta_of(embedded)["rev"]
-            data = embedded if embedded_rev > db_rev else db_data
+            data = db_data if USE_POSTGRES else (embedded if embedded_rev > db_rev else db_data)
             print("[load] из БД: {} разделов · rev db={} github={}".format(len(raw), db_rev, embedded_rev), flush=True)
         _data_cache = data
         _cache_ts = time.time()
@@ -1869,7 +1944,7 @@ def _save_locked(data, client_rev, force, who):
     ok = _save_to_supabase(new)
     _db_state["write"] = ok
     if not ok:
-        return {"ok": False, "error": "Supabase временно недоступен", "rev": cur_rev}
+        return {"ok": False, "error": "PostgreSQL недоступен" if USE_POSTGRES else "Supabase временно недоступен", "rev": cur_rev}
     _audit("Сохранение контента", who, "rev {} → {}".format(cur_rev, cur_rev + 1))
     github_queued = _github_sync_snapshot_async(new)
     verified = False
@@ -1965,6 +2040,20 @@ _page_cache = {"mtime": -1.0, "html": ""}
 _page_lock = threading.Lock()
 
 
+def _rewrite_imported_asset_urls(html):
+    """Serve historical public CMS media from verified PostgreSQL assets."""
+    if not USE_POSTGRES:
+        return html
+    prefix = SUPABASE_URL + "/storage/v1/object/public/"
+    pattern = re.compile(re.escape(prefix) + r"([a-zA-Z0-9._~%-]+)/([a-zA-Z0-9._~%/-]+)")
+    def convert(match):
+        return postgres_store.asset_url(
+            urllib.parse.unquote(match.group(1)),
+            urllib.parse.unquote(match.group(2)),
+        )
+    return pattern.sub(convert, html)
+
+
 def _page_template():
     """Страница сайта лежит в этом файле (PAGE). Если рядом положить page.html
     с шаблонными метками ({{hero.…}}), он будет использован вместо встроенного —
@@ -2041,7 +2130,7 @@ def render_city_page(slug):
       block='<section class="panel local-seo-detail"><div class="wrap"><div class="content"><h2>Мебель под ваше помещение</h2><p>'+_escape(copy)+'</p><p><a class="btn btn-solid" href="#quiz">Рассчитать проект</a></p></div></div></section>'
       if '</main>' in html: html=html.replace('</main>',block+'</main>',1)
       elif '</body>' in html: html=html.replace('</body>',block+'</body>',1)
-    return _inject_site_ui(html,data)
+    return _rewrite_imported_asset_urls(_inject_site_ui(html,data))
 
 def _maintenance_page(status):
     title=_escape(str(status.get("title") or "Мы скоро вернёмся"))
@@ -2098,6 +2187,7 @@ def render_site():
     html = _inject_site_ui(html, data)
     html = _notice_inject(html, data.get("site_notice") or {})
     html = _purge_telegram_html(html)
+    html = _rewrite_imported_asset_urls(html)
     with _render_lock:
         _render_cache["sig"] = sig
         _render_cache["html"] = html
@@ -3835,13 +3925,25 @@ class Handler(BaseHTTPRequestHandler):
             self._send(200, build_sitemap(load_data()), "application/xml; charset=utf-8", "public, max-age=3600")
             return
         if path == "/manifest.webmanifest":
-            self._send(200, build_manifest(load_data()), "application/manifest+json; charset=utf-8", "public, max-age=86400")
+            self._send(200, _rewrite_imported_asset_urls(build_manifest(load_data())), "application/manifest+json; charset=utf-8", "public, max-age=86400")
             return
         if path in ("/favicon.ico", "/favicon.svg", "/favicon-16x16.png", "/favicon-32x32.png",
                     "/apple-touch-icon.png", "/favicon-192x192.png"):
             self._route_favicon(path)
             return
 
+        if path.startswith("/media/"):
+            parts = path.split("/", 3)
+            if len(parts) != 4 or urllib.parse.unquote(parts[2]) != BUCKET:
+                self._send(404, "not found", "text/plain"); return
+            name = urllib.parse.unquote(parts[3])
+            if not name or ".." in name.split("/") or name.startswith("/"):
+                self._send(404, "not found", "text/plain"); return
+            asset = postgres_store.get_asset(BUCKET, name) if USE_POSTGRES else None
+            if asset is None:
+                self._send(404, "not found", "text/plain"); return
+            self._send(200, asset[0], asset[1], "public, max-age=86400", gzip_ok=False)
+            return
         if path.startswith("/lead-media/"):
             name=urllib.parse.unquote(path.split("/lead-media/",1)[1]).replace("..","")
             if not name or "/" in name or "\\" in name:
@@ -3943,7 +4045,7 @@ class Handler(BaseHTTPRequestHandler):
             files = req.get("attachments")
             if isinstance(files, list):
                 extra["attachments"] = [
-                    str(url)[:500] for url in files[:10] if str(url).startswith("http")
+                    str(url)[:500] for url in files[:10] if str(url).startswith(("https://", "/media/site-images/"))
                 ]
             extra["personal_data_consent"] = req.get("personal_data_consent") is True
             extra["personal_data_consent_at"] = datetime.now(timezone.utc).isoformat() if extra["personal_data_consent"] else ""
