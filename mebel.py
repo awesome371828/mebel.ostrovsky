@@ -2079,10 +2079,51 @@ def _bump_data_sig():
     _data_sig[0] += 1
 
 
+def _new_year_ui(html, motion):
+    # One repeating scallop, with each lamp positioned on the cable.
+    from urllib.parse import quote
+    lamps = []
+    for i, x in enumerate(range(15, 180, 30)):
+        y = 1 + x * (180 - x) / 540
+        color = ("#ffce78", "#fff4ce", "#ef9775")[i % 3]
+        lamps.append(f'<g transform="translate({x} {y:.2f})"><path d="M0 0v4" stroke="#43594b" stroke-width="3"/>'
+                     f'<circle cy="6" r="10" fill="url(#halo)"/><ellipse cy="6" rx="3" ry="4" fill="{color}"/>'
+                     '<circle cy="5" r="1.5" fill="white"/></g>')
+    wire = ('<svg xmlns="http://www.w3.org/2000/svg" width="180" height="34">'
+            '<radialGradient id="halo"><stop stop-color="#ffd47e"/><stop offset="1" stop-color="#ffd47e" stop-opacity="0"/></radialGradient>'
+            '<path d="M0 1Q90 31 180 1" fill="none" stroke="#385346" stroke-width="1.5"/>'
+            + ''.join(lamps) + '</svg>')
+    css = """<style id="new-year-style">
+#header .ny-lights{position:absolute;top:calc(100% - 2px);left:6%;width:88%;height:34px;
+pointer-events:none;background:url("data:image/svg+xml,__WIRE__") center top/180px 34px repeat-x}
+#top .ny-snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
+#top .ny-snow i{position:absolute;left:var(--x);top:var(--y);color:#fff;
+font:normal var(--size)/1 sans-serif;opacity:.73;text-shadow:0 1px 5px #35485655}
+@media(max-width:640px){
+ #header .ny-lights{background-size:140px 26px;height:26px}
+ #top .ny-snow i:nth-child(even){display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ #top .ny-snow.moving i{top:-24px;animation:ny-fall var(--time) linear var(--delay) infinite}
+ @keyframes ny-fall{0%{opacity:0}12%,75%{opacity:.76}100%{opacity:0;transform:translate(24px,110vh) rotate(140deg)}}
+}
+</style>""".replace("__WIRE__", quote(wire, safe=""))
+    flakes = ''.join(
+        f'<i style="--x:{(i*37+3)%99}%;--y:{(i*53+7)%96}%;--size:{10+i%9}px;'
+        f'--time:{13+i%8}s;--delay:-{(i*7.31)%(13+i%8):.2f}s">{"❄" if i%5==0 else "•"}</i>'
+        for i in range(36))
+    snow = '<div aria-hidden="true" class="ny-snow' + (' moving' if motion else '') + '">' + flakes + '</div>'
+    html = html.replace('</head>', css + '</head>', 1)
+    html = html.replace('</header>', '<div class="ny-lights" aria-hidden="true"></div></header>', 1)
+    return re.sub(r'<div class="hero-photo"[^>]*>\s*(?:<img[^>]*>)?', lambda m: m[0] + snow, html, count=1)
+
+
 def _inject_site_ui(html, data):
-    """Добавляет только короткую заставку первого входа. Форма заявки живёт отдельным блоком в PAGE."""
+    """Добавляет сезонное оформление и заставку первого входа. Форма заявки живёт отдельным блоком в PAGE."""
     anim = data.get("animations") or {}
     enabled = bool(anim.get("enabled", True))
+    if (data.get("new_year") or {}).get("enabled", True):
+        html = _new_year_ui(html, enabled)
     loader_enabled = enabled and bool(anim.get("loader", True))
     brand = data.get("brand") or {}
     seo = data.get("seo") or {}
@@ -2447,6 +2488,7 @@ def _svg_icon(_unused=None):
 
 
 # Legal documents are editable from the CMS. Plain text is rendered as escaped paragraphs.
+DEFAULT_DATA.setdefault("new_year", {"enabled": True})
 DEFAULT_DATA.setdefault("legal_pages", {
     "privacy": {"title": "Политика конфиденциальности", "body": "Настоящая политика описывает, как индивидуальный предприниматель Островский Роман Геннадьевич (ОГРНИП 324619600063820, ИНН 110106046808) обрабатывает данные посетителей сайта кухниостровский.рф, когда они отправляют заявку или связываются с мастерской.\n\nОператор: Островский Роман Геннадьевич, индивидуальный предприниматель. Адрес регистрации по предоставленным сведениям: Ростовская область, город Батайск. Телефон для обращений: +7 (950) 846-53-97.\n\nМогут обрабатываться имя и фамилия, номер телефона, текст заявки, выбранный город, тип мебели, предпочтительный способ связи и технические сведения, необходимые для работы сайта и защиты от злоупотреблений.\n\nДанные используются для обработки обращений, обратной связи, безопасности сайта и устранения технических ошибок. Доступ к заявкам ограничивается уполномоченными пользователями админ-панели. Для работы сайта могут использоваться хостинг, база данных и файловое хранилище.\n\nДанные хранятся столько, сколько необходимо для ответа на обращение и исполнения применимых требований законодательства. Пользователь может запросить уточнение или удаление данных либо отозвать согласие по телефону +7 (950) 846-53-97."},
     "consent": {"title": "Согласие на обработку персональных данных", "body": "Отправляя форму на сайте кухниостровский.рф, я выражаю согласие индивидуальному предпринимателю Островскому Роману Геннадьевичу (ОГРНИП 324619600063820, ИНН 110106046808) на обработку персональных данных, которые я указываю в форме.\n\nОбрабатываться могут фамилия и имя, номер телефона, текст обращения, выбранный город, тип мебели и предпочтительный способ связи.\n\nЦель обработки — принять заявку, связаться со мной, уточнить задачу и ответить на вопросы о кухнях и мебели на заказ. Возможные действия включают сбор, запись, хранение, уточнение, использование, блокирование и удаление данных, а также необходимую техническую передачу поставщикам инфраструктуры сайта.\n\nДанные хранятся в течение времени, необходимого для обработки обращения и выполнения применимых требований. Отозвать согласие можно по телефону +7 (950) 846-53-97. Подробности приведены в Политике конфиденциальности."},
@@ -2872,6 +2914,9 @@ ADMIN_SCHEMA = [
         {"path":"site_status.message","label":"Сообщение посетителям","type":"textarea","rows":5,"hint":"Напишите, что происходит и как связаться с мастерской, если клиенту нужно срочно обсудить заказ."},
         {"path":"site_status.eta","label":"Ориентировочное время возвращения","type":"text","hint":"Необязательно. Указывайте только если срок известен; иначе оставьте пустым."},
         {"path":"site_status.contact","label":"Контакт для срочной связи","type":"text","hint":"Например, телефон +7 (950) 846-53-97."}
+    ]},
+    {"id":"new_year","group":"Настройки сайта","title":"Новогодний стиль","hint":"Гирлянда под шапкой и снег на главном фото. Снимите галочку и сохраните изменения, чтобы вернуть обычный вид сайта.","fields":[
+        {"path":"new_year.enabled","label":"Новогоднее оформление","type":"check","chkLabel":"Включить новогодний стиль"}
     ]},
     {"id":"site_notice","group":"Настройки сайта","title":"Сообщение «Возможны сбои»","hint":"Текстовое уведомление для планового обновления или временных неполадок. Можно написать любое сообщение. Оно появляется сверху сайта, только когда включено.","fields":[
         {"path":"site_notice.enabled","label":"Показывать уведомление","type":"check","chkLabel":"Включено"},
