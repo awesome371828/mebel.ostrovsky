@@ -966,3 +966,12 @@ body.admin-login .card {box-shadow:0 25px 85px #24253a12!important}
  body.admin-shell #main .overview-card:nth-child(3n){animation-delay:.09s}
 }
 @media(prefers-reduced-motion:reduce){body.admin-shell *,body.admin-login *{animation:none!important;transition:none!important}}
+
+body.admin-shell .lead-copy { min-height: 40px; margin: 4px 0; }
+body.admin-shell .lead-card { overflow-wrap: anywhere; }
+@media(max-width: 700px) {
+  body.admin-shell .lead-toolbar { display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  body.admin-shell .lead-toolbar > * { width:100%; min-width:0; font-size:16px; min-height:44px; }
+  body.admin-shell .lead-toolbar .lead-search { grid-column:1/-1; }
+  body.admin-shell .lead-head { flex-wrap:wrap; }
+}

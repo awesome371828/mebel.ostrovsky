@@ -2555,3 +2555,18 @@ body .panel.call-strip:not(#top) {background:var(--paper)!important;padding:12px
   #header .burger {width:44px;height:44px}
   html {scroll-behavior:auto}
 }
+
+/* Accessible controls for compact screens */
+#projectQuiz :is(input,textarea,select,button):focus-visible {
+  outline: 3px solid #986539;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  #projectQuiz { scroll-margin-top: 85px; min-width: 0; }
+  #projectQuiz :is(input:not([type=checkbox],[type=radio],[type=hidden]),textarea,select) {
+    font-size: 16px !important; min-width: 0; max-width: 100%;
+  }
+  #projectQuiz :is(button,.quiz-option) { min-height: 46px; touch-action: manipulation; }
+  #quizStatus { overflow-wrap: anywhere; min-height: 2.8em; }
+  #projectQuiz :is(input,textarea,button) { scroll-margin-block: 96px; }
+}
