@@ -17,6 +17,11 @@ class Delivery(unittest.TestCase):
                 app._add_lead("Test","70000000000","test","/")
             save.assert_not_called()
 
+    def test_missing_lead_record_is_not_an_empty_list(self):
+        with patch.object(pg,"read_private",return_value=None):
+            with self.assertRaises(ValueError):
+                app._load_leads()
+
     def test_duplicate_and_history(self):
         rows=[{"id":i} for i in range(510)]
         def save(_, items):
@@ -69,3 +74,48 @@ class Integration(unittest.TestCase):
             with ThreadPoolExecutor(5) as pool:
                 list(pool.map(submit,range(10)))
             self.assertEqual(len(app._get_leads()),5)
+
+
+class HTTPChecks(unittest.TestCase):
+    def test_handler(self):
+        import gzip
+        import re
+        import threading
+        import http.client
+        server=app.ThreadingHTTPServer(("127.0.0.1",0),app.Handler)
+        self.addCleanup(server.server_close)
+        threading.Thread(target=server.serve_forever,daemon=True).start()
+        self.addCleanup(server.shutdown)
+        def request(path,body=None):
+            conn=http.client.HTTPConnection(*server.server_address,timeout=4)
+            try:
+                conn.request("GET" if body is None else "POST",path,body,{"Accept-Encoding":"gzip"})
+                response=conn.getresponse()
+                data=response.read()
+                if response.getheader("Content-Encoding")=="gzip":
+                    data=gzip.decompress(data)
+                return response,data
+            finally:
+                conn.close()
+        with patch.object(app,"load_data",return_value=app.DEFAULT_DATA), \
+             patch.object(app,"_visitor_log_visit"),patch.object(app,"_submission_windows",{}), \
+             patch.object(app,"_login_fails",{}):
+            self.assertEqual(request("/healthz")[0].status,200)
+            self.assertEqual(request("/admin/api/leads")[0].status,403)
+            self.assertEqual(request("/admin/login")[0].status,200)
+            self.assertEqual(request("/api/lead",b"{}")[0].status,400)
+            css,data=request("/atelier.css")
+            self.assertEqual(css.getheader("Content-Encoding"),"gzip")
+            self.assertIn(b"#projectQuiz",data)
+            response,body=request("/")
+            self.assertEqual(response.status,200)
+            doc=body.decode()
+            ids=set(re.findall(r'id="([^"]+)"',doc))
+            self.assertTrue(set(re.findall(r'href="#([a-z-]+)"',doc))<=ids)
+            self.assertIn('rel="preload" as="image"',doc)
+            self.assertIn(app.MAX_URL,doc)
+            self.assertNotIn(".supabase.co",doc)
+            with patch.object(app,"_auth_user",return_value=(None,"Ошибка")) as auth:
+                for _ in range(9):
+                    request("/admin/login",b"login=test&password=test")
+                self.assertEqual(auth.call_count,8)

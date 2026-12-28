@@ -3,6 +3,7 @@
 
 import base64
 import gzip
+from functools import lru_cache
 import hashlib
 import hmac
 import html as _html
@@ -1095,7 +1096,7 @@ def _private_json_put(filename, obj):
 
 
 def _load_leads():
-    items = _private_json_get(LEADS_FILE, [])
+    items = _private_json_get(LEADS_FILE, None)
     if not isinstance(items, list):
         raise ValueError("Invalid lead data")
     return items
@@ -3187,6 +3188,7 @@ _MOTION_SCRIPT = """<script>
 </script>"""
 
 
+@lru_cache(maxsize=8)
 def _styled(html):
     html = html.replace('</body>', _MOTION_SCRIPT + '</body>', 1)
     html = re.sub(r'https://(?:www\.)?vk\.(?:com|ru)/mebel\.ostrovsky/?(?=["\'?#])', VK_URL, _linkify_max(html))
@@ -3202,6 +3204,8 @@ def _styled(html):
                 'background-image:url("' + HERO_BG_URL.replace('"', '%22') + '") !important;'
                 'background-size:cover;background-position:62% 52%;background-repeat:no-repeat;'
                 'background-color:#eef0f6}</style>')
+    if 'id="heroTitle"' in html:
+        link = '<link rel="preload" as="image" fetchpriority="high" href="' + _escape(HERO_BG_URL) + '">' + link
     if '</head>' in html:
         return html.replace('</head>', link + hero_css + '</head>', 1)
     return html.replace('<body', link + hero_css + '<body', 1)
@@ -3330,10 +3334,10 @@ class Handler(BaseHTTPRequestHandler):
         return _check_session(self._tok())
 
     def _ip(self):
-        for h in ("X-Forwarded-For", "X-Real-IP", "CF-Connecting-IP", "True-Client-IP"):
+        for h in ("X-Real-IP", "X-Forwarded-For"):
             v = (self.headers.get(h) or "").strip()
             if v:
-                ip = v.split(",")[0].strip()
+                ip = v.split(",")[-1].strip()
                 if ip:
                     return ip
         return self.client_address[0]
@@ -3348,13 +3352,15 @@ class Handler(BaseHTTPRequestHandler):
                 body = _styled(body)
         # Do not inject global background or text overrides here. Each page owns
         # its surface treatment; the shared tokens live in PAGE and admin templates.
-        if self.path.startswith(("/admin", "/client/")):
+        if self.path.startswith(("/admin", "/client/", "/api/")):
             cache = "private, no-store"
         data = body.encode("utf-8") if isinstance(body, str) else body
         etag = '"' + hashlib.sha256(data).hexdigest()[:20] + '"'
         if code == 200 and self.headers.get("If-None-Match") == etag:
             self.send_response(304)
             self.send_header("ETag", etag)
+            if gzip_ok:
+                self.send_header("Vary","Accept-Encoding")
             self.send_header("Cache-Control", cache)
             self.end_headers()
             return
