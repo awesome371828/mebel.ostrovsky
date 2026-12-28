@@ -50,7 +50,7 @@ class SiteRegressionTests(unittest.TestCase):
 
     def test_domain_and_brand_assets(self):
         self.assertEqual(mebel._domain_ascii(), "https://www.xn--b1albebcsjatkdjj4a.xn--p1ai")
-        logo = "https://hliafkrpvmntpctmqwfu.supabase.co/storage/v1/object/public/site-images/logo/logo-256.jpg"
+        logo = "/media/site-images/logo/logo-256.jpg"
         self.assertIn(logo, self.page)
         self.assertIn(logo, mebel.build_manifest(mebel.DEFAULT_DATA))
         self.assertIn(logo, mebel.favicon_source(mebel.DEFAULT_DATA))

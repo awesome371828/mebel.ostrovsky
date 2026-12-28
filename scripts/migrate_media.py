@@ -149,7 +149,27 @@ def run(copy=False,verify=False,rewrite=False):
             "rewritten":False,"failures":[]}
     if not copy:
         return report
+    if ("site-images", "logo/logo-256.jpg") not in {(b,n) for b,n,p in source if p}:
+        raise RuntimeError("Missing public site logo")
+    if any((b == "site-images" and not public) or (b == "site-backups" and public)
+           for b,n,public in source):
+        raise RuntimeError("Unexpected bucket visibility")
     pg.prepare()
+    with pg._db() as cur:
+        cur.execute("SELECT 1 FROM public.ostrovsky_migration_state WHERE key='verified_assets'")
+        if cur.fetchone():
+            raise RuntimeError("Cutover already verified. Refusing to overwrite live data.")
+    original=pg.check_imported_content()
+    def check_cms():
+        req=urllib.request.Request(base+"/rest/v1/site_content?id=eq.1&select=data",
+            headers={"apikey":key,"Authorization":"Bearer "+key})
+        with urllib.request.urlopen(req,timeout=20) as response:
+            rows=json.load(response)
+        if len(rows)!=1 or rows[0]["data"]!=original:
+            raise RuntimeError("CMS differs from source; reconcile the import first")
+    check_cms()
+    private = {}
+
     available=set()
     for bucket,name,public in source:
         try:
@@ -166,12 +186,8 @@ def run(copy=False,verify=False,rewrite=False):
                     raise RuntimeError("SHA256 verification failed")
                 report["verified"]+=1
             available.add((bucket,name))
-            if not public and name.endswith(".json") and "/" not in name and not name.startswith("rev-"):
-                # Import the current private state, but do not clobber newer data.
-                if pg.read_private(name) is None:
-                    obj=json.loads(body.decode("utf-8"))
-                    if not pg.write_private(name,obj):
-                        raise RuntimeError("Private state save failed")
+            if bucket=="site-backups" and not public and name.endswith(".json") and "/" not in name and not name.startswith("rev-"):
+                private[name]=json.loads(body.decode("utf-8"))
         except Exception as exc:
             # Do not log paths/headers/exception messages, which could contain secrets.
             report["failures"].append({"index":len(available)+len(report["failures"])+1,
@@ -182,19 +198,36 @@ def run(copy=False,verify=False,rewrite=False):
     if rewrite:
         if not verify or len(available)!=len(source):
             raise RuntimeError("URL rewrite requires a complete verified copy")
-        original=pg.check_imported_content()
+        check_cms()
+        if source_inventory(base,key)!=set(source):
+            raise RuntimeError("Source inventory changed during migration")
+        for name,obj in private.items():
+            body,_=get_source(base,"site-backups",name,False,key)
+            if json.loads(body.decode("utf-8"))!=obj:
+                raise RuntimeError("Source private records changed during migration")
+        if "leads.json" not in private or not isinstance(private["leads.json"],list):
+            raise RuntimeError("Missing or invalid lead history")
+        private=rewrite_urls(private,base,available)
+        if "/lead-media/" in json.dumps(private):
+            raise RuntimeError("Reconcile local attachments before cutover")
         changed=rewrite_urls(original,base,available)
         with pg._db() as cur:
+            for name,obj in private.items():
+                cur.execute("""INSERT INTO public.ostrovsky_private(name,data) VALUES(%s,%s)
+                    ON CONFLICT(name) DO NOTHING""",(name,Jsonb(obj)))
+                cur.execute("SELECT data FROM public.ostrovsky_private WHERE name=%s FOR UPDATE",(name,))
+                if cur.fetchone()[0]!=obj:
+                    raise RuntimeError("Conflicting PostgreSQL private records")
             cur.execute("UPDATE public.site_content SET data=%s WHERE id=1 AND data=%s",
                         (Jsonb(changed),Jsonb(original)))
             if cur.rowcount!=1:
                 raise RuntimeError("CMS changed during migration; retry without overwriting")
+            index=hashlib.sha256("\n".join(sorted(
+                bucket+"/"+name for bucket,name in available)).encode("utf-8")).hexdigest()
+            cur.execute("""INSERT INTO public.ostrovsky_migration_state(key,value)
+                VALUES ('verified_assets',%s)""",(Jsonb({"count":len(available),
+                "sha256":index,"private":sorted(private),"version":2}),))
         report["rewritten"]=True
-        # Verification marker is only written after all source objects were
-        # downloaded, saved, re-read and checksummed successfully.
-        index=hashlib.sha256("\n".join(sorted(
-            bucket+"/"+name for bucket,name in available)).encode("utf-8")).hexdigest()
-        pg.mark_assets_ready(len(available),index)
     return report
 
 def main():

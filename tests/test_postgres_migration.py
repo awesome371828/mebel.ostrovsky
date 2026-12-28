@@ -15,9 +15,10 @@ class PostgreSQLMigrationTests(unittest.TestCase):
     def test_invalid_asset_does_not_write(self):
         self.assertIsNone(pg.put_asset("site-images","../secret.jpg",b"123","image/jpeg"))
         self.assertIsNone(pg.put_asset("site-images","empty.jpg",b"","image/jpeg"))
-    def test_postgres_is_opt_in(self):
+    def test_postgres_only(self):
         source=(pathlib.Path(__file__).resolve().parents[1]/"mebel.py").read_text()
-        self.assertIn('SITE_BACKEND = os.getenv("SITE_BACKEND", "supabase")',source)
+        self.assertNotIn("SUPABASE_SERVICE_KEY",source)
+        self.assertIn("postgres_store.assert_cutover_ready()",source)
         self.assertIn('if path.startswith("/media/"):',source)
 
 if __name__=="__main__":
