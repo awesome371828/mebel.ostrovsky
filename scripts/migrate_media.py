@@ -106,12 +106,25 @@ def get_source(base,bucket,name,is_public,key):
         headers["Authorization"]="Bearer "+key
         headers["apikey"]=key
     req=urllib.request.Request(url,headers=headers)
-    with urllib.request.urlopen(req,timeout=12) as response:
-        mime=response.headers.get("Content-Type","application/octet-stream").split(";")[0]
-        body=response.read(pg.MAX_BLOB+1)
-    if not body or len(body)>pg.MAX_BLOB:
-        raise RuntimeError("Invalid asset size")
-    return body,mime
+    # Retry the complete object on transport errors. Never accept partial bytes.
+    import time
+    import http.client
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req,timeout=30) as response:
+                mime=response.headers.get("Content-Type","application/octet-stream").split(";")[0]
+                expected=response.headers.get("Content-Length")
+                body=response.read(pg.MAX_BLOB+1)
+                if expected is not None and len(body)!=int(expected):
+                    raise http.client.IncompleteRead(body)
+            if not body or len(body)>pg.MAX_BLOB:
+                raise RuntimeError("Invalid asset size")
+            return body,mime
+        except (OSError,http.client.HTTPException) as exc:
+            code=getattr(exc,"code",None)
+            if attempt==5 or (code is not None and code not in (408,429,500,502,503,504)):
+                raise
+            time.sleep(min(2**attempt,15))
 
 def rewrite_urls(obj,source_base,available):
     """Replace only verified Storage URL prefixes, preserving other content."""
