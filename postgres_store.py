@@ -28,8 +28,9 @@ def _db():
     import psycopg
     try:
         with psycopg.connect(url, sslmode="disable", channel_binding="disable",
-                             connect_timeout=4, options="-c statement_timeout=15000") as conn:
+                             connect_timeout=4, prepare_threshold=None) as conn:
             with conn.cursor() as cur:
+                cur.execute("SET LOCAL statement_timeout = 15000")
                 yield cur
     except psycopg.Error as exc:
         raise StorageError("PostgreSQL operation failed") from exc
