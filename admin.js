@@ -101,6 +101,12 @@
       return haystack.indexOf(needle) >= 0;
     });
 
+    var sort = (q('#leadSort') || {}).value;
+    items.sort(function(a,b) {
+      if (sort === 'unread' && !!a.read !== !!b.read) return a.read ? 1 : -1;
+      var diff = String(b.at || '').localeCompare(String(a.at || ''));
+      return sort === 'oldest' ? -diff : diff;
+    });
     if (!items.length) {
       out.innerHTML = '<div class="lead-empty">'
         + '<strong>' + (cache.length ? 'Ничего не найдено' : 'Заявок пока нет') + '</strong>'
@@ -130,11 +136,14 @@
           }).join('') + '</div>'
         : '';
 
-      var files = (item.attachments || []).map(function (url, i) {
+      function safeLink(url) {
+        return typeof url === 'string' && /^(https:\/\/|\/media\/site-images\/|\/lead-media\/)/i.test(url);
+      }
+      var files = (Array.isArray(item.attachments) ? item.attachments : []).filter(safeLink).map(function (url, i) {
         return '<a class="lead-file-link" href="' + esc(url) + '" target="_blank" rel="noopener">'
           + 'Вложение ' + (i + 1) + ' ↗</a>';
       }).join('');
-      if (text(item.photo_url).trim()) {
+      if (safeLink(item.photo_url)) {
         files += '<a class="lead-file-link" href="' + esc(item.photo_url)
           + '" target="_blank" rel="noopener">Фото помещения ↗</a>';
       }
@@ -145,7 +154,7 @@
           + '<div class="lead-ident">'
             + '<div class="lead-name">' + name + '</div>'
             + (phone
-                ? '<a class="lead-phone" href="tel:' + esc(digits) + '">' + phone + '</a>'
+                ? '<a class="lead-phone" href="tel:' + esc(digits) + '">' + phone + '</a><button type="button" class="btn lead-copy" data-phone="' + esc(digits) + '">Скопировать номер</button>'
                 : '<span class="lead-phone muted">телефон не указан</span>')
           + '</div>'
           + '<div class="lead-side">'
@@ -223,12 +232,13 @@
         + '<div class="dash"><b id="leadToday">0</b><span>за сегодня</span></div>'
       + '</div>'
       + '<div class="lead-toolbar">'
-        + '<input id="leadSearch" class="lead-search" placeholder="Поиск: имя, телефон, город, текст заявки…">'
-        + '<select id="leadFilter" class="lead-filter">'
+        + '<input id="leadSearch" aria-label="Поиск заявок" class="lead-search" placeholder="Поиск: имя, телефон, город, текст заявки…">'
+        + '<select id="leadFilter" aria-label="По статусу" class="lead-filter">'
           + '<option value="all">Все заявки</option>'
           + '<option value="new">Только новые</option>'
           + '<option value="read">Прочитанные</option>'
         + '</select>'
+        + '<select id="leadSort" aria-label="Сортировка"><option value="recent">Сначала новые</option><option value="oldest">Сначала старые</option><option value="unread">Сначала непрочитанные</option></select>'
         + '<button class="btn" id="refreshLeads">Обновить</button>'
         + '<button class="btn" id="exportLeads">Экспорт CSV</button>'
       + '</div>'
@@ -238,6 +248,7 @@
     var search = q('#leadSearch');
     if (search) search.oninput = window.renderLeadList;
     var filter = q('#leadFilter');
+    q('#leadSort').onchange = window.renderLeadList;
     if (filter) filter.onchange = window.renderLeadList;
 
     var refresh = q('#refreshLeads');
@@ -248,6 +259,14 @@
     var box = q('#leadsOut');
     if (box) {
       box.addEventListener('click', function (event) {
+        var copy = event.target.closest('[data-phone]');
+        if (copy) {
+          var number = copy.dataset.phone;
+          if (!navigator.clipboard) return window.prompt('Скопируйте номер',number);
+          navigator.clipboard.writeText(number).then(function(){toast('Номер скопирован');})
+            .catch(function(){window.prompt('Скопируйте номер',number);});
+          return;
+        }
         var mark = event.target.closest('[data-lead-read]');
         if (mark) {
           var id = mark.getAttribute('data-lead-read');
