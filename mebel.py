@@ -3622,14 +3622,16 @@ class Handler(BaseHTTPRequestHandler):
                 body = _styled(body)
         # Do not inject global background or text overrides here. Each page owns
         # its surface treatment; the shared tokens live in PAGE and admin templates.
-        if self.path.startswith(("/admin", "/client/")):
+        if self.path.startswith(("/admin", "/client/", "/api/")):
             cache = "private, no-store"
         data = body.encode("utf-8") if isinstance(body, str) else body
-        etag = '"' + hashlib.sha256(data).hexdigest()[:20] + '"'
-        if code == 200 and self.headers.get("If-None-Match") == etag:
+        etag = 'W/"' + hashlib.sha256(data).hexdigest()[:20] + '"'
+        if code == 200 and self.command in ("GET", "HEAD") and "no-store" not in cache and self.headers.get("If-None-Match") == etag:
             self.send_response(304)
             self.send_header("ETag", etag)
             self.send_header("Cache-Control", cache)
+            if gzip_ok:
+                self.send_header("Vary", "Accept-Encoding")
             self.end_headers()
             return
         ae = self.headers.get("Accept-Encoding", "") or ""
@@ -3637,9 +3639,10 @@ class Handler(BaseHTTPRequestHandler):
                  ("Referrer-Policy", "strict-origin-when-cross-origin")]
         visitor_cookie = getattr(self, "_visitor_cookie_header", None)
         if visitor_cookie: extra.append(("Set-Cookie", visitor_cookie))
-        if self.path.startswith("/admin"):
+        if self.path.startswith(("/admin", "/client/", "/api/")):
             extra.append(("X-Robots-Tag", "noindex, nofollow"))
-        if gzip_ok and isinstance(body, str) and "gzip" in ae and len(data) > 700:
+        accepts_gzip = any(part.strip().split(";")[0].lower() == "gzip" and not any(p.strip().startswith("q=") and p.strip()[2:].strip() in ("0", "0.0", "0.00", "0.000") for p in part.split(";")[1:]) for part in ae.split(","))
+        if gzip_ok and accepts_gzip and len(data) > 700:
             buf = io.BytesIO()
             with gzip.GzipFile(fileobj=buf, mode="wb", compresslevel=6) as gz:
                 gz.write(data)
@@ -3651,7 +3654,7 @@ class Handler(BaseHTTPRequestHandler):
         else:
             self.send_response(code)
             self.send_header("Content-Type", ctype)
-            if isinstance(body, str):
+            if gzip_ok:
                 self.send_header("Vary", "Accept-Encoding")
         self.send_header("Content-Length", str(len(data)))
         self.send_header("Cache-Control", cache)
@@ -4328,7 +4331,7 @@ class Handler(BaseHTTPRequestHandler):
         except Exception:
             return False
         cache = "no-cache" if ext in (".css", ".js") else "public, max-age=86400"
-        self._send(200, blob, MIME.get(ext, "application/octet-stream"), cache, gzip_ok=False)
+        self._send(200, blob, MIME.get(ext, "application/octet-stream"), cache, gzip_ok=ext in (".css", ".js", ".svg"))
         return True
 
     def _status_payload(self):
