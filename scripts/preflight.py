@@ -18,6 +18,40 @@ def retry(fn):
 def cms():
     req=urllib.request.Request(base+"/rest/v1/site_content?id=eq.1&select=data",headers={"apikey":key,"Authorization":"Bearer "+key})
     with urllib.request.urlopen(req,timeout=10) as r:return json.load(r)[0]["data"]
+def read_object(b,n,p,length,etag):
+    import http.client
+    if not length or length>pg.MAX_BLOB or len(etag)!=32:
+        return retry(lambda:m.get_source(base,b,n,p,key))
+    path="/storage/v1/object/"+("public" if p else "authenticated")+"/"+urllib.parse.quote(b,safe="")+"/"+urllib.parse.quote(n,safe="/")
+    buf=bytearray()
+    for attempt in range(4):
+        conn=http.client.HTTPSConnection(urllib.parse.urlparse(base).hostname,timeout=5)
+        try:
+            while len(buf)<length:
+                start=len(buf)
+                headers={"apikey":key,"Authorization":"Bearer "+key}
+                if attempt:
+                    headers["Range"]="bytes=%d-%d"%(start,min(length-1,start+8191))
+                conn.request("GET",path,headers=headers)
+                res=conn.getresponse()
+                if res.status==206 and res.getheader("Content-Range","").startswith("bytes %d-"%start):
+                    pass
+                elif res.status==200:
+                    buf.clear()
+                else:raise ValueError("response")
+                mime=res.getheader("Content-Type","application/octet-stream").split(";")[0]
+                before=len(buf)
+                while len(buf)<length:
+                    chunk=res.read1(min(32768,length-len(buf)))
+                    if not chunk:break
+                    buf.extend(chunk)
+                if len(buf)==length:return bytes(buf),mime
+                if before==len(buf):raise ValueError("no progress")
+                res.close()
+        except (OSError,http.client.HTTPException,ValueError):
+            if attempt==3:break
+        finally:conn.close()
+    return retry(lambda:m.get_source(base,b,n,p,key))
 def stage():
     original=pg.check_imported_content()
     pg.prepare()
@@ -27,7 +61,8 @@ def stage():
     imported=set(m.inventory())
     source=retry(cms)
     note("cms",original==source,original.get("_meta",{}).get("rev"),source.get("_meta",{}).get("rev"))
-    remote=m.source_inventory(base,key)
+    meta={}
+    remote=m.source_inventory(base,key,meta)
     note("inventory",len(remote),"missing",len(remote-imported),"extra",len(imported-remote))
     if not remote or any((b=="site-images" and not p) or (b=="site-backups" and p) for b,n,p in remote):raise ValueError("unexpected source")
     if ("site-images","logo/logo-256.jpg",True) not in remote:raise ValueError("logo")
@@ -35,7 +70,18 @@ def stage():
     private={}
     def one(row):
         b,n,p=row
-        body,mime=retry(lambda:m.get_source(base,b,n,p,key))
+        info=meta[b,n]
+        length=int(info.get("size") or 0)
+        etag=str(info.get("eTag") or "").strip('"')
+        def valid(blob):
+            return len(blob)==length and len(etag)==32 and hashlib.md5(blob,usedforsecurity=False).hexdigest()==etag
+        stored=pg.get_asset(b,n)
+        if stored and valid(stored[0]):
+            body,mime=stored
+        else:
+            body,mime=read_object(b,n,p,length,etag)
+            if (length and len(body)!=length) or (len(etag)==32 and not valid(body)):
+                raise ValueError("metadata conflict")
         if not pg.put_asset(b,n,body,mime,overwrite=False):raise ValueError("write")
         stored=pg.get_asset(b,n)
         if not stored or hashlib.sha256(stored[0]).digest()!=hashlib.sha256(body).digest():raise ValueError("conflict")
@@ -43,11 +89,15 @@ def stage():
             private[n]=json.loads(body)
         return len(body)
     size=0
-    with concurrent.futures.ThreadPoolExecutor(5) as pool:
+    with concurrent.futures.ThreadPoolExecutor(6) as pool:
         futures=[pool.submit(one,r) for r in sorted(remote)]
         for i,future in enumerate(concurrent.futures.as_completed(futures),1):
-            size+=future.result()
-            if i%20==0:note("verified",i)
+            try:size+=future.result()
+            except Exception as e:
+                note("retry needed",i,type(e).__name__,getattr(e,"code",None))
+                continue
+            if i%10==0:note("processed",i)
+    if any(f.exception() for f in futures):return note("incomplete",sum(bool(f.exception()) for f in futures))
     note("verified",len(remote),size,"private",len(private),"leads",len(private["leads.json"]))
     if "/lead-media/" in json.dumps(private):return note("local references")
     if any(not p for b,n,p in imported-remote if b!="site-backups" or not n.startswith("rev-")):return note("private mismatch")

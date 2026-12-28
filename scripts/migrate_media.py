@@ -32,7 +32,7 @@ def inventory():
                 for bucket,name,public in cur.fetchall()]
 
 
-def source_inventory(base,key):
+def source_inventory(base,key,metadata=None):
     """Enumerate source storage, including nested paths and private buckets.
 
     A target pg_dump can omit rows after a partial restore. Cross-check source
@@ -85,6 +85,8 @@ def source_inventory(base,key):
                     name=raw if not prefix or raw.startswith(prefix+"/") else prefix+"/"+raw
                     if item.get("id"):
                         objects.add((bid,name,public))
+                        if metadata is not None:
+                            metadata[(bid,name)] = item.get("metadata") or {}
                     else:
                         visit(name,depth+1)
                 if len(result)<1000:
