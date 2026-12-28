@@ -1,11 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Точка входа для платформ, которые ищут main.py в корне проекта.
-
-Вся логика приложения остаётся в mebel.py; этот файл только запускает её.
-"""
-
-from mebel import main
-
-
-if __name__ == "__main__":
-    main()
+import runpy, sys
+sys.path.insert(0,"scripts")
+runpy.run_path("scripts/preflight.py")
