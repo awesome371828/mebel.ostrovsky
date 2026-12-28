@@ -49,9 +49,15 @@ def source_inventory(base,key):
             headers["Content-Type"]="application/json"
         req=urllib.request.Request(base.rstrip("/")+path,data=data,headers=headers,
                                    method="POST" if data is not None else "GET")
-        with urllib.request.urlopen(req,timeout=25) as response:
-            result=json.load(response)
-        return result
+        import time
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(req,timeout=10) as response:
+                    return json.load(response)
+            except OSError as exc:
+                if attempt==5 or getattr(exc,"code",0) in (401,403,404):
+                    raise
+                time.sleep(attempt+1)
 
     buckets=request("/storage/v1/bucket")
     if not isinstance(buckets,list):
@@ -98,7 +104,7 @@ def get_source(base,bucket,name,is_public,key):
         headers["Authorization"]="Bearer "+key
         headers["apikey"]=key
     req=urllib.request.Request(url,headers=headers)
-    with urllib.request.urlopen(req,timeout=25) as response:
+    with urllib.request.urlopen(req,timeout=12) as response:
         mime=response.headers.get("Content-Type","application/octet-stream").split(";")[0]
         body=response.read(pg.MAX_BLOB+1)
     if not body or len(body)>pg.MAX_BLOB:
