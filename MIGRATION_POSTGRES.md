@@ -1,23 +1,31 @@
-# Safe PostgreSQL cutover
+# Переключение на PostgreSQL 17
 
-Relax Dev reports 41 tables, 408 rows, 14 import warnings. Database imports
-do NOT contain Supabase Storage object bytes. Do not delete the source yet.
+Рабочий процесс сайта использует только внутренний DATABASE_URL без TLS.
+Старые ключи нужны только для одноразового переноса. Не размещайте их в Git.
+Приложение с этой ветки нельзя запускать вместо действующего до проверки переноса.
 
-A PostgreSQL backend is staged behind SITE_BACKEND=postgres and requires
-the already-provisioned DATABASE_URL in Relax Dev. The default stays supabase
-until verification. No passwords belong in code.
+1. Сделайте резервные копии обеих баз, Storage и файлов старого контейнера.
+   Сверьте 14 предупреждений предыдущего импорта. Приостановите изменения
+   в CMS и приём заявок на время последней синхронизации. Проверьте leads.json,
+   employees.json, audit.json, admin_2fa.json и каталог lead_media на старом
+   хосте. Сначала согласуйте локальные записи, отсутствующие в Storage.
+2. Запустите отдельную задачу из этой ветки в той же приватной сети.
+   Задайте DATABASE_URL, SUPABASE_MIGRATION_URL, SUPABASE_MIGRATION_SERVICE_KEY
+   через секреты задачи. Проверьте, что URL принадлежит исходному проекту.
+3. Выполните по порядку, останавливаясь при первой ошибке.
 
-1. Back up the entire Supabase database and both public and private Storage.
-2. Review all 14 restore warnings in Relax Dev.
-3. Run python scripts/verify_postgres_import.py from the deployed host.
-   PostgreSQL cutover will intentionally refuse to start until all objects
-   have been verified and a migration marker is recorded.
-4. Copy and verify all assets using scripts/migrate_media.py before enabling
-   PostgreSQL-only rendering. The source must still be online for this step.
-5. Check published pages, CMS edits, leads, employees, backups and attachments.
-6. Only then set SITE_BACKEND=postgres and redeploy.
-7. Do not delete the Supabase project until a second backup and complete
-   post-cutover verification. Source deletion is not automated.
+    python scripts/verify_postgres_import.py
+    python scripts/migrate_media.py
+    python scripts/migrate_media.py --copy --verify --rewrite
+    python -c "import postgres_store as pg; pg.assert_cutover_ready()"
 
-For rollback while source remains intact: restore SITE_BACKEND=supabase and
-redeploy. New PostgreSQL writes must be preserved before rollback.
+4. Если состав Storage, содержимое CMS или приватные данные различаются,
+   сверить их с резервными копиями. Не сбрасывать отметку проверки вручную.
+   Скрипт не удаляет исходные файлы. Схему storage с метаданными нужно сохранить.
+5. Сначала проверьте новую версию на закрытом адресе без ключей источника.
+   Проверьте логотип, фотографии, вход, сотрудников, 2FA, количество заявок,
+   вложения, резервные копии, сохранение CMS и получение тестовой заявки.
+   Сверьте результат после перезапуска, затем переключите домен.
+6. Для отката остановите запись, сохраните новые данные PostgreSQL, сверив
+   изменения после переключения, и верните прежний образ с его переменными.
+   Не удаляйте старый проект до подтверждения полноты переноса.
