@@ -1848,32 +1848,34 @@ font:normal var(--size)/1 sans-serif;opacity:.73;text-shadow:0 1px 5px #35485655
  #top .ny-snow.moving i{top:-24px;animation:ny-fall var(--time) linear var(--delay) infinite}
  @keyframes ny-fall{0%{opacity:0}12%,75%{opacity:.76}100%{opacity:0;transform:translate(24px,110vh) rotate(140deg)}}
 }
-#top .ny-snow{background:radial-gradient(ellipse at 85% 0%,#ffbf6138,transparent 55%)}
-#top .ny-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:fit-content;
- max-width:100%;margin:12px 0;padding:10px 15px;border:1px solid #efcd8980;border-radius:16px;
- background:#15231fea;color:#ffe1a3;font:500 clamp(17px,2vw,24px)/1.2 Georgia,serif;overflow-wrap:anywhere}
-#top .ny-clock{font:600 14px/1.5 monospace;letter-spacing:1px;color:#fff4db}
-#top .ny-switch{background:transparent;color:inherit;border:0;text-decoration:underline;
- text-underline-offset:3px;font:14px/2 sans-serif;cursor:pointer;padding:0 3px}
-#ny-dream{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;
- gap:16px 40px;padding:32px 5%;background:radial-gradient(ellipse at top left,#384f42,#10231f 70%);
- color:#ffe4ad;border-block:1px solid #bb995f;font:clamp(23px,3vw,38px)/1.2 Georgia,serif}
-#ny-dream a{background:#ffdf9f;color:#17221e;padding:14px 22px;border-radius:32px;
- font:600 15px/1.4 sans-serif;text-decoration:none}
-#header .ny-lights:before,#header .ny-lights:after{content:"";position:absolute;top:0;width:86px;height:40px;
- background:url("data:image/svg+xml,__PINE__") center/contain no-repeat}
-#header .ny-lights:before{left:-6%}
-#header .ny-lights:after{right:-6%;transform:scaleX(-1)}
+#top .ny-card{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;
+ margin:14px 0 18px;padding-bottom:14px;border-bottom:1px solid #ffffff38;
+ color:white;font:inherit;font-weight:500;font-size:clamp(15px,1.3vw,19px);
+ letter-spacing:-.02em;line-height:1.35;overflow-wrap:anywhere}
+#top .ny-clock{font:inherit;font-size:15px;letter-spacing:.04em;
+ font-variant-numeric:tabular-nums;color:#fff;white-space:nowrap;margin-left:auto}
+#top .ny-switch{position:absolute;top:clamp(120px,16vh,175px);right:4%;z-index:5;
+ width:40px;height:40px;display:grid;place-items:center;cursor:pointer;padding:0;
+ background:#24242899;backdrop-filter:blur(10px);color:white;border:1px solid #ffffff52;border-radius:50%}
+#top .ny-switch:hover{background:#242428cc}
+#top .ny-switch[aria-pressed=false] svg{opacity:.55}
+#top .ny-switch[aria-pressed=false]:after{content:"";position:absolute;width:23px;height:2px;background:white;transform:rotate(-45deg)}
+#ny-dream{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+ gap:16px 32px;padding:clamp(26px,4vw,48px) max(6%,calc((100% - 1140px)/2));
+ background:#f6f6f7;color:#25262a;border-bottom:1px solid #25262a16;
+ font:inherit;font-size:clamp(24px,2.4vw,36px);font-weight:550;letter-spacing:-.045em;line-height:1.18}
+#ny-dream a{display:inline-flex;align-items:center;gap:18px;background:#28292d;color:white;
+ padding:15px 21px;border-radius:13px;font:inherit;font-size:15px;letter-spacing:-.015em;text-decoration:none}
+#ny-dream a:after{content:"↗";font-size:18px}
+#ny-dream a:hover{background:#111215}
+@media(max-width:640px){
+ #top .ny-switch{top:auto;bottom:14px;right:14px}
+ #top .ny-clock{margin-left:0}
+ #ny-dream a{font-size:14px;padding:13px 15px}
+}
 .ny-star{position:fixed;pointer-events:none;z-index:1000;width:4px;height:4px;border-radius:50%;
  background:#fff3be;box-shadow:0 0 7px 2px #ffc157}
 </style>""".replace("__WIRE__", quote(wire, safe=""))
-    needles = "".join(f"M{x} {x*.25}l-13 -10 M{x} {x*.25}l-16 5" for x in range(16,81,3))
-    pine = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 44">'
-            '<g stroke="#315847" stroke-width="2" stroke-linecap="round">'
-            f'<path d="M1 0L82 21 {needles}"/><path transform="rotate(18) scale(.8)" '
-            f'stroke="#537861" d="M1 0L82 21 {needles}"/></g>'
-            '<circle cx="36" cy="17" r="5" fill="#efc673"/></svg>')
-    css = css.replace("__PINE__", quote(pine, safe=""))
     flakes = ''.join(
         f'<i style="--x:{(i*37+3)%99}%;--y:{(i*53+7)%96}%;--size:{10+i%9}px;'
         f'--time:{13+i%8}s;--delay:-{(i*7.31)%(13+i%8):.2f}s">{"❄" if i%5==0 else "•"}</i>'
@@ -1881,16 +1883,17 @@ font:normal var(--size)/1 sans-serif;opacity:.73;text-shadow:0 1px 5px #35485655
     snow = '<div aria-hidden="true" class="ny-snow' + (' moving' if motion else '') + '">' + flakes + '</div>'
     card = (f'<div class="ny-card"><span data-after="{greeting("after")}">{greeting("before")}</span>'
             '<time class="ny-clock" aria-label="До Нового года по Москве"></time>'
-            + ('<button class="ny-switch" type="button"></button>' if count else '') + '</div>')
+            + ('<button class="ny-switch" type="button"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 2v20M8.8 4l3.2 3 3.2-3M8.8 20l3.2-3 3.2 3M3.34 7l17.32 10M3.34 17L20.66 7M4 11l3.67-1.5L7 5.5M17 18.5l-.67-4L20 13M4 13l3.67 1.5L7 18.5M17 5.5l-.67 4L20 11"/></svg></button>' if count else '') + '</div>')
     markup = ('<template id="ny-template">' + css + snow + card +
               '<div class="ny-lights" aria-hidden="true"></div>'
               '<aside id="ny-dream">Кухня мечты в 2027 году'
-              '<a href="#quiz">Рассчитать стоимость и оставить заявку</a></aside></template>')
+              '<a href="#quiz">Рассчитать проект</a></aside></template>')
     script = """<script>
 (()=>{
  const template=document.getElementById('ny-template'), root=template.content;
  const hero=document.querySelector('#top'), title=hero?.querySelector('#heroTitle');
  const midnight=Date.parse('2027-01-01T00:00:00+03:00'), end=Date.parse('__END__T00:00:00+03:00');
+ const cutoff=Date.parse('2027-01-02T00:00:00+03:00');
  if(!title || Date.now()>=end){template.remove();return}
  const pick=s=>root.querySelector(s), card=pick('.ny-card'), snow=pick('.ny-snow'),
  lights=pick('.ny-lights'), clock=pick('time'), label=pick('[data-after]'),
@@ -1898,16 +1901,21 @@ font:normal var(--size)/1 sans-serif;opacity:.73;text-shadow:0 1px 5px #35485655
  document.head.append(style);
  document.querySelector('#header')?.append(lights);
  hero.querySelector('.hero-photo')?.append(snow);
- title.before(card);
- hero.after(dream);
+ if(Date.now()<cutoff){
+   title.before(card);
+   hero.after(dream);
+ }
  template.remove();
  function read(k){try{return localStorage.getItem(k)}catch{return null}}
  function save(k,v){try{localStorage.setItem(k,v)}catch{}}
  if(button){
+   hero.append(button);
    let off=read('ost-snow-off')==='1';
    function paint(){
      snow.style.display=off?'none':'';
-     button.textContent=off?'Включить снег':'Выключить снег';
+     button.title=off?'Включить снег':'Выключить снег';
+     button.setAttribute('aria-label',button.title);
+     button.setAttribute('aria-pressed',String(!off));
    }
    button.onclick=()=>{off=!off;save('ost-snow-off',off?'1':'0');paint()};
    paint();
@@ -1935,20 +1943,25 @@ font:normal var(--size)/1 sans-serif;opacity:.73;text-shadow:0 1px 5px #35485655
    clearTimeout(timer);
    const now=Date.now();
    if(now>=end){
+     button?.remove();
      [card,snow,lights,dream,style].forEach(el=>el.remove());
      document.removeEventListener('visibilitychange',update);
      return;
    }
-   if(now>=midnight){
+   if(now>=cutoff){
+     card.remove();
+     dream.remove();
+   }else if(now>=midnight){
      label.textContent=label.dataset.after;
      clock.remove();
-     fireworks();
+     if(now-midnight<60000)fireworks();
    }else{
      const s=Math.ceil((midnight-now)/1000);
      clock.textContent=(s>=86400?Math.floor(s/86400)+' д. ':'')+
        [Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
    }
-   timer=setTimeout(update,Math.min(end-now,now<midnight?1000-now%1000:3600000));
+   const next=now<midnight ? now+1000-now%1000 : now<cutoff ? cutoff : end;
+   timer=setTimeout(update,Math.min(end-now,next-now,3600000));
  }
  document.addEventListener('visibilitychange',update);
  update();
@@ -2754,14 +2767,14 @@ ADMIN_SCHEMA = [
         {"path":"site_status.eta","label":"Ориентировочное время возвращения","type":"text","hint":"Необязательно. Указывайте только если срок известен; иначе оставьте пустым."},
         {"path":"site_status.contact","label":"Контакт для срочной связи","type":"text","hint":"Например, телефон +7 (950) 846-53-97."}
     ]},
-    {"id":"new_year","group":"Настройки сайта","title":"Новогодний стиль","hint":"Оформление до указанной даты. Время московское.","fields":[
+    {"id":"new_year","group":"Настройки сайта","title":"Новогодний стиль","hint":"Поздравление и блок расчёта исчезнут 2 января в 00:00 МСК. Дата ниже относится к гирлянде и снегу.","fields":[
         {"path":"new_year.enabled","label":"Новогоднее оформление","type":"check","chkLabel":"Включить новогодний стиль"},
         {"path":"new_year.before","label":"Поздравление до полуночи","type":"text"},
         {"path":"new_year.after","label":"Поздравление с 1 января","type":"text"},
         {"path":"new_year.snow","label":"Интенсивность снега","type":"select","options":[
             {"value":"medium","label":"Средняя"},{"value":"off","label":"Без снега"},
             {"value":"low","label":"Слабая"},{"value":"high","label":"Сильная"}]},
-        {"path":"new_year.end","label":"Отключить в 00:00 (ГГГГ-ММ-ДД)","type":"text","hint":"По умолчанию 2027-01-11"}
+        {"path":"new_year.end","label":"Отключить снег и гирлянду в 00:00 (ГГГГ-ММ-ДД)","type":"text","hint":"По умолчанию 2027-01-11"}
     ]},
     {"id":"site_notice","group":"Настройки сайта","title":"Сообщение «Возможны сбои»","hint":"Текстовое уведомление для планового обновления или временных неполадок. Можно написать любое сообщение. Оно появляется сверху сайта, только когда включено.","fields":[
         {"path":"site_notice.enabled","label":"Показывать уведомление","type":"check","chkLabel":"Включено"},
