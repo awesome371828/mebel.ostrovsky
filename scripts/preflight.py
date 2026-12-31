@@ -22,7 +22,7 @@ def read_object(b,n,p,length,etag):
     import http.client
     if not length or length>pg.MAX_BLOB or len(etag)!=32:
         return retry(lambda:m.get_source(base,b,n,p,key))
-    path="/storage/v1/object/"+("public" if p else "authenticated")+"/"+urllib.parse.quote(b,safe="")+"/"+urllib.parse.quote(n,safe="/")
+    path="/storage/v1/object/"+"authenticated"+"/"+urllib.parse.quote(b,safe="")+"/"+urllib.parse.quote(n,safe="/")
     buf=bytearray()
     for attempt in range(4):
         conn=http.client.HTTPSConnection(urllib.parse.urlparse(base).hostname,timeout=5)
@@ -81,7 +81,15 @@ def stage():
         else:
             body,mime=read_object(b,n,p,length,etag)
             if (length and len(body)!=length) or (len(etag)==32 and not valid(body)):
+                note("metadata mismatch",b,length,len(body))
                 raise ValueError("metadata conflict")
+        if stored and stored[0]!=body:
+            if not valid(body):raise ValueError("source not verified")
+            with pg._db() as cur:
+                cur.execute("SELECT body FROM public.ostrovsky_assets WHERE bucket=%s AND name=%s FOR UPDATE",(b,n))
+                if bytes(cur.fetchone()[0])!=stored[0]:raise ValueError("changed")
+                cur.execute("INSERT INTO public.ostrovsky_assets(bucket,name,body,mime,sha256) SELECT 'migration-archive',bucket||'/'||name||'/'||sha256,body,mime,sha256 FROM public.ostrovsky_assets WHERE bucket=%s AND name=%s ON CONFLICT DO NOTHING",(b,n))
+                cur.execute("UPDATE public.ostrovsky_assets SET body=%s,mime=%s,sha256=%s WHERE bucket=%s AND name=%s",(body,mime,hashlib.sha256(body).hexdigest(),b,n))
         if not pg.put_asset(b,n,body,mime,overwrite=False):raise ValueError("write")
         stored=pg.get_asset(b,n)
         if not stored or hashlib.sha256(stored[0]).digest()!=hashlib.sha256(body).digest():raise ValueError("conflict")
@@ -94,7 +102,7 @@ def stage():
         for i,future in enumerate(concurrent.futures.as_completed(futures),1):
             try:size+=future.result()
             except Exception as e:
-                note("retry needed",i,type(e).__name__,getattr(e,"code",None))
+                note("retry needed",e.__traceback__.tb_next.tb_lineno,i,type(e).__name__,getattr(e,"code",None))
                 continue
             if i%10==0:note("processed",i)
     if any(f.exception() for f in futures):return note("incomplete",sum(bool(f.exception()) for f in futures))
