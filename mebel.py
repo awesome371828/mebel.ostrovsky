@@ -1806,7 +1806,21 @@ def _bump_data_sig():
     _data_sig[0] += 1
 
 
-def _new_year_ui(html, motion):
+_NY_DEFAULTS = dict(enabled=True, before="С наступающим 2027 годом!",
+                    after="С Новым 2027 годом!", snow="medium", end="2027-01-11")
+
+
+def _new_year_ui(html, motion, settings):
+    from datetime import date
+    cfg = {**_NY_DEFAULTS, **settings}
+    try:
+        end = date.fromisoformat(str(cfg["end"])).isoformat()
+    except ValueError:
+        end = _NY_DEFAULTS["end"]
+    count = {"off": 0, "low": 16, "high": 52}.get(str(cfg["snow"]), 36)
+    def greeting(key):
+        return _escape((str(cfg[key] or "").strip() or _NY_DEFAULTS[key])[:120])
+
     # One repeating scallop, with each lamp positioned on the cable.
     from urllib.parse import quote
     lamps = []
@@ -1834,15 +1848,113 @@ font:normal var(--size)/1 sans-serif;opacity:.73;text-shadow:0 1px 5px #35485655
  #top .ny-snow.moving i{top:-24px;animation:ny-fall var(--time) linear var(--delay) infinite}
  @keyframes ny-fall{0%{opacity:0}12%,75%{opacity:.76}100%{opacity:0;transform:translate(24px,110vh) rotate(140deg)}}
 }
+#top .ny-snow{background:radial-gradient(ellipse at 85% 0%,#ffbf6138,transparent 55%)}
+#top .ny-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;width:fit-content;
+ max-width:100%;margin:12px 0;padding:10px 15px;border:1px solid #efcd8980;border-radius:16px;
+ background:#15231fea;color:#ffe1a3;font:500 clamp(17px,2vw,24px)/1.2 Georgia,serif;overflow-wrap:anywhere}
+#top .ny-clock{font:600 14px/1.5 monospace;letter-spacing:1px;color:#fff4db}
+#top .ny-switch{background:transparent;color:inherit;border:0;text-decoration:underline;
+ text-underline-offset:3px;font:14px/2 sans-serif;cursor:pointer;padding:0 3px}
+#ny-dream{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center;
+ gap:16px 40px;padding:32px 5%;background:radial-gradient(ellipse at top left,#384f42,#10231f 70%);
+ color:#ffe4ad;border-block:1px solid #bb995f;font:clamp(23px,3vw,38px)/1.2 Georgia,serif}
+#ny-dream a{background:#ffdf9f;color:#17221e;padding:14px 22px;border-radius:32px;
+ font:600 15px/1.4 sans-serif;text-decoration:none}
+#header .ny-lights:before,#header .ny-lights:after{content:"";position:absolute;top:0;width:86px;height:40px;
+ background:url("data:image/svg+xml,__PINE__") center/contain no-repeat}
+#header .ny-lights:before{left:-6%}
+#header .ny-lights:after{right:-6%;transform:scaleX(-1)}
+.ny-star{position:fixed;pointer-events:none;z-index:1000;width:4px;height:4px;border-radius:50%;
+ background:#fff3be;box-shadow:0 0 7px 2px #ffc157}
 </style>""".replace("__WIRE__", quote(wire, safe=""))
+    needles = "".join(f"M{x} {x*.25}l-13 -10 M{x} {x*.25}l-16 5" for x in range(16,81,3))
+    pine = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 44">'
+            '<g stroke="#315847" stroke-width="2" stroke-linecap="round">'
+            f'<path d="M1 0L82 21 {needles}"/><path transform="rotate(18) scale(.8)" '
+            f'stroke="#537861" d="M1 0L82 21 {needles}"/></g>'
+            '<circle cx="36" cy="17" r="5" fill="#efc673"/></svg>')
+    css = css.replace("__PINE__", quote(pine, safe=""))
     flakes = ''.join(
         f'<i style="--x:{(i*37+3)%99}%;--y:{(i*53+7)%96}%;--size:{10+i%9}px;'
         f'--time:{13+i%8}s;--delay:-{(i*7.31)%(13+i%8):.2f}s">{"❄" if i%5==0 else "•"}</i>'
-        for i in range(36))
+        for i in range(count))
     snow = '<div aria-hidden="true" class="ny-snow' + (' moving' if motion else '') + '">' + flakes + '</div>'
-    html = html.replace('</head>', css + '</head>', 1)
-    html = html.replace('</header>', '<div class="ny-lights" aria-hidden="true"></div></header>', 1)
-    return re.sub(r'<div class="hero-photo"[^>]*>\s*(?:<img[^>]*>)?', lambda m: m[0] + snow, html, count=1)
+    card = (f'<div class="ny-card"><span data-after="{greeting("after")}">{greeting("before")}</span>'
+            '<time class="ny-clock" aria-label="До Нового года по Москве"></time>'
+            + ('<button class="ny-switch" type="button"></button>' if count else '') + '</div>')
+    markup = ('<template id="ny-template">' + css + snow + card +
+              '<div class="ny-lights" aria-hidden="true"></div>'
+              '<aside id="ny-dream">Кухня мечты в 2027 году'
+              '<a href="#quiz">Рассчитать стоимость и оставить заявку</a></aside></template>')
+    script = """<script>
+(()=>{
+ const template=document.getElementById('ny-template'), root=template.content;
+ const hero=document.querySelector('#top'), title=hero?.querySelector('#heroTitle');
+ const midnight=Date.parse('2027-01-01T00:00:00+03:00'), end=Date.parse('__END__T00:00:00+03:00');
+ if(!title || Date.now()>=end){template.remove();return}
+ const pick=s=>root.querySelector(s), card=pick('.ny-card'), snow=pick('.ny-snow'),
+ lights=pick('.ny-lights'), clock=pick('time'), label=pick('[data-after]'),
+ button=pick('button'), dream=pick('aside'), style=pick('style');
+ document.head.append(style);
+ document.querySelector('#header')?.append(lights);
+ hero.querySelector('.hero-photo')?.append(snow);
+ title.before(card);
+ hero.after(dream);
+ template.remove();
+ function read(k){try{return localStorage.getItem(k)}catch{return null}}
+ function save(k,v){try{localStorage.setItem(k,v)}catch{}}
+ if(button){
+   let off=read('ost-snow-off')==='1';
+   function paint(){
+     snow.style.display=off?'none':'';
+     button.textContent=off?'Включить снег':'Выключить снег';
+   }
+   button.onclick=()=>{off=!off;save('ost-snow-off',off?'1':'0');paint()};
+   paint();
+ }
+ let celebrated=false, timer;
+ function fireworks(){
+   if(celebrated || document.hidden || !__MOTION__ || read('ost-salute-2027') ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate)return;
+   celebrated=true;
+   save('ost-salute-2027','1');
+   for(let i=0;i<42;i++){
+     const star=document.createElement('i'), angle=i*2.4, r=42+i%7*10;
+     star.className='ny-star';
+     star.style.left=i<21?'25%':'75%';
+     star.style.top=i<21?'31%':'24%';
+     document.body.append(star);
+     const x=Math.cos(angle)*r,y=Math.sin(angle)*r;
+     star.animate([{opacity:1,transform:'translate(0,0)'},
+       {opacity:0.9,transform:'translate('+x+'px,'+y+'px)',offset:.55},
+       {opacity:0,transform:'translate('+x*1.25+'px,'+(y*1.25+36)+'px)'}],
+       {duration:1250,delay:i<21?100:440,fill:'both',easing:'ease-out'}).onfinish=()=>star.remove();
+   }
+ }
+ function update(){
+   clearTimeout(timer);
+   const now=Date.now();
+   if(now>=end){
+     [card,snow,lights,dream,style].forEach(el=>el.remove());
+     document.removeEventListener('visibilitychange',update);
+     return;
+   }
+   if(now>=midnight){
+     label.textContent=label.dataset.after;
+     clock.remove();
+     fireworks();
+   }else{
+     const s=Math.ceil((midnight-now)/1000);
+     clock.textContent=(s>=86400?Math.floor(s/86400)+' д. ':'')+
+       [Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(n=>String(n).padStart(2,'0')).join(':');
+   }
+   timer=setTimeout(update,Math.min(end-now,now<midnight?1000-now%1000:3600000));
+ }
+ document.addEventListener('visibilitychange',update);
+ update();
+})();
+</script>""".replace("__END__", end).replace("__MOTION__", "true" if motion else "false")
+    return html.replace("</body>", markup + script + "</body>", 1)
 
 
 def _inject_site_ui(html, data):
@@ -1850,7 +1962,7 @@ def _inject_site_ui(html, data):
     anim = data.get("animations") or {}
     enabled = bool(anim.get("enabled", True))
     if (data.get("new_year") or {}).get("enabled", True):
-        html = _new_year_ui(html, enabled)
+        html = _new_year_ui(html, enabled, data.get("new_year") or {})
     loader_enabled = enabled and bool(anim.get("loader", True))
     brand = data.get("brand") or {}
     seo = data.get("seo") or {}
@@ -2215,7 +2327,7 @@ def _svg_icon(_unused=None):
 
 
 # Legal documents are editable from the CMS. Plain text is rendered as escaped paragraphs.
-DEFAULT_DATA.setdefault("new_year", {"enabled": True})
+DEFAULT_DATA.setdefault("new_year", _NY_DEFAULTS.copy())
 DEFAULT_DATA.setdefault("legal_pages", {
     "privacy": {"title": "Политика конфиденциальности", "body": "Настоящая политика описывает, как индивидуальный предприниматель Островский Роман Геннадьевич (ОГРНИП 324619600063820, ИНН 110106046808) обрабатывает данные посетителей сайта кухниостровский.рф, когда они отправляют заявку или связываются с мастерской.\n\nОператор: Островский Роман Геннадьевич, индивидуальный предприниматель. Адрес регистрации по предоставленным сведениям: Ростовская область, город Батайск. Телефон для обращений: +7 (950) 846-53-97.\n\nМогут обрабатываться имя и фамилия, номер телефона, текст заявки, выбранный город, тип мебели, предпочтительный способ связи и технические сведения, необходимые для работы сайта и защиты от злоупотреблений.\n\nДанные используются для обработки обращений, обратной связи, безопасности сайта и устранения технических ошибок. Доступ к заявкам ограничивается уполномоченными пользователями админ-панели. Для работы сайта могут использоваться хостинг, база данных и файловое хранилище.\n\nДанные хранятся столько, сколько необходимо для ответа на обращение и исполнения применимых требований законодательства. Пользователь может запросить уточнение или удаление данных либо отозвать согласие по телефону +7 (950) 846-53-97."},
     "consent": {"title": "Согласие на обработку персональных данных", "body": "Отправляя форму на сайте кухниостровский.рф, я выражаю согласие индивидуальному предпринимателю Островскому Роману Геннадьевичу (ОГРНИП 324619600063820, ИНН 110106046808) на обработку персональных данных, которые я указываю в форме.\n\nОбрабатываться могут фамилия и имя, номер телефона, текст обращения, выбранный город, тип мебели и предпочтительный способ связи.\n\nЦель обработки — принять заявку, связаться со мной, уточнить задачу и ответить на вопросы о кухнях и мебели на заказ. Возможные действия включают сбор, запись, хранение, уточнение, использование, блокирование и удаление данных, а также необходимую техническую передачу поставщикам инфраструктуры сайта.\n\nДанные хранятся в течение времени, необходимого для обработки обращения и выполнения применимых требований. Отозвать согласие можно по телефону +7 (950) 846-53-97. Подробности приведены в Политике конфиденциальности."},
@@ -2642,8 +2754,14 @@ ADMIN_SCHEMA = [
         {"path":"site_status.eta","label":"Ориентировочное время возвращения","type":"text","hint":"Необязательно. Указывайте только если срок известен; иначе оставьте пустым."},
         {"path":"site_status.contact","label":"Контакт для срочной связи","type":"text","hint":"Например, телефон +7 (950) 846-53-97."}
     ]},
-    {"id":"new_year","group":"Настройки сайта","title":"Новогодний стиль","hint":"Гирлянда под шапкой и снег на главном фото. Снимите галочку и сохраните изменения, чтобы вернуть обычный вид сайта.","fields":[
-        {"path":"new_year.enabled","label":"Новогоднее оформление","type":"check","chkLabel":"Включить новогодний стиль"}
+    {"id":"new_year","group":"Настройки сайта","title":"Новогодний стиль","hint":"Оформление до указанной даты. Время московское.","fields":[
+        {"path":"new_year.enabled","label":"Новогоднее оформление","type":"check","chkLabel":"Включить новогодний стиль"},
+        {"path":"new_year.before","label":"Поздравление до полуночи","type":"text"},
+        {"path":"new_year.after","label":"Поздравление с 1 января","type":"text"},
+        {"path":"new_year.snow","label":"Интенсивность снега","type":"select","options":[
+            {"value":"medium","label":"Средняя"},{"value":"off","label":"Без снега"},
+            {"value":"low","label":"Слабая"},{"value":"high","label":"Сильная"}]},
+        {"path":"new_year.end","label":"Отключить в 00:00 (ГГГГ-ММ-ДД)","type":"text","hint":"По умолчанию 2027-01-11"}
     ]},
     {"id":"site_notice","group":"Настройки сайта","title":"Сообщение «Возможны сбои»","hint":"Текстовое уведомление для планового обновления или временных неполадок. Можно написать любое сообщение. Оно появляется сверху сайта, только когда включено.","fields":[
         {"path":"site_notice.enabled","label":"Показывать уведомление","type":"check","chkLabel":"Включено"},
