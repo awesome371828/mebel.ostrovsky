@@ -3352,8 +3352,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.startswith(("/admin", "/client/", "/api/")):
             cache = "private, no-store"
         data = body.encode("utf-8") if isinstance(body, str) else body
-        etag = '"' + hashlib.sha256(data).hexdigest()[:20] + '"'
-        if code == 200 and self.headers.get("If-None-Match") == etag:
+        etag = 'W/"' + hashlib.sha256(data).hexdigest()[:20] + '"'
+        if code == 200 and self.command in ("GET", "HEAD") and "no-store" not in cache and self.headers.get("If-None-Match") == etag:
             self.send_response(304)
             self.send_header("ETag", etag)
             if gzip_ok:
@@ -3372,7 +3372,8 @@ class Handler(BaseHTTPRequestHandler):
             extra.append(("X-Robots-Tag", "noindex, nofollow"))
         if gzip_ok:
             extra.append(("Vary","Accept-Encoding"))
-        if gzip_ok and "gzip" in ae and len(data) > 700:
+        accepts_gzip = any(part.strip().split(";")[0].lower() == "gzip" and not any(p.strip().startswith("q=") and p.strip()[2:].strip() in ("0", "0.0", "0.00", "0.000") for p in part.split(";")[1:]) for part in ae.split(","))
+        if gzip_ok and accepts_gzip and len(data) > 700:
             buf = io.BytesIO()
             with gzip.GzipFile(fileobj=buf, mode="wb", compresslevel=6) as gz:
                 gz.write(data)
