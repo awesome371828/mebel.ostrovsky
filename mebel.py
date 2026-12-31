@@ -2862,17 +2862,17 @@ def _error_log_add(item):
         print("[error-journal] {}".format(e),flush=True);return False
 
 
-VISITOR_LOG_PATH = os.path.join(ROOT, "visitor_log.json")
-VISITOR_LOG_LOCK = threading.Lock()
+VISITOR_LOG_KEY = "visitor_log.json"
 def _visitor_log_read():
-    try:
-        with open(VISITOR_LOG_PATH, "r", encoding="utf-8") as f: data=json.load(f)
-        return data if isinstance(data,list) else []
-    except Exception: return []
+    data = postgres_store.read_private(VISITOR_LOG_KEY)
+    if data is None: return []
+    if not isinstance(data,list): raise ValueError("Invalid visitor log")
+    return data
+
 def _visitor_log_visit(visitor_id, path, referrer):
     # Store only a random first-party browser identifier and page activity; never store raw IP or full user-agent.
     now=datetime.now(timezone.utc).isoformat(timespec="seconds")
-    with VISITOR_LOG_LOCK:
+    with postgres_store.private_transaction(VISITOR_LOG_KEY):
         rows=_visitor_log_read(); item=next((x for x in rows if x.get("visitor_id")==visitor_id),None)
         if item is None:
             item={"visitor_id":visitor_id,"first_seen":now,"last_seen":now,"views":0,"path":"/","referrer":""}; rows.append(item)
@@ -2883,11 +2883,8 @@ def _visitor_log_visit(visitor_id, path, referrer):
                 u=urlsplit(referrer); item["referrer"]=(u.netloc+u.path)[:180]
             except Exception: pass
         rows=sorted(rows,key=lambda x:str(x.get("last_seen","")),reverse=True)[:5000]
-        try:
-            tmp=VISITOR_LOG_PATH+".tmp"
-            with open(tmp,"w",encoding="utf-8") as f: json.dump(rows,f,ensure_ascii=False)
-            os.replace(tmp,VISITOR_LOG_PATH)
-        except Exception: pass
+        if not postgres_store.write_private(VISITOR_LOG_KEY, rows):
+            raise postgres_store.StorageError("Visitor log write failed")
 
 # ---------------------------------------------------------------- оформление
 # Новый дизайн живёт в отдельных файлах. Старые слои стилей с болотной и
@@ -3457,7 +3454,11 @@ class Handler(BaseHTTPRequestHandler):
                 ck="site_visitor={}; Path=/; Max-Age=31536000; SameSite=Lax".format(vid)
                 if self._is_https(): ck += "; Secure"
                 self._visitor_cookie_header=ck
-            _visitor_log_visit(vid,path,self.headers.get("Referer", ""))
+            try:
+                _visitor_log_visit(vid,path,self.headers.get("Referer", ""))
+            except Exception:
+                import logging
+                logging.warning("Visitor statistics unavailable")
 
         # Единый адрес: www -> основной домен. Админка/локальный хост не трогаем.
         host = (self.headers.get("Host") or "").split(":", 1)[0].lower()
