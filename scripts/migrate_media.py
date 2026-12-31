@@ -32,7 +32,7 @@ def inventory():
                 for bucket,name,public in cur.fetchall()]
 
 
-def source_inventory(base,key):
+def source_inventory(base,key,metadata=None):
     """Enumerate source storage, including nested paths and private buckets.
 
     A target pg_dump can omit rows after a partial restore. Cross-check source
@@ -49,9 +49,15 @@ def source_inventory(base,key):
             headers["Content-Type"]="application/json"
         req=urllib.request.Request(base.rstrip("/")+path,data=data,headers=headers,
                                    method="POST" if data is not None else "GET")
-        with urllib.request.urlopen(req,timeout=25) as response:
-            result=json.load(response)
-        return result
+        import time
+        for attempt in range(6):
+            try:
+                with urllib.request.urlopen(req,timeout=10) as response:
+                    return json.load(response)
+            except OSError as exc:
+                if attempt==5 or getattr(exc,"code",0) in (401,403,404):
+                    raise
+                time.sleep(attempt+1)
 
     buckets=request("/storage/v1/bucket")
     if not isinstance(buckets,list):
@@ -79,6 +85,8 @@ def source_inventory(base,key):
                     name=raw if not prefix or raw.startswith(prefix+"/") else prefix+"/"+raw
                     if item.get("id"):
                         objects.add((bid,name,public))
+                        if metadata is not None:
+                            metadata[(bid,name)] = item.get("metadata") or {}
                     else:
                         visit(name,depth+1)
                 if len(result)<1000:
@@ -98,12 +106,25 @@ def get_source(base,bucket,name,is_public,key):
         headers["Authorization"]="Bearer "+key
         headers["apikey"]=key
     req=urllib.request.Request(url,headers=headers)
-    with urllib.request.urlopen(req,timeout=25) as response:
-        mime=response.headers.get("Content-Type","application/octet-stream").split(";")[0]
-        body=response.read(pg.MAX_BLOB+1)
-    if not body or len(body)>pg.MAX_BLOB:
-        raise RuntimeError("Invalid asset size")
-    return body,mime
+    # Retry the complete object on transport errors. Never accept partial bytes.
+    import time
+    import http.client
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req,timeout=30) as response:
+                mime=response.headers.get("Content-Type","application/octet-stream").split(";")[0]
+                expected=response.headers.get("Content-Length")
+                body=response.read(pg.MAX_BLOB+1)
+                if expected is not None and len(body)!=int(expected):
+                    raise http.client.IncompleteRead(body)
+            if not body or len(body)>pg.MAX_BLOB:
+                raise RuntimeError("Invalid asset size")
+            return body,mime
+        except (OSError,http.client.HTTPException) as exc:
+            code=getattr(exc,"code",None)
+            if attempt==5 or (code is not None and code not in (408,429,500,502,503,504)):
+                raise
+            time.sleep(min(2**attempt,15))
 
 def rewrite_urls(obj,source_base,available):
     """Replace only verified Storage URL prefixes, preserving other content."""
@@ -149,7 +170,27 @@ def run(copy=False,verify=False,rewrite=False):
             "rewritten":False,"failures":[]}
     if not copy:
         return report
+    if ("site-images", "logo/logo-256.jpg") not in {(b,n) for b,n,p in source if p}:
+        raise RuntimeError("Missing public site logo")
+    if any((b == "site-images" and not public) or (b == "site-backups" and public)
+           for b,n,public in source):
+        raise RuntimeError("Unexpected bucket visibility")
     pg.prepare()
+    with pg._db() as cur:
+        cur.execute("SELECT 1 FROM public.ostrovsky_migration_state WHERE key='verified_assets'")
+        if cur.fetchone():
+            raise RuntimeError("Cutover already verified. Refusing to overwrite live data.")
+    original=pg.check_imported_content()
+    def check_cms():
+        req=urllib.request.Request(base+"/rest/v1/site_content?id=eq.1&select=data",
+            headers={"apikey":key,"Authorization":"Bearer "+key})
+        with urllib.request.urlopen(req,timeout=20) as response:
+            rows=json.load(response)
+        if len(rows)!=1 or rows[0]["data"]!=original:
+            raise RuntimeError("CMS differs from source; reconcile the import first")
+    check_cms()
+    private = {}
+
     available=set()
     for bucket,name,public in source:
         try:
@@ -166,12 +207,8 @@ def run(copy=False,verify=False,rewrite=False):
                     raise RuntimeError("SHA256 verification failed")
                 report["verified"]+=1
             available.add((bucket,name))
-            if not public and name.endswith(".json") and "/" not in name and not name.startswith("rev-"):
-                # Import the current private state, but do not clobber newer data.
-                if pg.read_private(name) is None:
-                    obj=json.loads(body.decode("utf-8"))
-                    if not pg.write_private(name,obj):
-                        raise RuntimeError("Private state save failed")
+            if bucket=="site-backups" and not public and name.endswith(".json") and "/" not in name and not name.startswith("rev-"):
+                private[name]=json.loads(body.decode("utf-8"))
         except Exception as exc:
             # Do not log paths/headers/exception messages, which could contain secrets.
             report["failures"].append({"index":len(available)+len(report["failures"])+1,
@@ -182,19 +219,36 @@ def run(copy=False,verify=False,rewrite=False):
     if rewrite:
         if not verify or len(available)!=len(source):
             raise RuntimeError("URL rewrite requires a complete verified copy")
-        original=pg.check_imported_content()
+        check_cms()
+        if source_inventory(base,key)!=set(source):
+            raise RuntimeError("Source inventory changed during migration")
+        for name,obj in private.items():
+            body,_=get_source(base,"site-backups",name,False,key)
+            if json.loads(body.decode("utf-8"))!=obj:
+                raise RuntimeError("Source private records changed during migration")
+        if "leads.json" not in private or not isinstance(private["leads.json"],list):
+            raise RuntimeError("Missing or invalid lead history")
+        private=rewrite_urls(private,base,available)
+        if "/lead-media/" in json.dumps(private):
+            raise RuntimeError("Reconcile local attachments before cutover")
         changed=rewrite_urls(original,base,available)
         with pg._db() as cur:
+            for name,obj in private.items():
+                cur.execute("""INSERT INTO public.ostrovsky_private(name,data) VALUES(%s,%s)
+                    ON CONFLICT(name) DO NOTHING""",(name,Jsonb(obj)))
+                cur.execute("SELECT data FROM public.ostrovsky_private WHERE name=%s FOR UPDATE",(name,))
+                if cur.fetchone()[0]!=obj:
+                    raise RuntimeError("Conflicting PostgreSQL private records")
             cur.execute("UPDATE public.site_content SET data=%s WHERE id=1 AND data=%s",
                         (Jsonb(changed),Jsonb(original)))
             if cur.rowcount!=1:
                 raise RuntimeError("CMS changed during migration; retry without overwriting")
+            index=hashlib.sha256("\n".join(sorted(
+                bucket+"/"+name for bucket,name in available)).encode("utf-8")).hexdigest()
+            cur.execute("""INSERT INTO public.ostrovsky_migration_state(key,value)
+                VALUES ('verified_assets',%s)""",(Jsonb({"count":len(available),
+                "sha256":index,"private":sorted(private),"version":2}),))
         report["rewritten"]=True
-        # Verification marker is only written after all source objects were
-        # downloaded, saved, re-read and checksummed successfully.
-        index=hashlib.sha256("\n".join(sorted(
-            bucket+"/"+name for bucket,name in available)).encode("utf-8")).hexdigest()
-        pg.mark_assets_ready(len(available),index)
     return report
 
 def main():

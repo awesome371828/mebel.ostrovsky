@@ -3,20 +3,50 @@ import json
 import logging
 import os
 from contextlib import contextmanager
+from contextvars import ContextVar
 from urllib.parse import quote
 
 log = logging.getLogger("mebel.postgres")
 MAX_BLOB = 16 * 1024 * 1024
 
+class StorageError(RuntimeError):
+    pass
+
+
+_transaction = ContextVar("private_transaction", default=None)
+
+
 @contextmanager
 def _db():
-    import psycopg
+    current = _transaction.get()
+    if current is not None:
+        yield current
+        return
     url = os.getenv("DATABASE_URL", "").strip()
     if not url:
-        raise RuntimeError("DATABASE_URL is not configured")
-    with psycopg.connect(url, sslmode="disable", connect_timeout=4) as conn:
-        with conn.cursor() as cur:
-            yield cur
+        raise StorageError("DATABASE_URL is not configured")
+    import psycopg
+    try:
+        with psycopg.connect(url, sslmode="disable", channel_binding="disable",
+                             connect_timeout=4, prepare_threshold=None) as conn:
+            with conn.cursor() as cur:
+                cur.execute("SET LOCAL statement_timeout = 15000")
+                yield cur
+    except psycopg.Error as exc:
+        raise StorageError("PostgreSQL operation failed") from exc
+
+
+@contextmanager
+def private_transaction(name):
+    """Serialize a private JSON read/modify/write even across replicas."""
+    with _db() as cur:
+        cur.execute("SELECT pg_advisory_xact_lock(hashtext('ostrovsky'),hashtext(%s))", (name,))
+        token = _transaction.set(cur)
+        try:
+            yield
+        finally:
+            _transaction.reset(token)
+
 
 def prepare():
     with _db() as cur:
@@ -144,14 +174,6 @@ def write_private(name,data):
         return False
 
 
-def mark_assets_ready(count,sha):
-    from psycopg.types.json import Jsonb
-    with _db() as cur:
-        cur.execute("""INSERT INTO public.ostrovsky_migration_state(key,value)
-          VALUES('verified_assets',%s)
-          ON CONFLICT(key) DO UPDATE SET value=EXCLUDED.value,updated_at=now()""",
-          (Jsonb({"count":int(count),"sha256":str(sha)}),))
-
 def assert_cutover_ready():
     """Never use imported DB before media and private objects are verified."""
     data=check_imported_content()
@@ -163,9 +185,18 @@ def assert_cutover_ready():
     stamp=json.loads(row[0]) if isinstance(row[0],str) else row[0]
     if not isinstance(stamp,dict) or stamp.get("count",0)<1:
         raise RuntimeError("Invalid media verification marker")
+    if stamp.get("version")!=2 or "leads.json" not in stamp.get("private",[]):
+        raise StorageError("Private records not verified")
     with _db() as cur:
-        cur.execute("SELECT COUNT(*) FROM public.ostrovsky_assets")
-        current_count=cur.fetchone()[0]
-    if current_count < stamp["count"]:
-        raise RuntimeError("Verified media objects are missing; refusing cutover")
+        cur.execute("SELECT name FROM public.ostrovsky_private")
+        if set(stamp["private"])-{r[0] for r in cur.fetchall()}:
+            raise StorageError("Missing private records")
+        cur.execute("SELECT 1 FROM public.ostrovsky_assets WHERE bucket='site-images' AND name='logo/logo-256.jpg'")
+        if not cur.fetchone():
+            raise StorageError("Missing logo")
+        cur.execute("""SELECT 1 FROM storage.objects o
+            LEFT JOIN public.ostrovsky_assets a ON a.bucket=o.bucket_id AND a.name=o.name
+            WHERE o.bucket_id='site-images' AND a.name IS NULL LIMIT 1""")
+        if cur.fetchone():
+            raise StorageError("Imported public assets missing")
     return data
